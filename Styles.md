@@ -1,5 +1,3 @@
-# TextRender Styles
-
 ## Units
 
 px - pixel. Generally the default unit if omitted. 
