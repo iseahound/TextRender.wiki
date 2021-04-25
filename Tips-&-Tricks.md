@@ -19,13 +19,10 @@
 
 ### Methods and Properties
 
-* A note on Save() and Render(). Once something is rendered, it can still be saved. But the second you draw something new, by calling Draw() or Render() after an initial Render() - Save() will forget your first drawing and only save what was drawn after the last Render() call.
-* Take advantage of string notation. It's extremely concise, and just as fast as object notation. It's perfect for one-liners of the form TextRender.Render(text, backgroundstyles, textstyles)
-* Once you start reusing your TextRender.Object, it's time to switch to Object Notation for easier accessibility.
-* When using Object notation, try to avoid using one letter abbreviations such as text.c. Instead use text.color as it's easier to remember.
-* You can forget about a TextRender.Object if it has the time parameter set - it will self delete on expiry.
 * To avoid rendering to the screen, use ```Flush()``` instead. This does the same thing as ```Render()``` without modifying the screen. 
 * You must clean up any pointers returned by ```CopyToBitmap()``` and ```RenderToBitmap()``` with ```DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)```. Likewise for ```CopyToHBitmap()``` and ```RenderToHBitmap()```, ```DllCall("DeleteObject", "ptr", hbm)``` must be called. 
+* Save() must be called after Render(). Otherwise subsequent drawing operations will affect what is being saved. 
+* Use ```tr.GUID``` to check if the internal graphics has been changed. Use ```tr.Hash()``` to check if two states are identical. 
 
 ### Advanced Tricks
 
