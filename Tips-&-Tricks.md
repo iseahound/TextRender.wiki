@@ -1,7 +1,16 @@
+    tr := TextRender()
+
+### Helpful Tips
+
+* You can call TextRender(text, backgroundstyles, textstyles) by itself. Or you can make it into an object: a := TextRender(text, backgroundstyles, textstyles) Use this one-line format to save time and space!
+
 * You can call a.Draw("hi", "xCenter") multiple times, then call a.Render() with blank parameters to render all those draws on screen.
 * If you need to display text on screen temporarily, take advantage of the time syntax - TextRender.Render("Au revoir.", "time:3000") - this will display "Au revoir." for 3 seconds, or 3000 milliseconds!
-* You can call TextRender.Render(text, backgroundstyles, textstyles) by itself. Or you can make it into an object: a := TextRender.Render(text, backgroundstyles, textstyles) Use this one-line format to save time and space!
+
 * If you are memory-conscious, be sure to call a.FreeMemory() immediately after, since you only want to display static text.
+
+### Styling Text
+
 * Avoid using the glow parameter (3rd parameter in outline) it's very slow and will delay your render time. If you must use it, choose an small number less than 5px. Anything more will slow down your script.
 * If your text looks too small and you don't want to increase the font size, set the outline width to 1, and the outline color to your text color. Not only will this increase readability, but it will also decrease space between letters, saving your on-screen real estate! Example: o(1px) or outline:(stroke:1px)
 * You can speed up text rendering by setting quality (in the text parameter) to 0. This will disable anti-aliasing. You can create a cool stencil effect with q0 cNone o(1 Black) or quality:0 color:None outline:(stroke:1px color:Black)
