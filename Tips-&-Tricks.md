@@ -10,7 +10,6 @@
 * Avoid using the glow parameter (3rd parameter in outline) it's very slow and will delay your render time. If you must use it, choose an small number less than 5px. Anything more will slow down your script.
 * If your text looks too small and you don't want to increase the font size, set the outline width to 1, and the outline color to your text color. Not only will this increase readability, but it will also decrease space between letters, saving your on-screen real estate! Example: o(1px) or outline:(stroke:1px)
 * You can speed up text rendering by setting quality (in the text parameter) to 0. This will disable anti-aliasing. You can create a cool stencil effect with q0 cNone o(1 Black) or quality:0 color:None outline:(stroke:1px color:Black)
-* If you want to set the background to be transparent, you can use cNone, cOff, cClear, or cTransparent. Don't use w0 or h0. Even though they work - they act weird changing your x and y positions.
 * If you want to make the text transparent, you should try color:Delete or color:Erase. This only works in textstyles, making the text "eat" through the background.
 * Recycle! Avoid TextRender.instances like TextRender.Render("x") and set them to an object. a := TextRender.Render("x") Now reuse object a as many times as you can in your script.
 * A note on Save() and Render(). Once something is rendered, it can still be saved. But the second you draw something new, by calling Draw() or Render() after an initial Render() - Save() will forget your first drawing and only save what was drawn after the last Render() call.
@@ -18,6 +17,10 @@
 * Once you start reusing your TextRender.Object, it's time to switch to Object Notation for easier accessibility.
 * When using Object notation, try to avoid using one letter abbreviations such as text.c. Instead use text.color as it's easier to remember.
 * You can forget about a TextRender.Object if it has the time parameter set - it will self delete on expiry.
+
+### Styling Background
+
+* If you want to set the background to be transparent, you can use ```c:None```, ```c:Off```, ```c:Clear```, or ```c:Transparent```. Don't use ```w:0``` or ```h:0```. Even though they work - they act weird changing your x and y positions.
 
 ### Advanced Tricks
 
