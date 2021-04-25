@@ -35,3 +35,40 @@ r, radius - Enables rounded corners. The value given describes the radius. A per
 c, color - Set background color. This can be a color name defined in CSS such as ```Aquamarine```. There are also 3 random color modes, ```Random``` which is a mostly opaque random color, ```Random2``` a solid random color, and ```Random3``` a completely random value affecting both transparency and RGB. The words ```Off```, ```Transparent```, ```Clear```, and ```None``` will disable the background box as well as any color with a zeroed alpha value. Any integer or hexadecimal value may be passed. An RGB value will be converted to a solid ARGB color. Examples: ```c:White```, ```c:#ABCABC```, ```c:FF545454```, ```c:0xFAF0E6```, ```c:Random2```, ```c:None```. 
 
 m, margin - Set margins. This will extend the box. (% of A_ScreenWidth/A_ScreenHeight) 5vmin, 20px
+
+q, quality - 
+
+
+## Text Style
+
+t, time - Set the amount of milliseconds to display text on the screen. Examples: 3000
+
+a, anchor - Set the anchor point of the text field. "topleft" I'm not sure if this works correctly.
+
+x, left - Set x coordinate (% of background width) left, center, right, 10vw
+
+y, top - Set y coordinate (% of background height) top, center, bottom, 10vh
+
+w, width - Set width (% of background width)
+
+h, height - Set height (% of background height)
+
+m, margin - Set margin of text (% of background width) 2vw, 2%
+
+f, font - Set font. f:(avant garde itc)
+
+s, size - Set font size. (% of A_ScreenHeight) 12pt
+
+c, color - Set font color. Salmon, SlateBlue, 0x2736df, 0xff2736df, #2736df Please see: https://www.w3schools.com/cssref/css_colors.asp
+
+b, bold - Bold Text bold, b1, bold:true
+
+i, italic - Italicize Text. italic, i1, italic:true
+
+u, underline - Underline Text. underline, u1, underline:true
+
+j, justify - Justify Text. j:Left, j:Center j:right
+
+q, quality - Set Rendering Hint. (0-5, 4 is Anti-Alias recommended, 5 is cleartype and will cause issues with autosizing.)
+
+n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
