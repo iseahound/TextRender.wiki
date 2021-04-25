@@ -1,5 +1,3 @@
-# TextRender Methods and Properties
-
 ## Call
 
 TextRender(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen.
@@ -44,6 +42,6 @@ Rect() - [x,y,w,h] array.
 
 Bounds() - [x, y, x2, y2] array.
 
-# Callbacks
+## Callbacks
 
 OnEvent("Click", func), OnEvent("DoubleClick", func), OnEvent("RightClick", func), OnEvent("Hover", func)
