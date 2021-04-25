@@ -12,6 +12,7 @@
 * To increase the size of the text without increasing the font size, set the outline width to 1, and the outline color to your text color. Not only will this increase readability, but it will also decrease space between letters, saving you on-screen real estate! Example: ```outline:(stroke:1px)```
 * Create a interesting effect by making the text "eat" through the background. Use ```color:Delete``` or ```color:Erase``` as the text color.
 * If the text color is omitted, it defaults to white or black depending on the background color!
+* The text position can be independent of the background. Use x and y to position your text off the background box. 
 
 ### Styling Background
 
