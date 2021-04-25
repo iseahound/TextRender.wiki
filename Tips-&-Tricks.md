@@ -25,7 +25,7 @@
 * To avoid rendering to the screen, use ```Flush()``` instead. This does the same thing as ```Render()``` without modifying the screen. 
 * You must clean up any pointers returned by ```CopyToBitmap()``` and ```RenderToBitmap()``` with ```DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)```. Likewise for ```CopyToHBitmap()``` and ```RenderToHBitmap()```, ```DllCall("DeleteObject", "ptr", hbm)``` must be called. 
 * Save() must be called after Render(). Otherwise subsequent drawing operations will affect what is being saved. 
-* Use ```tr.GUID``` to check if the internal graphics has been changed. Use ```tr.Hash()``` to check if two states are identical. 
+* Use ```tr.GUID``` to check if the internal graphics has been changed and use ```tr.Hash()``` to check if two internal graphics states are identical. 
 
 ### Advanced Tricks
 
