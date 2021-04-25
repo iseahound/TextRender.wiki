@@ -34,7 +34,7 @@ r, radius - Enables rounded corners. The value given describes the radius. A per
 
 c, color - Set background color. This can be a color name defined in CSS such as ```Aquamarine```. There are also 3 random color modes, ```Random``` which is a mostly opaque random color, ```Random2``` a solid random color, and ```Random3``` a completely random value affecting both transparency and RGB. The words ```Off```, ```Transparent```, ```Clear```, and ```None``` will disable the background box as well as any color with a zeroed alpha value. Any integer or hexadecimal value may be passed. An RGB value will be converted to a solid ARGB color. Examples: ```c:White```, ```c:#ABCABC```, ```c:FF545454```, ```c:0xFAF0E6```, ```c:Random2```, ```c:None```. Default value: ```c:0xDD212121```. 
 
-m, margin - Set margin to extend the box outward. Each margin edge can be extended individually, [similar to CSS](https://www.w3schools.com/css/css_margin.asp). A percentage unit is defined as a percentage of the corresponding width or height. In the case that only one margin value is specified, it will be a percentage of the height only. Examples: ```m:5vmin```, ```m:20px```. Default value: ```1vmin```. Default unit: pixels. 
+m, margin - The margin extends outwards from the background box. Each margin edge can be extended individually, [similar to CSS](https://www.w3schools.com/css/css_margin.asp). A percentage unit is defined as a percentage of the corresponding width or height. In the case that only one margin value is specified, it will be a percentage of the height only. Examples: ```m:5vmin```, ```m:20px```. Default value: ```1vmin```. Default unit: pixels. 
 
 * ```m:(25px 50px)``` - Top and bottom margins are 25px; right and left margins are 50px.
 * ```m:(25px 50px 75px)``` - Top margin is 25px. Right and left margins are 50px. Bottom margin is 75px.
@@ -46,34 +46,43 @@ q, quality - Set text quality value as defined by the [TextRenderingHint enumera
 
 ## Text Style
 
-t, time - See above. 
+t, time - See above. A time value defined here will have lower precedence than above. 
 
-a, anchor - Set the anchor point of the text field. "topleft" I'm not sure if this works correctly.
+a, anchor - Sets the anchor point of the text field. See above.
 
-x, left - Set x coordinate (% of background width) left, center, right, 10vw
+x, left - The x coordinate of the text field. See above. (% of background width) left, center, right, 10vw
 
-y, top - Set y coordinate (% of background height) top, center, bottom, 10vh
+y, top - The y coordinate of the text field. See above. (% of background height) top, center, bottom, 10vh
 
-w, width - Set width (% of background width)
+w, width - The width of the text field. See above. (% of background width)
 
-h, height - Set height (% of background height)
+h, height - The height of the text field. See above. (% of background height)
 
-m, margin - Set margin of text (% of background width) 2vw, 2%
+m, margin - The margin extends outwards from the text field. See above. (% of background width) 2vw, 2%
 
 f, font - Set font. f:(avant garde itc)
 
 s, size - Set font size. (% of A_ScreenHeight) 12pt
 
-c, color - Set font color. Salmon, SlateBlue, 0x2736df, 0xff2736df, #2736df Please see: https://www.w3schools.com/cssref/css_colors.asp
+c, color - Set font color. See above. Salmon, SlateBlue, 0x2736df, 0xff2736df, #2736df Please see: https://www.w3schools.com/cssref/css_colors.asp
 
-b, bold - Bold Text bold, b1, bold:true
+b, bold - Bold text. Examples: ```b:1```, ```b:true```. Default value: None.
 
-i, italic - Italicize Text. italic, i1, italic:true
+i, italic - Italicize text. Examples: ```i:1```, ```i:true```. Default value: None.
 
-u, underline - Underline Text. underline, u1, underline:true
+u, underline - Underline text. Examples: ```u:1```, ```u:true```. Default value: None.
 
-j, justify - Justify Text. j:Left, j:Center j:right
+j, justify - Justify text. One of the words ```left```, ```center```, or ```right```. Can also be a value from ```0```-```2```. Examples: ```j:left```, ```j:right```. Default value: ```j:center```
+
+v, vertical - Vertical alignment. Justifies text in the vertical direction. One of the words ```top```, ```center```, or ```bottom```. Can also be a value from ```0```-```2```. Examples: ```v:center```, ```v:right```. Default value: ```v:top```
+
+n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
+
+z, condensed - 
+
+d, dropshadow - 
+
+o, outline - 
 
 q, quality - Set Rendering Hint. (0-5, 4 is Anti-Alias recommended, 5 is cleartype and will cause issues with autosizing.)
 
-n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
