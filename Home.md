@@ -20,7 +20,7 @@ When units are omitted they default to pixels unless otherwise specified.
 
 t, time - The amount of time to display text on the screen. The units can be in ``days``, ```hours```, ```minutes```, ```seconds```, or ```milliseconds```. Examples: ```t:6hours```, ```t:12min```, or ```t:30ms```. Default value: None. Default unit: milliseconds.
 
-a, anchor - Specifies the bias of the origin point. Useful for relocating the baseline from the top-left coordinate of the drawing, as an example, to the bottom left. Examples: ```a:bottom-right```, and ```a:center-center```. Default value: ```a:top-left```.
+a, anchor - Specifies the bias of the origin point. The background box is usually anchored to the top-left (x, y) coordinate. When this value is changed, the given (x, y) coordinate can be used to anchor any combination of ```top```, ```right```, ```bottom```, ```right```, and ```center```. Useful for relocating the baseline from the top-left coordinate of the drawing to the bottom-left. Examples: ```a:bottom-right```, ```a:bottomright```, ```a:center-center```. Default value: ```a:top-left```.
 
 x, left - The x coordinate. Usually an value given in pixels. The words ```left```, ```center```, and ```right``` can be used to place the box in those positions respectively. A percentage unit will refer to a percentage of the maximum screen width. Examples: ```x:500px```, ```x:right```, ```x:12%```, or ```x:33vw```. Default value: ```x:center```. Default unit: pixels. 
 
@@ -30,7 +30,7 @@ w, width - The width of the box. A percentage unit will refer to a percentage of
 
 h, height - The height of the box. A percentage unit will refer to a percentage of the maximum screen height. Examples: ```h:10vh```, ```h:10%```, ```h:92vmin```. Default value: simulated height of the text string. Default unit: pixels.
 
-r, radius - Enables rounded corners. The value given describes the radius. A percentage unit is defined as the percentage of the smaller of the width and height. Examples: ```r:16px```, ```r:2%```, ```r:5vmin```. Default unit: pixels.
+r, radius - Enables rounded corners. The value given describes the radius. A percentage unit is defined as the percentage of the smaller of the width or height. Examples: ```r:16px```, ```r:2%```, ```r:5vmin```. Default unit: pixels.
 
 c, color - Set background color. This can be a color name defined in CSS such as ```Aquamarine```. There are also 3 random color modes, ```Random``` which is a mostly opaque random color, ```Random2``` a solid random color, and ```Random3``` a completely random value affecting both transparency and RGB. The words ```Off```, ```Transparent```, ```Clear```, and ```None``` will disable the background box as well as any color with a zeroed alpha value. Any integer or hexadecimal value may be passed. An RGB value will be converted to a solid ARGB color. Examples: ```c:White```, ```c:#ABCABC```, ```c:FF545454```, ```c:0xFAF0E6```, ```c:Random2```, ```c:None```. 
 
@@ -41,7 +41,7 @@ q, quality -
 
 ## Text Style
 
-t, time - Set the amount of milliseconds to display text on the screen. Examples: 3000
+t, time - See above. 
 
 a, anchor - Set the anchor point of the text field. "topleft" I'm not sure if this works correctly.
 
