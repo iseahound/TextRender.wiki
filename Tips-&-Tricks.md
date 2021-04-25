@@ -21,11 +21,12 @@
 
 ### Methods and Properties
 
+* Although text cannot be rendered off screen, the whole picture can be recovered with ```Save()```, ```RenderToBitmap()```, and ```RenderToHBitmap()```.
+* Save() must be called after Render(), or subsequent drawing operations will have cleared what is being saved. 
 * The window handle can be retrieved with ```tr.hwnd```. 
 * ```tr.x```, ```tr.y```, may be inaccurate when it comes to off screen coordinates. To retrieve the exact coordinates try ```WindowLeft```, ```WindowTop```, ```WindowRight```, ```WindowBottom```, ```WindowWidth```, and ```WindowHeight```. If the user has moved the window you will have to use [WinGetPos](https://lexikos.github.io/v2/docs/commands/WinGetPos.htm) instead. 
 * To avoid rendering to the screen, use ```Flush()``` instead. This does the same thing as ```Render()``` without modifying the screen. 
 * You must clean up any pointers returned by ```CopyToBitmap()``` and ```RenderToBitmap()``` with ```DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)```. Likewise for ```CopyToHBitmap()``` and ```RenderToHBitmap()```, ```DllCall("DeleteObject", "ptr", hbm)``` must be called. 
-* Save() must be called after Render(). Otherwise subsequent drawing operations will affect what is being saved. 
 * Use ```tr.GUID``` to check if the internal graphics has been changed and use ```tr.Hash()``` to check if two internal graphics states are identical. 
 
 ### Advanced Tricks
