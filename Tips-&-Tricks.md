@@ -31,8 +31,4 @@
 
 ### Advanced Tricks
 
-* Grab the unique window id by calling tr.hwnd
-* Use the toggles .AlwaysOnTop(), .ClickThrough() and .ToggleVisible() to change properties of the window.
-* If you want to activate the window send .Show(1). By default .Show() will not activate the window.
-* If you want to name the window title, use the new constructor. a := new TextRender."Window Title")
-* Chaining properties is very useful. TextRender.Render("hi!", "color:Pink", "color:White").AlwaysOnTop().FreeMemory() will make a window that is not always on top, and cannot be edited since its Bitmap memory has been cleared.
+* Methods can be chained, as in ```tr.Draw(text1).Draw(text2).Render()```
