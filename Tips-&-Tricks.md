@@ -7,20 +7,25 @@
 
 ### Styling Text
 
-* Avoid using the glow parameter (3rd parameter in outline) it's very slow and will delay your render time. If you must use it, choose an small number less than 5px. Anything more will slow down your script.
-* If your text looks too small and you don't want to increase the font size, set the outline width to 1, and the outline color to your text color. Not only will this increase readability, but it will also decrease space between letters, saving your on-screen real estate! Example: o(1px) or outline:(stroke:1px)
-* You can speed up text rendering by setting quality (in the text parameter) to 0. This will disable anti-aliasing. You can create a cool stencil effect with q0 cNone o(1 Black) or quality:0 color:None outline:(stroke:1px color:Black)
-* If you want to make the text transparent, you should try color:Delete or color:Erase. This only works in textstyles, making the text "eat" through the background.
-* Recycle! Avoid TextRender.instances like TextRender.Render("x") and set them to an object. a := TextRender.Render("x") Now reuse object a as many times as you can in your script.
+* Speed up text rendering by setting the text quality to 0. This will disable anti-aliasing. Create a cool stencil effect with ```quality:0 color:None outline:(stroke:1px color:Black)```!
+* Avoid using the glow parameter in outline. It's very slow and will delay your render time. If you must use it, choose an number less than 5px. Anything more will slow down your script exponentially.
+* To increase the size of the text without increasing the font size, set the outline width to 1, and the outline color to your text color. Not only will this increase readability, but it will also decrease space between letters, saving you on-screen real estate! Example: ```outline:(stroke:1px)```
+* Create a interesting effect by making the text "eat" through the background. Use ```color:Delete``` or ```color:Erase``` as the text color.
+* If the text color is omitted, it defaults to white or black depending on the background color!
+
+### Styling Background
+
+* If you want to set the background to be transparent, you can use ```c:None```, ```c:Off```, ```c:Clear```, or ```c:Transparent```. Don't use ```w:0``` or ```h:0```. Even though they work - they act weird changing your x and y positions.
+
+### Methods and Properties
+
 * A note on Save() and Render(). Once something is rendered, it can still be saved. But the second you draw something new, by calling Draw() or Render() after an initial Render() - Save() will forget your first drawing and only save what was drawn after the last Render() call.
 * Take advantage of string notation. It's extremely concise, and just as fast as object notation. It's perfect for one-liners of the form TextRender.Render(text, backgroundstyles, textstyles)
 * Once you start reusing your TextRender.Object, it's time to switch to Object Notation for easier accessibility.
 * When using Object notation, try to avoid using one letter abbreviations such as text.c. Instead use text.color as it's easier to remember.
 * You can forget about a TextRender.Object if it has the time parameter set - it will self delete on expiry.
-
-### Styling Background
-
-* If you want to set the background to be transparent, you can use ```c:None```, ```c:Off```, ```c:Clear```, or ```c:Transparent```. Don't use ```w:0``` or ```h:0```. Even though they work - they act weird changing your x and y positions.
+* To avoid rendering to the screen, use ```Flush()``` instead. This does the same thing as ```Render()``` without modifying the screen. 
+* You must clean up any pointers returned by ```CopyToBitmap()``` and ```RenderToBitmap()``` with ```DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)```. Likewise for ```CopyToHBitmap()``` and ```RenderToHBitmap()```, ```DllCall("DeleteObject", "ptr", hbm)``` must be called. 
 
 ### Advanced Tricks
 
