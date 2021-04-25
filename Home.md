@@ -30,7 +30,7 @@ w, width - The width of the box. A percentage unit will refer to a percentage of
 
 h, height - The height of the box. A percentage unit will refer to a percentage of the maximum screen height. Examples: ```h:10vh```, ```h:10%```, ```h:92vmin```. Default value: simulated height of the text string. Default unit: pixels.
 
-r, radius - Enables rounded corners. The value given describes the radius. A percentage unit is defined as the percentage of the smaller of the width or height. Examples: ```r:16px```, ```r:2%```, ```r:5vmin```. Default unit: pixels.
+r, radius - Enables rounded corners. The value given describes the radius. A percentage unit is defined as the percentage of the smaller of the width or height. Examples: ```r:16px```, ```r:2%```, ```r:5vmin```. Default value: disabled, a.k.a. pointy square corners. Default unit: pixels.
 
 c, color - Set background color. This can be a color name defined in CSS such as ```Aquamarine```. There are also 3 random color modes, ```Random``` which is a mostly opaque random color, ```Random2``` a solid random color, and ```Random3``` a completely random value affecting both transparency and RGB. The words ```Off```, ```Transparent```, ```Clear```, and ```None``` will disable the background box as well as any color with a zeroed alpha value. Any integer or hexadecimal value may be passed. An RGB value will be converted to a solid ARGB color. Examples: ```c:White```, ```c:#ABCABC```, ```c:FF545454```, ```c:0xFAF0E6```, ```c:Random2```, ```c:None```. 
 
