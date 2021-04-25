@@ -41,7 +41,7 @@ m, margin - Set margin to extend the box outward. Each margin edge can be extend
 * ```m:(25px 50px 75px 100px)``` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
 * ```m:(top:25px right:50px bottom:75px left:100px)``` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
 
-q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. Examples: ```q:4```. Default value: ```q:4```, AntiAlias.
+q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. Examples: ```q:1```. Default value: ```q:4```, AntiAlias.
 
 
 ## Text Style
