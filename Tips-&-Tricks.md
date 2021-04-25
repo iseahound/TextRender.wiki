@@ -4,10 +4,10 @@
 
 * You can call TextRender(text, backgroundstyles, textstyles) by itself. Or you can make it into an object: a := TextRender(text, backgroundstyles, textstyles) Use this one-line format to save time and space!
 
-* You can call a.Draw("hi", "xCenter") multiple times, then call a.Render() with blank parameters to render all those draws on screen.
+* You can call tr.Draw("hi", "xCenter") multiple times, then call tr.Render() with blank parameters to render all those draws on screen.
 * If you need to display text on screen temporarily, take advantage of the time syntax - TextRender.Render("Au revoir.", "time:3000") - this will display "Au revoir." for 3 seconds, or 3000 milliseconds!
 
-* If you are memory-conscious, be sure to call a.FreeMemory() immediately after, since you only want to display static text.
+* If you are memory-conscious, be sure to call tr.FreeMemory() immediately after, since you only want to display static text.
 
 ### Styling Text
 
@@ -22,8 +22,11 @@
 * Once you start reusing your TextRender.Object, it's time to switch to Object Notation for easier accessibility.
 * When using Object notation, try to avoid using one letter abbreviations such as text.c. Instead use text.color as it's easier to remember.
 * You can forget about a TextRender.Object if it has the time parameter set - it will self delete on expiry.
+
+### Advanced Tricks
+
+* Grab the unique window id by calling tr.hwnd
 * Use the toggles .AlwaysOnTop(), .ClickThrough() and .ToggleVisible() to change properties of the window.
 * If you want to activate the window send .Show(1). By default .Show() will not activate the window.
-* Grab the unique window id by calling a.hwnd
 * If you want to name the window title, use the new constructor. a := new TextRender."Window Title")
 * Chaining properties is very useful. TextRender.Render("hi!", "color:Pink", "color:White").AlwaysOnTop().FreeMemory() will make a window that is not always on top, and cannot be edited since its Bitmap memory has been cleared.
