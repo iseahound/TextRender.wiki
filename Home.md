@@ -4,9 +4,9 @@
 
 px - pixel. Generally the default unit if omitted. 
 
-vh - 1% of viewport height. 0.01 * A_ScreenHeight
+vh - 1% of viewport height. (0.01 * A_ScreenHeight)
 
-vw - 1% of viewport width. 0.01 * A_ScreenWidth
+vw - 1% of viewport width. (0.01 * A_ScreenWidth)
 
 vmin - viewport width or the viewport height, whichever is smaller.
 
