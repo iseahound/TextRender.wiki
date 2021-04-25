@@ -34,9 +34,14 @@ r, radius - Enables rounded corners. The value given describes the radius. A per
 
 c, color - Set background color. This can be a color name defined in CSS such as ```Aquamarine```. There are also 3 random color modes, ```Random``` which is a mostly opaque random color, ```Random2``` a solid random color, and ```Random3``` a completely random value affecting both transparency and RGB. The words ```Off```, ```Transparent```, ```Clear```, and ```None``` will disable the background box as well as any color with a zeroed alpha value. Any integer or hexadecimal value may be passed. An RGB value will be converted to a solid ARGB color. Examples: ```c:White```, ```c:#ABCABC```, ```c:FF545454```, ```c:0xFAF0E6```, ```c:Random2```, ```c:None```. 
 
-m, margin - Set margins. This will extend the box. (% of A_ScreenWidth/A_ScreenHeight) 5vmin, 20px Examples: Default value: ```1vmin```. Default unit: pixels. 
+m, margin - Set margin to extend the box outward. Each margin edge can be extended individually, [similar to CSS](https://www.w3schools.com/css/css_margin.asp). A percentage unit is defined as a percentage of the corresponding width or height. In the case that only one margin value is specified, it will be a percentage of the height only. Examples: ```m:5vmin```, ```m:20px```. Default value: ```1vmin```. Default unit: pixels. 
 
-q, quality - 
+* ```m:(25px 50px)``` - Top and bottom margins are 25px; right and left margins are 50px.
+* ```m:(25px 50px 75px)``` - Top margin is 25px. Right and left margins are 50px. Bottom margin is 75px.
+* ```m:(25px 50px 75px 100px)``` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
+* ```m:(top:25px right:50px bottom:75px left:100px)``` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
+
+q, quality - Set text quality value as defined by the (TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. Examples: ```q:4```. Default value: ```q:4```, AntiAlias.
 
 
 ## Text Style
