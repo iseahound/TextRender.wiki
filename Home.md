@@ -72,9 +72,9 @@ i, italic - Italicize text. Examples: ```i:1```, ```i:true```. Default value: No
 
 u, underline - Underline text. Examples: ```u:1```, ```u:true```. Default value: None.
 
-j, justify - Justify text. One of the words ```left```, ```center```, or ```right```. Can also be a value from ```0```-```2```. Examples: ```j:left```, ```j:right```. Default value: ```j:center```
+j, justify - Justify text. One of the words ```left```, ```center```, or ```right```. Can also be a value from ```0```-```2```. Examples: ```j:left```, ```j:0```. Default value: ```j:center```
 
-v, vertical - Vertical alignment. Justifies text in the vertical direction. One of the words ```top```, ```center```, or ```bottom```. Can also be a value from ```0```-```2```. Examples: ```v:center```, ```v:right```. Default value: ```v:top```
+v, vertical - Vertical alignment. Justifies text in the vertical direction. One of the words ```top```, ```center```, or ```bottom```. Can also be a value from ```0```-```2```. Examples: ```v:center```, ```v:1```. Default value: ```v:top```
 
 n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
 
