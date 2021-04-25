@@ -2,7 +2,7 @@
 
 * You can call ```tr := TextRender(text, backgroundstyles, textstyles)``` by itself. Use this one-line format to save time and space!
 * You can call ```tr.Draw(text)``` multiple times, then call ```tr.Render()``` with blank parameters to render all those draws on screen.
-* If you need to display text on screen temporarily, take advantage of the time syntax: ```TextRender("Au revoir", "time:3000")``` — this will display "Au revoir" for 3 seconds!
+* If you need to display text on screen temporarily, take advantage of the time syntax: ```TextRender("Au revoir", "time:3000")``` — this will display "Au revoir" for 3 seconds! Note that this can be used without assigning to a variable, without ```tr :=```. 
 * If you are memory-conscious, be sure to call ```FreeMemory()``` immediately after to reduce memory usage by over 60%.
 
 ### Styling Text
