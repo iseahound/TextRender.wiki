@@ -17,6 +17,7 @@
 ### Styling Background
 
 * If you want to set the background to be transparent, you can use ```c:None```, ```c:Off```, ```c:Clear```, or ```c:Transparent```. Don't use ```w:0``` or ```h:0```. Even though they work - they act weird changing your x and y positions.
+* A random color can help keep your background boxes fresh. Try ```color:Random2``` for a random solid color. 
 
 ### Methods and Properties
 
