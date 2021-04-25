@@ -24,7 +24,8 @@ a, anchor - Specifies the bias of the origin point. Useful for relocating the ba
 
 x, left - x coordinate. Usually an value given in pixels. The words ```left```, ```center```, and ```right``` can be used to place the box in those positions respectively. A percentage unit will refer to a percentage of the maximum screen width. Examples: ```x:500px```, ```x:right```, ```x:12%```, or ```x:33vw```. Default value: ```x:center```. Default unit: pixels. 
 
-y, top - Set y coordinate. Examples: 200, 200px, bottom, 75vh
+y, top - y coordinate. Usually an value given in pixels. The words ```top```, ```center```, and ```bottom``` can be used to place the box in those positions respectively. A percentage unit will refer to a percentage of the maximum screen height. Examples: ```y:200px```, ```y:bottom```, ```y:83%```, or ```y:75vh```. Default value: ```y:center```. Default unit: pixels.
+
 w, width - Set width. Examples: 12px, 67%, 10vmin
 h, height - Set height. Examples: 10vh, 10%, 10vw, 10vmin
 r, radius - Set radius of rounded corners. (percentage is defined as a percentage of the smaller background width/height.) Examples: 8, 8px, 8%, 8vmin
