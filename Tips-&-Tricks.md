@@ -23,8 +23,8 @@
 ### Methods and Properties
 
 * Although text cannot be rendered off screen with ```Render()```, the whole picture can be recovered with ```Save()```, ```RenderToBitmap()```, and ```RenderToHBitmap()```.
-* ```RenderOnScreen()``` will render the entire canvas. Although it preforms slower than ```Render()```, it is optimized to fall back to ```Render()``` when the entire object is in the visible screen area.
-* Using ```RenderOnScreen()``` may cause objects to be mispositioned. This is the reason why ```Render()``` is the default. 
+* ```RenderOnScreen()``` will render the entire canvas. Although it preforms slower than ```Render()```, it is optimized to fall back to ```Render()``` when the entire object is in the visible screen area. It's the best of both worlds!
+* Using ```RenderOnScreen()``` may cause objects to be mispositioned. That's why ```Render()``` is the default. 
 * Save() must be called after Render(), or subsequent drawing operations will have cleared what is being saved. 
 * The window handle can be retrieved with ```tr.hwnd```. 
 * ```tr.x```, ```tr.y```, may be inaccurate when it comes to off screen coordinates. To retrieve the exact coordinates try ```WindowLeft```, ```WindowTop```, ```WindowRight```, ```WindowBottom```, ```WindowWidth```, and ```WindowHeight```. If the user has moved the window you will have to use [WinGetPos](https://lexikos.github.io/v2/docs/commands/WinGetPos.htm) instead. 
