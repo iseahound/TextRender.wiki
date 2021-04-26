@@ -4,8 +4,7 @@
 * [Background and Text Styles](https://github.com/iseahound/TextRender/wiki/Styles)
 * [Tips & Tricks](https://github.com/iseahound/TextRender/wiki/Tips-&-Tricks)
 
-## Other Graphics Libraries
+## Also check out:
 
-* [ImagePut/ImageEqual](https://github.com/iseahound/ImagePut)
-* ImageRender
-* TextRender (you are here.)
+* [ImagePut/ImageEqual](https://github.com/iseahound/ImagePut) - Image library to deal with windows image data types. 
+* ImageRender - Draw images on screen. 
