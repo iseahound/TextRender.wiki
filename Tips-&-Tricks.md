@@ -8,9 +8,11 @@
 
 ### Styling Text
 
+* Setting the quality of the text to ClearType will improve the overall look of the text on mostly opaque backgrounds. By default, ClearType is only enabled when the background color is completely opaque. Example: ```q:5```
+* Increase the readability without increasing font size, by setting the outline stroke to 1. This creates a pseudo-bold effect. For small font sizes, it will decrease the space between letters, saving you on-screen real estate! Example: ```outline:(stroke:1px)``` or ```o:(1px)```
+* Use an alternative rendering process by setting the outline stroke to 0 pixels. Whether this is an improvement depends on the font and font size used. Example: ```outline:(stroke:0px)``` or ```o:(0px)```
 * Speed up text rendering by setting the text quality to 0. This will disable anti-aliasing. Create a cool stencil effect with ```quality:0 color:None outline:(stroke:1px color:Black)```!
 * Avoid using the glow parameter in outline. It's very slow and will delay your render time. If you must use it, choose an number less than 5px. Anything more will slow down your script exponentially.
-* To increase the size of the text without increasing the font size, set the outline width to 1, and the outline color to your text color. Not only will this increase readability, but it will also decrease space between letters, saving you on-screen real estate! Example: ```outline:(stroke:1px)```
 * Create a interesting effect by making the text "eat" through the background. Use ```color:Delete``` or ```color:Erase``` as the text color.
 * If the text color is omitted, it defaults to white or black depending on the background color!
 * The text position can be independent of the background. Use x and y to position your text off the background box. 
