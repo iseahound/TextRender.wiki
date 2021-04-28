@@ -34,6 +34,28 @@ Hash() - Generates a CRC32 hash of the internal canvas. Use ```.GUID``` to check
 
 DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Useful for drawing on another surface. Same params as Draw(). 
 
+## Callbacks
+
+Use like ```OnEvent("LeftMouseDown", callbackfunction)```.
+
+* LeftMouseDown
+* LeftMouseUp
+* LeftMouseDoubleClick
+* RightMouseDown
+* RightMouseUp
+* RightMouseDoubleClick
+* MiddleMouseDown
+* MiddleMouseUp
+* MiddleMouseDoubleClick
+* MouseOver
+* MouseLeave
+
+Default events can be retrieved via:
+
+* ```this.EventCopyText```
+* ```this.EventMoveWindow```
+* ```this.EventShowCoordinates```
+
 ## Coordinates
 
 x, y, w, h, x2, y2 as in ```obj.x```
@@ -41,7 +63,3 @@ x, y, w, h, x2, y2 as in ```obj.x```
 Rect() - [x,y,w,h] array. 
 
 Bounds() - [x, y, x2, y2] array.
-
-## Callbacks
-
-OnEvent("Click", func), OnEvent("DoubleClick", func), OnEvent("RightClick", func), OnEvent("Hover", func)
