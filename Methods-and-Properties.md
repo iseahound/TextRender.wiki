@@ -56,6 +56,8 @@ Default events can be retrieved via:
 * ```this.EventMoveWindow```
 * ```this.EventShowCoordinates```
 
+Example: ```this.OnEvent("LeftMouseDown", this.EventShowCoordinates)``` will overwrite the default event for left click with the default event for middle click. 
+
 ## Coordinates
 
 x, y, w, h, x2, y2 as in ```obj.x```
