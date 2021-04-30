@@ -89,3 +89,11 @@ x, y, w, h, x2, y2 as in ```obj.x```
 Rect() - [x,y,w,h] array. 
 
 Bounds() - [x, y, x2, y2] array.
+
+## Properties
+
+chars - Gets the number of characters displayed on screen.
+
+words - Gets the number of words displayed. Supports all languages.
+
+lines - Gets the number of lines displayed.
