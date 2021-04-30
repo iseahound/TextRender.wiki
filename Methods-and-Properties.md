@@ -64,7 +64,7 @@ To create a custom event using a function:
     tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
     tr.OnEvent("MiddleMouseDown", Func("fn")) ; On v2 omit Func()
     
-    fn(this) { ; this must be the first parameter.
+    fn(this) { ; "this" must be the first parameter.
         WinGetPos x, y, w, h, % "ahk_id " this.hwnd
         TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
     }
@@ -76,7 +76,7 @@ When using a method, omit "this" as a parameter.
     tr.OnEvent("MiddleMouseDown", cls.fn)
     
     class cls {
-        fn() { ; this must be the first parameter.
+        fn() { ; Do not include "this" as a parameter. It is implicit.
             WinGetPos x, y, w, h, % "ahk_id " this.hwnd
             TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
         }
