@@ -58,6 +58,30 @@ Default events can be retrieved via:
 
 Example: ```this.OnEvent("LeftMouseDown", this.EventShowCoordinates)``` will overwrite the default event for left click with the default event for middle click. 
 
+To create a custom event using a function:
+
+    #include TextRender.ahk
+    tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
+    tr.OnEvent("MiddleMouseDown", Func("fn")) ; On v2 omit Func()
+    
+    fn(this) { ; this must be the first parameter.
+        WinGetPos x, y, w, h, % "ahk_id " this.hwnd
+        TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
+    }
+
+When using a method, omit "this" as a parameter.
+
+    #include TextRender (for v1).ahk
+    tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
+    tr.OnEvent("MiddleMouseDown", cls.fn)
+    
+    class cls {
+        fn() { ; this must be the first parameter.
+            WinGetPos x, y, w, h, % "ahk_id " this.hwnd
+            TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
+        }
+    }
+
 ## Coordinates
 
 x, y, w, h, x2, y2 as in ```obj.x```
