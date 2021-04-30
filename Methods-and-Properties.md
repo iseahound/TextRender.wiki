@@ -71,7 +71,7 @@ To create a custom event using a function:
 
 When using a method, omit "this" as a parameter.
 
-    #include TextRender (for v1).ahk
+    #include TextRender.ahk
     tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
     tr.OnEvent("MiddleMouseDown", cls.fn)
     
