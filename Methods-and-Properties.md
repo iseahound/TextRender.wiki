@@ -36,7 +36,7 @@ DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Useful for drawing on an
 
 ## Callbacks
 
-Use like ```OnEvent("LeftMouseDown", callbackfunction)```.
+Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
 
 * LeftMouseDown
 * LeftMouseUp
