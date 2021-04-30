@@ -92,10 +92,6 @@ Bounds() - [x, y, x2, y2] array.
 
 ## Properties
 
-    tr := TextRender()
+chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
 
-```tr.chars``` - Gets the number of characters displayed on screen.
-
-```tr.words``` - Gets the number of words displayed. Supports all languages.
-
-```tr.lines``` - Gets the number of lines displayed.
+GUID - This property is changed whenever the internal canvas is changed. Every draw action sets a new GUID. Every removal of drawings also sets a new GUID. To compare whether two states of the internal canvas are identical, use Hash(). Note that .GUID is faster than Hash() as Hash() requires computation while .GUID does not. 
