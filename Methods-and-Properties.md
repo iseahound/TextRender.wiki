@@ -92,8 +92,10 @@ Bounds() - [x, y, x2, y2] array.
 
 ## Properties
 
-chars - Gets the number of characters displayed on screen.
+    tr := TextRender()
 
-words - Gets the number of words displayed. Supports all languages.
+```tr.chars``` - Gets the number of characters displayed on screen.
 
-lines - Gets the number of lines displayed.
+```tr.words``` - Gets the number of words displayed. Supports all languages.
+
+```tr.lines``` - Gets the number of lines displayed.
