@@ -16,7 +16,7 @@ When units are omitted they default to pixels unless otherwise specified.
 
 ## Background Style
 
-t, time - The amount of time to display text on the screen. The units can be in ``days``, ```hours```, ```minutes```, ```seconds```, or ```milliseconds```. Examples: ```t:6hours```, ```t:12min```, or ```t:30ms```. Default value: None. Default unit: milliseconds.
+t, time - The amount of time to display text on the screen. The units can be in ``days``, ```hours```, ```minutes```, ```seconds```, or ```milliseconds```. Built-in options include ```auto``` which uses a metric of 200 words per minute, and ```fast``` which is useful for lingering text on screen. Examples: ```t:6hours```, ```t:12min```, or ```t:auto```. Default value: None. Default unit: milliseconds.
 
 a, anchor - Specifies the bias of the origin point. The background box is usually anchored to the top-left (x, y) coordinate. When this value is changed, the given (x, y) coordinate can be used to anchor any combination of ```top```, ```right```, ```bottom```, ```right```, and ```center```. Useful for relocating the baseline from the top-left coordinate of the drawing to the bottom-left. The values ```1```-```9``` can also be used. Examples: ```a:bottom-right```, ```a:bottomright```, ```a:center-center```. Default value: ```a:top-left```.
 
@@ -38,9 +38,6 @@ m, margin - The margin extends outwards from the background box. Each margin edg
 * ```m:(25px 50px 75px)``` - Top margin is 25px. Right and left margins are 50px. Bottom margin is 75px.
 * ```m:(25px 50px 75px 100px)``` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
 * ```m:(top:25px right:50px bottom:75px left:100px)``` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
-
-q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. Examples: ```q:1```. Default value: ```q:4```, AntiAlias.
-
 
 ## Text Style
 
@@ -82,4 +79,4 @@ d, dropshadow -
 
 o, outline - 
 
-q, quality - Set Rendering Hint. (0-5, 4 is Anti-Alias recommended, 5 is cleartype and will cause issues with autosizing.)
+q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. By default, cleartype (5) is used for all opaque background colors, and AntiAlias (4) is used for all transparent background colors. Examples: ```q:1```. Default value: ```q:4```.
