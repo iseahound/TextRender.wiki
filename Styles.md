@@ -73,7 +73,7 @@ v, vertical - Vertical alignment. Justifies text in the vertical direction. One 
 
 n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
 
-z, condensed - 
+z, condensed - Used when there is a narrow version of the same font. For example: ```f:(Arial) z:(Arial Narrow)```. When the regular font would render outside of the screen area, the narrow font is substituted instead. 
 
 d, dropshadow -
 
