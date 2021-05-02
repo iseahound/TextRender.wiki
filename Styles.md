@@ -71,7 +71,7 @@ j, justify - Justify text. One of the words ```left```, ```center```, or ```righ
 
 v, vertical - Vertical alignment. Justifies text in the vertical direction. One of the words ```top```, ```center```, or ```bottom```. Can also be a value from ```0```-```2```. Examples: ```v:top```, ```v:center```, or ```v:bottom```. Default value: ```v:top```
 
-n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
+n, noWrap - Disable text wrapping. Text wrapping is when a line that extends past the right boundary of a text field will be shown as the second line of the text. To only use the newline character to delimit lines use: ```n:1```, ```n:true```
 
 z, condensed - Used when there is a narrow version of the same font. For example: ```f:(Arial) z:(Arial Narrow)```. When the regular font would render outside of the screen area, the narrow font is substituted instead. 
 
@@ -84,15 +84,15 @@ d, dropshadow -
 * opacity:0.5 - opacity is at 50%. you might want to do 50% if you like integers.
 * size:10px - extends the edges by 10 pixels.
 
-So dropshadow:(h:50px v:50px b:5px c:Black o:50% s:10px) would be used. Based on: https://www.w3schools.com/css/css3_shadows.asp dropshadow:(50px 50px 5px Black 50% 10px) will work but position of elements matter.
+So ```dropshadow:(h:50px v:50px b:5px c:Black o:50% s:10px)``` would be used. Based on: https://www.w3schools.com/css/css3_shadows.asp
 
 o, outline - 
 
 * stroke:1px - a one pixel outline does wonders to increase the readability of text without changing the font size.
 * color:Blue - outline color.
-* glow:7px - extends the edge (counting from the end of the outline) and creates a glow of 7pixels. Try to use a value less than 4 pixels if you want fast rendering.
+* glow:7px - extends the edge (counting from the end of the outline) and creates a glow of 7pixels. Try to use a value of 5 pixels or less if you want fast rendering.
 * tint:Purple - specifies the glow tint. This will give the glow a unique color.
 
-So outline:(stroke:1px color:Blue glow:7px tint:purple) would be used.
+So ```outline:(stroke:1px color:Blue glow:7px tint:purple)``` would be used.
 
 q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. By default, cleartype (5) is used for all opaque background colors, and AntiAlias (4) is used for all transparent background colors. Examples: ```q:1```. Default value: ```q:4```.
