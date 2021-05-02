@@ -84,7 +84,9 @@ d, dropshadow -
 * opacity:0.5 - opacity is at 50%. you might want to do 50% if you like integers.
 * size:10px - extends the edges by 10 pixels.
 
-So ```dropshadow:(h:50px v:50px b:5px c:Black o:50% s:10px)``` would be used. Based on: https://www.w3schools.com/css/css3_shadows.asp
+Example: ```dropshadow:(h:50px v:50px b:5px c:Black o:50% s:10px)``` 
+
+Based on: https://www.w3schools.com/css/css3_shadows.asp
 
 o, outline - 
 
@@ -93,6 +95,6 @@ o, outline -
 * glow:7px - extends the edge (counting from the end of the outline) and creates a glow of 7pixels. Try to use a value of 5 pixels or less if you want fast rendering.
 * tint:Purple - specifies the glow tint. This will give the glow a unique color.
 
-So ```outline:(stroke:1px color:Blue glow:7px tint:purple)``` would be used.
+Example: ```outline:(stroke:1px color:Blue glow:7px tint:purple)```
 
 q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. By default, cleartype (5) is used for all opaque background colors, and AntiAlias (4) is used for all transparent background colors. Examples: ```q:1```. Default value: ```q:4```.
