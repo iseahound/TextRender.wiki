@@ -75,8 +75,24 @@ n, noWrap - Disable text wrapping. noWrap, n:owrap, n1, n:true, neqyehujbdawaw
 
 z, condensed - 
 
-d, dropshadow - 
+d, dropshadow -
+
+* horizontal:50px - denotes the horizontal offset.
+* vertical:50px - denotes the vertical offset.
+* blur:5px - blurs by 5 pixels (radius)
+* color:Black - changes color to black.
+* opacity:0.5 - opacity is at 50%. you might want to do 50% if you like integers.
+* size:10px - extends the edges by 10 pixels.
+
+So dropshadow:(h:50px v:50px b:5px c:Black o:50% s:10px) would be used. Based on: https://www.w3schools.com/css/css3_shadows.asp dropshadow:(50px 50px 5px Black 50% 10px) will work but position of elements matter.
 
 o, outline - 
+
+* stroke:1px - a one pixel outline does wonders to increase the readability of text without changing the font size.
+* color:Blue - outline color.
+* glow:7px - extends the edge (counting from the end of the outline) and creates a glow of 7pixels. Try to use a value less than 4 pixels if you want fast rendering.
+* tint:Purple - specifies the glow tint. This will give the glow a unique color.
+
+So outline:(stroke:1px color:Blue glow:7px tint:purple) would be used.
 
 q, quality - Set text quality value as defined by the [TextRenderingHint enumeration](https://docs.microsoft.com/en-us/dotnet/api/system.drawing.text.textrenderinghint?view=net-5.0). A value from ```0``` to ```5```. By default, cleartype (5) is used for all opaque background colors, and AntiAlias (4) is used for all transparent background colors. Examples: ```q:1```. Default value: ```q:4```.
