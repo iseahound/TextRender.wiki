@@ -1,6 +1,7 @@
 ### Helpful Tips
 
 * You can call ```tr := TextRender(text, backgroundstyles, textstyles)``` by itself. Use this one-line format to save time and space!
+* You can use object notation ```TextRender("Alert!", {time:3000, color:"Blue"})``` instead of string notation ```TextRender("Alert!", "time:3000 color:Blue")```. 
 * To draw multiple layers, call ```tr.Draw(text)``` multiple times, then call ```tr.Render()``` with blank parameters to render all those draws on screen.
 * If you need to display text on screen temporarily, take advantage of the time syntax: ```TextRender("Au revoir", "time:3000")``` — this will display "Au revoir" for 3 seconds! Note that this can be used without assigning the expression to a variable! 
 * If you are memory-conscious, be sure to call ```FreeMemory()``` immediately after to reduce memory usage by over 60%.
