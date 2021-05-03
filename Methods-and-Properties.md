@@ -20,7 +20,7 @@ Clear() - Display a blank screen.
 
 Sleep(milliseconds) - Shows a blank screen for the specified number of milliseconds.
 
-Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one.
+Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
 
 FreeMemory() - Frees the drawing canvas while unaffecting the current display on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. 
 
