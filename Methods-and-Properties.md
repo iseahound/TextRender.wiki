@@ -1,6 +1,12 @@
+   tr := TextRender("hello world!", "time:3000")
+
 ## Call
 
-TextRender(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen.
+TextRender(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen above all other windows. 
+
+TextRenderDesktop(Text, BackgroundStyle, TextStyle) - Displays on the desktop behind all other windows.
+
+TextRenderWallpaper(Text, BackgroundStyle, TextStyle) - Displays behind desktop icons. Only supported on Windows 10. The completed render is not clickable. 
 
 ## Methods
 
