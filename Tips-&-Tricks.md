@@ -6,6 +6,7 @@
 * If you need to display text on screen temporarily, take advantage of the time syntax: ```TextRender("Au revoir", "time:3000")``` — this will display "Au revoir" for 3 seconds! Note that this can be used without assigning the expression to a variable! 
 * If you are memory-conscious, be sure to call ```FreeMemory()``` immediately after to reduce memory usage by over 60%.
 * Tired of objects being clipped by the edges of the screen? Try ```RenderOnScreen()``` instead. 
+* Place ```SetBatchLines -1``` at the top of your script for a 2x speedup. 
 
 ### Styling Text
 
