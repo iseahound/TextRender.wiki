@@ -1,6 +1,6 @@
 This page documents the internal structure.
 
-## Graphics
+# Graphics
 
 this.hwnd - A window handle that uniquely identifies the window. 
 
