@@ -1,5 +1,17 @@
 This page documents the internal structure.
 
+## Graphics
+
+this.hwnd - A window handle that uniquely identifies the window. 
+
+this.hdc - A handle to a GDI device context.
+
+this.hbm - A handle to a device independent bitmap. Because this bitmap is in use, it is recommended to use CopyToHBitmap() instead.
+
+this.obm
+
+this.gfx - A GDI+ graphics handle.
+
 ## Bitmap Structure
 
 this.BitmapLeft
@@ -55,3 +67,21 @@ this.chars - Number of characters that can be shown.
 this.words - Number of words that can be shown.
 
 this.lines - Number of lines that can be shown.
+
+## Other
+
+this.events
+
+this.layers
+
+this.drawing
+
+this.data
+
+this.styles
+
+this.status
+
+this.friend1 - An instance of TextRender() used by EventShowCoordinates
+
+this.friend2 - An instance of TextRender() used by EventCopyText
