@@ -12,6 +12,14 @@ this.obm
 
 this.gfx - A GDI+ graphics handle.
 
+# Canvas vs. Bitmap vs. Window
+
+The bitmap is the size of the user's screen. It is represented in memory and corresponds to pixels. The canvas is an abstraction over the bitmap and contains coordinates that lie outside of the bitmap. If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. Thus the canvas only partially corresponds to pixels. The window is a subset of the bitmap that has been drawn on. 
+
+To determine if the bitmap has been changed, use ```this.Hash()``` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the ```this.status``` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Note that since objects drawn off screen do not affect the bitmap yet count as a canvas change.
+
+Finally ```this.drawing``` contains the publishing state of the window. After every render, if the window needs to be cleaned this.drawing is set to false. The next call to Draw() will clean the internal canvas. As such, even though the image on screen has not changed, calls which rely on the internal canvas such as Save() will have undesired behavior. 
+
 ## Bitmap Structure
 
 this.BitmapLeft
@@ -70,9 +78,9 @@ this.lines
 
 ## Other
 
-this.events
+this.events - Used by OnEvent().
 
-this.layers
+this.layers - A history of all Draw() calls. Refreshed after Render(). 
 
 this.drawing
 
@@ -86,7 +94,7 @@ this.friend1 - An instance of TextRender() used by EventShowCoordinates.
 
 this.friend2 - An instance of TextRender() used by EventCopyText.
 
-## TextRender class
+# TextRender class
 
 gdiplus - Number of gdiplus instances.
 
