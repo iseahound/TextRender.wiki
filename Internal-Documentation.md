@@ -20,6 +20,14 @@ To determine if the bitmap has been changed, use ```this.Hash()``` which returns
 
 Finally ```this.drawing``` contains the publishing state of the window. After every render, if the window needs to be cleaned this.drawing is set to false. The next call to Draw() will clean the internal canvas. As such, even though the image on screen has not changed, calls which rely on the internal canvas such as Save() will have undesired behavior. 
 
+## State
+
+this.Hash() - Detect changes in the bitmap state. Slow.
+
+this.status - Generated after every change in the canvas state. Fast. 
+
+this.drawing - True if Draw() has been called at least once. False after a rendering action takes place. 
+
 ## Bitmap Structure
 
 this.BitmapLeft
@@ -82,13 +90,9 @@ this.events - Used by OnEvent().
 
 this.layers - A history of all Draw() calls. Refreshed after Render(). 
 
-this.drawing
-
 this.data - The first parameter of Draw().
 
 this.styles - The second and third parameters of Draw().
-
-this.status
 
 this.friend1 - An instance of TextRender() used by EventShowCoordinates.
 
