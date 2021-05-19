@@ -14,7 +14,7 @@ this.BitmapWidth
 
 this.BitmapHeight
 
-this.BitmapStride - 4 color channels * this.BitmapWidth
+this.BitmapStride - 4 color channels × this.BitmapWidth
 
 this.BitmapBits - A pointer to the bitmap pixels. 
 
