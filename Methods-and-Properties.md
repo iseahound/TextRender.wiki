@@ -1,4 +1,5 @@
-    tr := TextRender("hello world!", "time:3000")
+    #include TextRender.ahk
+    tr := TextRender("hello world!", "time:3000 color:MintCream")
 
 ## Call
 
@@ -100,4 +101,4 @@ Bounds() - [x, y, x2, y2] array.
 
 chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
 
-GUID - This property is changed whenever the internal canvas is changed. Every draw action sets a new GUID. Every removal of drawings also sets a new GUID. To compare whether two states of the internal canvas are identical, use Hash(). Note that .GUID is faster than Hash() as Hash() requires computation while .GUID does not. 
+status - This property is changed whenever the internal canvas is changed. Every draw action sets a random signed 32-bit integer as the status. Clearing the canvas also sets a new status. To compare whether two states of the internal canvas are pixel identical, use Hash() or RtlCompareMemory. Note that the status property is faster than computing a CRC32 with Hash().
