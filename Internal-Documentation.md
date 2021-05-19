@@ -62,11 +62,11 @@ this.w
 
 this.h
 
-this.chars - Number of characters that can be shown.
+this.chars
 
-this.words - Number of words that can be shown.
+this.words
 
-this.lines - Number of lines that can be shown.
+this.lines
 
 ## Other
 
@@ -76,12 +76,20 @@ this.layers
 
 this.drawing
 
-this.data
+this.data - The first parameter of Draw().
 
-this.styles
+this.styles - The second and third parameters of Draw().
 
 this.status
 
-this.friend1 - An instance of TextRender() used by EventShowCoordinates
+this.friend1 - An instance of TextRender() used by EventShowCoordinates.
 
-this.friend2 - An instance of TextRender() used by EventCopyText
+this.friend2 - An instance of TextRender() used by EventCopyText.
+
+## TextRender class
+
+gdiplus - Number of gdiplus instances.
+
+pToken
+
+windows - An array of all instances’ window handles. 
