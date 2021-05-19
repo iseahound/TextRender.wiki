@@ -1,6 +1,6 @@
 This page documents the internal structure.
 
-# Graphics
+## Graphics
 
 this.hwnd - A window handle that uniquely identifies the window. 
 
@@ -12,7 +12,7 @@ this.obm
 
 this.gfx - A GDI+ graphics handle.
 
-# Canvas vs. Bitmap vs. Window
+## Canvas vs. Bitmap vs. Window
 
 The bitmap is the size of the user's screen. It is represented in memory and corresponds to pixels. The canvas is an abstraction over the bitmap and contains coordinates that lie outside of the bitmap. If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. Thus the canvas only partially corresponds to pixels. The window is a subset of the bitmap that has been drawn on. 
 
@@ -98,7 +98,7 @@ this.friend1 - An instance of TextRender() used by EventShowCoordinates.
 
 this.friend2 - An instance of TextRender() used by EventCopyText.
 
-# TextRender class
+## TextRender class
 
 gdiplus - Number of gdiplus instances.
 
