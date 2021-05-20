@@ -57,6 +57,8 @@ Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspi
 * MouseOver
 * MouseLeave
 
+* CanvasChange
+
 Default events can be retrieved via:
 
 * ```this.EventCopyText```
