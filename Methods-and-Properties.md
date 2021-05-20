@@ -57,7 +57,9 @@ Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspi
 * MouseOver
 * MouseLeave
 
-* CanvasChange
+Special
+
+* CanvasChange - After Draw() or Clear() completes.
 
 Default events can be retrieved via:
 
