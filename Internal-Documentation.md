@@ -6,7 +6,7 @@ this.hwnd - A window handle that uniquely identifies the window.
 
 this.hdc - A handle to a GDI device context.
 
-this.hbm - A handle to a device independent bitmap. Because this bitmap is in use, it is recommended to use CopyToHBitmap() instead.
+this.hbm - A handle to a device independent bitmap. Use CopyToHBitmap() for an separate copy.
 
 this.obm
 
