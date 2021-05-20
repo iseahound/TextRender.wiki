@@ -24,7 +24,7 @@ Finally ```this.drawing``` contains the publishing state of the window. After ev
 
 this.Hash() - Detect changes in the bitmap state. Slow.
 
-this.status - Generated after every change in the canvas state. Fast. 
+this.status - Generated after every change in the canvas state. Fast. Instead of checking this value, try ```OnEvent("CanvasChange", callback)```. 
 
 this.drawing - True if Draw() or Clear() has been called at least once. False after a rendering action takes place. 
 
