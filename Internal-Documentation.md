@@ -18,7 +18,7 @@ The bitmap is the size of the user's screen. It is represented in memory and cor
 
 To determine if the bitmap has been changed, use ```this.Hash()``` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the ```this.status``` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Note that since objects drawn off screen do not affect the bitmap yet count as a canvas change.
 
-Finally ```this.drawing``` contains the publishing state of the window. After every render, if the window needs to be cleaned this.drawing is set to false. The next call to Draw() will clean the internal canvas. As such, even though the image on screen has not changed, calls which rely on the internal canvas such as Save() will have undesired behavior. 
+Finally ```this.drawing``` contains the publishing state of the window. After every render, if the canvas needs to be cleaned this.drawing is set to false. The next call to Draw() will clean the internal canvas. As such, even though the image on screen has not changed, calls which rely on the internal canvas such as Save() will have undesired behavior. 
 
 ## State
 
@@ -26,7 +26,7 @@ this.Hash() - Detect changes in the bitmap state. Slow.
 
 this.status - Generated after every change in the canvas state. Fast. 
 
-this.drawing - True if Draw() has been called at least once. False after a rendering action takes place. 
+this.drawing - True if Draw() or Clear() has been called at least once. False after a rendering action takes place. 
 
 ## Bitmap Structure
 
