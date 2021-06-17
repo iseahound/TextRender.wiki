@@ -1,5 +1,11 @@
 This page documents the internal structure.
 
+## Buffer
+
+this.ptr - A pointer to the bitmap pixels from CreateDIBSection.
+
+this.size - The size of the pointer to the bitmap pixels. 
+
 ## Graphics
 
 this.hwnd - A window handle that uniquely identifies the window. 
@@ -22,9 +28,9 @@ Finally ```this.drawing``` contains the publishing state of the window. After ev
 
 ## State
 
-this.Hash() - Detect changes in the bitmap state. Slow.
+this.Hash() - A 32-bit CRC32 hash of the bitmap pixels. Slow.
 
-this.status - Generated after every change in the canvas state. Try ```OnEvent("CanvasChange", callback)``` as an alternative. 
+this.status - A 32-bit integer generated after every change in the canvas state. As an alternative to checking this value, try ```OnEvent("CanvasChange", callback)```.
 
 this.drawing - True if Draw() or Clear() has been called at least once. False after a rendering action takes place. 
 
@@ -42,11 +48,7 @@ this.BitmapWidth
 
 this.BitmapHeight
 
-this.BitmapStride - 4 color channels × this.BitmapWidth
-
-this.BitmapBits - A pointer to the bitmap pixels. 
-
-this.BitmapSize - The size of the pointer to the bitmap pixels. 
+Stride should be manually calculated as 4 color channels × this.BitmapWidth.
 
 ## Window Coordinates
 
