@@ -30,6 +30,10 @@ Displays behind desktop icons. Only supported on Windows 10. The completed rende
 
 Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen.
 
+    ; Create a TextRender instance and shows text on the screen.
+    tr := TextRender()
+    tr.Render("oof")
+
 Draw(Text, BackgroundStyle, TextStyle) - Draws on a separate layer. Call Render() with no parameters to display on screen.
 
 Flush() - Mimic the effects of Render() without drawing to the screen. 
