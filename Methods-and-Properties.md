@@ -34,7 +34,7 @@ Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen.
     tr := TextRender()
     tr.Render("oof")
 
-Draw(Text, BackgroundStyle, TextStyle) - Draws on a separate layer in the graphics buffer. Call Render() to display on screen.
+Draw(Text, BackgroundStyle, TextStyle) - Draws a separate layer in the graphics buffer. Call Render() to display on screen.
 
     ; Draw is useful for combining multiple layers of text.
     tr := TextRender()
