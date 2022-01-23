@@ -6,10 +6,17 @@ BackgroundStyle - Accepts a formatted style string or style object. See [Backgro
 
 TextStyle - Accepts a formatted style string or style object. See [Text Styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style) for details.
 
-    ; Simple Hello World! program that clears itself after 3 seconds.
-    tr := TextRender("hello world!", "time:3000 color:MintCream")
+Returns an instance of the TextRender class. If any parameters are set, they will be rendered to the screen.
 
-TextRender(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen above all other windows. 
+    ; Create an instance of the TextRender class 
+    tr := TextRender()
+
+    ; Create an instance of the TextRender class and render to the screen.
+    tr := TextRender("hello world!", "color:Random")
+
+    ; Simple Hello World! program that clears itself after 3 seconds.
+    ; If the time is specified in the style, it is not necessary to create a new variable.
+    TextRender("hello world!", "time:3000 color:MintCream")
 
 TextRenderDesktop(Text, BackgroundStyle, TextStyle) - Displays on the desktop behind all other windows.
 
