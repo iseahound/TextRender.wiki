@@ -28,19 +28,46 @@ Displays behind desktop icons. Only supported on Windows 10. The completed rende
 
 ## Methods
 
-Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen.
+Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
 
     ; Create a TextRender instance and shows text on the screen.
     tr := TextRender()
     tr.Render("oof")
 
-Draw(Text, BackgroundStyle, TextStyle) - Draws on a separate layer. Call Render() with no parameters to display on screen.
+Draw(Text, BackgroundStyle, TextStyle) - Draws on a separate layer in the graphics buffer. Call Render() to display on screen.
 
-Flush() - Mimic the effects of Render() without drawing to the screen. 
+    ; Draw is useful for combining multiple layers of text.
+    tr := TextRender()
+    tr.Draw("happy birthday!", "x:400px w:1000 c:Skyblue m:0", "s:72pt j:3")
+    tr.Draw("cute!", "x:400 y:400 c:Gold m:0", "x:552 s:72pt q:4")
+    tr.Render() ; Updates the screen with the contents of the graphics buffer.
 
-Clear() - Display a blank screen. 
+Clear() - Deletes all graphics from the screen and clears the graphics buffer. 
 
-Sleep(milliseconds) - Shows a blank screen for the specified number of milliseconds.
+    ; Clears the text from screen.
+    tr := TextRender("hi!","m:0 c:Random", "s:15%")
+    Sleep 2000
+    tr.Clear()
+
+Flush() - Clears the graphics buffer. 
+
+    ; Sometimes it is not necessary to render text to screen, 
+    ; so the calls to Render() can be replaced by Flush().
+    tr := TextRender()
+
+    tr.Draw("Prepare for trouble!", "c:Random", "s:20%")
+    tr.Save("1.png")
+    
+    ; If you don't clear the graphics buffer...
+    tr.Draw("And make it double!")
+    tr.Save("2.png")
+    
+    ; Clear the graphics buffer between calls to Draw().
+    tr.Flush()
+    tr.Draw("And make it double!")
+    tr.Save("3.png")
+
+Wait(milliseconds) - Shows a blank screen for the specified number of milliseconds.
 
 Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
 
