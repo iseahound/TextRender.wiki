@@ -133,8 +133,8 @@ Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspi
 * MiddleMouseDown
 * MiddleMouseUp
 * MiddleMouseDoubleClick
-* MouseOver
-* MouseLeave
+* ~~MouseOver~~
+* ~~MouseLeave~~
 
 Special
 
