@@ -1,8 +1,13 @@
+### TextRender(Text, BackgroundStyle, TextStyle)
+
+Text - The string to be displayed.
+
+BackgroundStyle - Accepts a formatted style string or style object. See [Background Styles](https://github.com/iseahound/TextRender/wiki/Styles#background-style) for details.
+
+TextStyle - Accepts a formatted style string or style object. See [Text Styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style) for details.
+
     ; Simple Hello World! program that clears itself after 3 seconds.
     tr := TextRender("hello world!", "time:3000 color:MintCream")
-    #include TextRender.ahk
-
-## Call
 
 TextRender(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen above all other windows. 
 
