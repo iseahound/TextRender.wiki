@@ -14,8 +14,7 @@ Returns an instance of the TextRender class. If any parameters are set, they wil
     ; Create an instance of the TextRender class and render to the screen.
     tr := TextRender("hello world!", "color:Random")
 
-    ; Simple Hello World! program that clears itself after 3 seconds.
-    ; If the time is specified in the style, it is not necessary to create a new variable.
+    ; Anonymous instance of TextRender. Requires the time. Useful for temporary instances.
     TextRender("hello world!", "time:3000 color:MintCream")
 
 ### TextRenderDesktop(Text, BackgroundStyle, TextStyle)
