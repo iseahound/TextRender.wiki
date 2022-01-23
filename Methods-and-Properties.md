@@ -18,9 +18,13 @@ Returns an instance of the TextRender class. If any parameters are set, they wil
     ; If the time is specified in the style, it is not necessary to create a new variable.
     TextRender("hello world!", "time:3000 color:MintCream")
 
-TextRenderDesktop(Text, BackgroundStyle, TextStyle) - Displays on the desktop behind all other windows.
+### TextRenderDesktop(Text, BackgroundStyle, TextStyle)
 
-TextRenderWallpaper(Text, BackgroundStyle, TextStyle) - Displays behind desktop icons. Only supported on Windows 10. The completed render is not clickable. 
+Displays on the desktop behind all other windows.
+
+### TextRenderWallpaper(Text, BackgroundStyle, TextStyle)
+
+Displays behind desktop icons. Only supported on Windows 10. The completed render is not clickable. 
 
 ## Methods
 
