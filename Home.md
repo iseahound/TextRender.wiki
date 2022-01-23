@@ -7,4 +7,3 @@
 ## Also check out:
 
 * [ImagePut/ImageEqual](https://github.com/iseahound/ImagePut) - Image library to deal with windows image data types. 
-* ImageRender - Draw images on screen. 
