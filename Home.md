@@ -6,4 +6,4 @@
 
 ## Also check out:
 
-* [ImagePut/ImageEqual](https://github.com/iseahound/ImagePut) - Image library to deal with windows image data types. 
+* [ImagePut/ImageEqual](https://github.com/iseahound/ImagePut) - Image library for converting to files, streams, windows, base64, urls, cursors, screen coordinates, clipboard, pointers, handles, and more. Supports AutoHotkey v1 and v2.
