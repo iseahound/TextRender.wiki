@@ -1,4 +1,6 @@
     #include TextRender.ahk
+
+    ; Simple Hello World! program that clears itself after 3 seconds.
     tr := TextRender("hello world!", "time:3000 color:MintCream")
 
 ## Call
