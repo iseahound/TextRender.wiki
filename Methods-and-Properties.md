@@ -42,7 +42,7 @@ Draw(Text, BackgroundStyle, TextStyle) - Draws a separate layer in the graphics 
     tr.Draw("cute!", "x:400 y:400 c:Gold m:0", "x:552 s:72pt q:4")
     tr.Render() ; Updates the screen with the contents of the graphics buffer.
 
-Clear() - Deletes all graphics from the screen and clears the graphics buffer. 
+Clear() - Removes all graphics from the screen and clears the graphics buffer. 
 
     ; Clears the text from screen.
     tr := TextRender("hi!","m:0 c:Random", "s:15%")
@@ -67,11 +67,42 @@ Flush() - Clears the graphics buffer.
     tr.Draw("And make it double!")
     tr.Save("3.png")
 
-Wait(milliseconds) - Shows a blank screen for the specified number of milliseconds.
+Wait(milliseconds) - Shows a blank screen for the specified number of milliseconds. Waits the time specified in the previous render. If the time was not passed to the previous render, then it is zero. 
+
+    tr := TextRender()
+
+    ; Waits until the time specified in the previous render has elapsed.
+    tr
+        .Render("Apple", "t: 1000 c:Random")
+        .Wait()
+        .Render("Banana", "t: 1000 c:Random")
+        .Wait()
+        .Render("Cherry", "t: 1000 c:Random")
+        .Wait()
+        .Render("Dragonfruit", "t: 1000 c:Random")
+        .Wait()
+
+    ; In addition to waiting for the previous render,
+    ; show a blank screen for 1000 milliseconds.
+    tr
+        .Render("a", "t: 1000 c:Random")
+        .Wait(1000)
+        .Render("b", "t: 1000 c:Random")
+        .Wait(1000)
+        .Render("c", "t: 1000 c:Random")
+        .Wait(1000)
+        .Render("d", "t: 1000 c:Random")
+        .Wait()
+
+    ExitApp
 
 Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
 
-FreeMemory() - Frees the drawing canvas while unaffecting the current display on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. 
+FreeMemory() - Deletes all memory allocated for the graphics buffer. This operation does not affect the current display on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. Subsequent calls to Draw() will recreate the graphics buffer, reallocating the required amount of memory.
+
+    ; Decreases memory usage. Useful if Render() is unlikely to be called again.
+    tr := TextRender("Pangrams have subjects like “dewy fox quiz.”")
+    tr.FreeMemory()
 
 ## Export
 
@@ -85,7 +116,7 @@ CopyToHBitmap() / RenderToHBitmap() - Gets a handle to a bitmap in 32-bit pre-mu
 
 CopyToBitmap() / RenderToBitmap() - Gets a GDI+ bitmap in 32-bit ARGB.
 
-Hash() - Generates a CRC32 hash of the internal canvas. Use ```.GUID``` to check if the canvas state changed. 
+Hash() - Generates a CRC32 hash of the internal canvas. Use ```.status``` to check if the canvas state changed. 
 
 DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Useful for drawing on another surface. Same params as Draw(). 
 
