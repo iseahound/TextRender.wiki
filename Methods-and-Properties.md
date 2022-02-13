@@ -66,7 +66,7 @@ Flush() - Clears the graphics buffer.
     tr.Draw("And make it double!")
     tr.Save("3.png")
 
-Wait(milliseconds) - Shows a blank screen for the specified number of milliseconds. Waits the time specified in the previous render. If the time was not passed to the previous render, then it is zero. 
+Wait(milliseconds) - Waits the time specified in the previous render. If a time parameter was not previously set, then it is zero. Shows a blank screen for the specified number of milliseconds. 
 
     tr := TextRender()
 
