@@ -147,6 +147,14 @@ Default events can be retrieved via:
 
 Example: ```this.OnEvent("LeftMouseDown", this.EventShowCoordinates)``` will overwrite the default event for left click with the default event for middle click. 
 
+To delete the default events:
+
+    #include TextRender.ahk
+    tr := TextRender("This text box cannot be dragged.")
+       .OnEvent("LeftMouseDown")
+       .OnEvent("MiddleMouseDown")
+       .OnEvent("RightMouseDown")
+
 To create a custom event using a function:
 
     #include TextRender.ahk
