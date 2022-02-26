@@ -1,10 +1,3 @@
-## QuickStart
-
-Rename TextRender (for v1).ahk to TextRender.ahk. In the same directory, create a new script copied from below.
-
-    #include TextRender.ahk
-    tr := TextRender("hello world!", "color: Aquamarine")
-
 ## Methods
 
 Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
