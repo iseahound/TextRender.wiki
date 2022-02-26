@@ -182,8 +182,8 @@ Bounds() - Returns an [x, y, x2, y2] array containing the x2 and y2 of the canva
 
 ## Properties
 
+status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() checks the graphics buffer, and will produce an identical value for both renders of `apple`. Note that the status property is faster than computing the CRC32 Hash().
+
 data - Gets the most recent text or image parameter.
 
 chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
-
-status - This property is changed whenever the internal canvas is changed. Every draw action sets a random signed 32-bit integer as the status. Clearing the canvas also sets a new status. To compare whether two states of the internal canvas are pixel identical, use Hash() or RtlCompareMemory. Note that the status property is faster than computing a CRC32 with Hash().
