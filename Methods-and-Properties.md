@@ -1,5 +1,9 @@
 ## Settings and Options
 
+    #include TextRender.ahk
+    tr := TextRender("neeko").Default() ; Drag only.
+    tr.ClickThrough() ; Passes mouse clicks to the underlying window.
+
 None() - Removes all default mouse events.
 
 Default() - Removes all on default mouse events except left click to drag.
@@ -13,10 +17,6 @@ ToggleVisible() - Toggles between Show() and Hide().
 AlwaysOnTop() - Toggles the always on top attribute.
 
 ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
-
-    #include TextRender.ahk
-    tr := TextRender("neeko").Default() ; Drag only.
-    tr.ClickThrough() ; Passes mouse clicks to the underlying window.
 
 ## Draw
 
