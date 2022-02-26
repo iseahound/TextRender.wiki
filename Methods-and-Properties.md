@@ -1,8 +1,8 @@
 ## Settings and Options
 
-None() - Removes all on default click events.
+None() - Removes all default mouse events.
 
-Default() - Removes all on default click events except left click to drag.
+Default() - Removes all on default mouse events except left click to drag.
 
 Show() - Shows the window if hidden by Hide().
 
