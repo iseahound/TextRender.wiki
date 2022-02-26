@@ -1,29 +1,9 @@
-### TextRender(Text, BackgroundStyle, TextStyle)
+## QuickStart
 
-Text - The string to be displayed.
+Rename TextRender (for v1).ahk to TextRender.ahk. In the same directory, create a new script copied from below.
 
-BackgroundStyle - Accepts a formatted style string or style object. See [Background Styles](https://github.com/iseahound/TextRender/wiki/Styles#background-style) for details.
-
-TextStyle - Accepts a formatted style string or style object. See [Text Styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style) for details.
-
-Returns an instance of the TextRender class. If any parameters are set, they will be rendered to the screen.
-
-    ; Create an instance of the TextRender class 
-    tr := TextRender()
-
-    ; Create an instance of the TextRender class and render to the screen.
-    tr := TextRender("hello world!", "color:Random")
-
-    ; Anonymous instance of TextRender. Requires the time. Useful for temporary instances.
-    TextRender("hello world!", "time:3000 color:MintCream")
-
-### TextRenderDesktop(Text, BackgroundStyle, TextStyle)
-
-Displays on the desktop behind all other windows.
-
-### TextRenderWallpaper(Text, BackgroundStyle, TextStyle)
-
-Displays behind desktop icons. Only supported on Windows 10. The completed render is not clickable. 
+    #include TextRender.ahk
+    tr := TextRender("hello world!", "color: Aquamarine")
 
 ## Methods
 
