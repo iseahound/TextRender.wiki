@@ -98,19 +98,19 @@ FreeMemory() - Deletes all memory allocated for the graphics buffer. This operat
 
 ## Save and Export
 
-Save() - Saves render to PNG. Returns the file path.
+Save() - Save to file. Returns the file path.
 
-Screenshot() - Saves image on screen to PNG. Returns the file path.
+Screenshot() - Takes a screenshot of the render. Useful when the background is transparent. Returns the file path.
+
+CopyToHBitmap() / RenderToHBitmap() - Returns a handle to a bitmap in 32-bit pre-multiplied alpha RGB.
+
+CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
 
 CopyToBuffer() - Raw pointer to pixel values. On AutoHotkey v1 call GlobalFree to release. 
 
-CopyToHBitmap() / RenderToHBitmap() - Gets a handle to a bitmap in 32-bit pre-multiplied alpha RGB.
+Hash() - Generates a CRC32 hash of the graphics buffer. For faster speed, use ```.status``` to check for changes to the canvas.
 
-CopyToBitmap() / RenderToBitmap() - Gets a GDI+ bitmap in 32-bit ARGB.
-
-Hash() - Generates a CRC32 hash of the internal canvas. Use ```.status``` to check if the canvas state changed. 
-
-DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Useful for drawing on another surface. Same params as Draw(). 
+DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. See Draw().
 
 ## Events and Callbacks
 
