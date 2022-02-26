@@ -16,6 +16,8 @@ When units are omitted they default to pixels unless otherwise specified.
 
 ## Background Style
 
+Anything in `text` is a valid option.
+
 t, time - The amount of time to display text on the screen. The units can be in ``days``, ```hours```, ```minutes```, ```seconds```, or ```milliseconds```. Built-in options include ```auto``` which uses a metric of 200 words per minute, and ```fast``` which is useful for lingering text on screen. Examples: ```t:6hours```, ```t:12min```, or ```t:auto```. Default value: None. Default unit: milliseconds.
 
 a, anchor - Specifies the bias of the origin point. The background box is usually anchored to the top-left (x, y) coordinate. When this value is changed, the given (x, y) coordinate can be used to anchor any combination of ```top```, ```right```, ```bottom```, ```right```, and ```center```. Useful for relocating the baseline from the top-left coordinate of the drawing to the bottom-left. The values ```1```-```9``` can also be used. Examples: ```a:bottom-right```, ```a:bottomright```, ```a:center-center```. Default value: ```a:top-left```.
