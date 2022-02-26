@@ -18,7 +18,7 @@ AlwaysOnTop() - Toggles the always on top attribute.
 
 ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
 
-## Draw
+## Drawing and Graphics
 
 Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
 
@@ -96,7 +96,7 @@ FreeMemory() - Deletes all memory allocated for the graphics buffer. This operat
     tr := TextRender("Pangrams have subjects like “dewy fox quiz.”")
     tr.FreeMemory()
 
-## Export
+## Save and Export
 
 Save() - Saves render to PNG. Returns the file path.
 
@@ -112,7 +112,7 @@ Hash() - Generates a CRC32 hash of the internal canvas. Use ```.status``` to che
 
 DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Useful for drawing on another surface. Same params as Draw(). 
 
-## Callbacks
+## Events and Callbacks
 
 Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
 
@@ -176,11 +176,13 @@ When using a method, omit "this" as a parameter.
 
 x, y, w, h, x2, y2 as in ```obj.x```
 
-Rect() - [x,y,w,h] array. 
+Rect() - Returns an [x,y,w,h] array containing the width and height of the canvas.
 
-Bounds() - [x, y, x2, y2] array.
+Bounds() - Returns an [x, y, x2, y2] array containing the x2 and y2 of the canvas.
 
 ## Properties
+
+data - Gets the most recent text or image parameter.
 
 chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
 
