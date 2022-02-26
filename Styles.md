@@ -20,6 +20,12 @@ Anything in `text` is a valid option.
 
 t, time - The amount of time to display text on the screen. The units can be in ``days``, ```hours```, ```minutes```, ```seconds```, or ```milliseconds```. Built-in options include ```auto``` which uses a metric of 200 words per minute, and ```fast``` which is useful for lingering text on screen. Examples: ```t:6hours```, ```t:12min```, or ```t:auto```. Default value: None. Default unit: milliseconds.
 
+    ; When the time parameter is set, assignment to a variable is optional.
+    TextRender("a fleeting memory...", "t: 3seconds")
+
+    ; Fast uses a simple formula to determine how long the average person takes to read the text.
+    TextRender("a fleeting memory...", "t: fast")
+
 a, anchor - Specifies the bias of the origin point. The background box is usually anchored to the top-left (x, y) coordinate. When this value is changed, the given (x, y) coordinate can be used to anchor any combination of ```top```, ```right```, ```bottom```, ```right```, and ```center```. Useful for relocating the baseline from the top-left coordinate of the drawing to the bottom-left. The values ```1```-```9``` can also be used. Examples: ```a:bottom-right```, ```a:bottomright```, ```a:center-center```. Default value: ```a:top-left```.
 
 x, left - The x coordinate. Usually an value given in pixels. The words ```left```, ```center```, and ```right``` can be used to place the box in those positions respectively. A percentage unit will refer to a percentage of the maximum screen width. Examples: ```x:500px```, ```x:right```, ```x:12%```, or ```x:33vw```. Default value: ```x:center```. Default unit: pixels. 
