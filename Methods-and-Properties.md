@@ -1,4 +1,22 @@
-## Methods
+## Settings and Options
+
+None() - Removes all on default click events.
+
+Default() - Removes all on default click events except left click to drag.
+
+    tr := TextRender("neeko").Default() ; Drag only.
+
+Show() - Shows the window if hidden by Hide().
+
+Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer.
+
+ToggleVisible() - Toggles between Show() and Hide().
+
+AlwaysOnTop() - Toggles the always on top attribute.
+
+ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
+
+## Draw
 
 Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
 
