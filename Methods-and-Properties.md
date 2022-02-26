@@ -112,6 +112,14 @@ Hash() - Generates a CRC32 hash of the graphics buffer. For faster speed, use ``
 
 DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. See Draw().
 
+## Object Properties
+
+status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() checks the graphics buffer, and will produce an identical value for both renders of `apple`. Note that using the status property is faster than computing the CRC32 Hash().
+
+data - Gets the most recent text or image parameter.
+
+chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
+
 ## Events and Callbacks
 
 Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
@@ -179,11 +187,3 @@ x, y, w, h, x2, y2 as in ```obj.x```
 Rect() - Returns an [x,y,w,h] array containing the width and height of the canvas.
 
 Bounds() - Returns an [x, y, x2, y2] array containing the x2 and y2 of the canvas.
-
-## Object Properties
-
-status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() checks the graphics buffer, and will produce an identical value for both renders of `apple`. Note that using the status property is faster than computing the CRC32 Hash().
-
-data - Gets the most recent text or image parameter.
-
-chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
