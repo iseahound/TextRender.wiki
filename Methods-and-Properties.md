@@ -10,7 +10,7 @@ Default() - Removes all on default mouse events except left click to drag.
 
 Show() - Shows the window if hidden by Hide().
 
-Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer.
+Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer. Calling `UpdateLayeredWindow(0)` to Hide and `UpdateLayeredWindow(255)` to show is faster for small windows. 
 
 ToggleVisible() - Toggles between Show() and Hide().
 
