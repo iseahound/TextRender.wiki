@@ -1,5 +1,17 @@
 This page documents the internal structure.
 
+## Control Flow
+
+1. Calling tr := TextRender() calls __New() and sets the pending_flush flag to true. 
+
+2. When Draw() is first called, it will Flush() the graphics buffer. 
+
+3. Flush() calls UpdateMemory()
+
+4. Since the graphics buffer does not exist, FreeMemory() returns and LoadMemory() creates the graphics buffer. 
+
+5. At anytime the user can call FreeMemory to destroy the graphics buffer and free up RAM. The very next call that requires a graphics buffer will simply recreate one. 
+
 ## Buffer
 
 this.ptr - A pointer to the bitmap pixels from CreateDIBSection.
@@ -14,7 +26,7 @@ this.hdc - A handle to a GDI device context.
 
 this.hbm - A handle to a device independent bitmap. Use CopyToHBitmap() for a separate copy.
 
-this.obm
+this.obm - The mysterious stock bitmap. 
 
 this.gfx - A GDI+ graphics handle.
 
