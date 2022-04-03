@@ -87,7 +87,7 @@ Wait(wait_time) - Waits the time specified in the previous render if called with
 
     ExitApp
 
-Sleep(wait_time) - Sleeps for the specified wait time.
+Sleep(sleep_time, wait_time) - Clears the canvas and sleeps for the specified amount of time. Because Sleep calls Wait() a wait_time can be passed as well.
 
 Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
 
