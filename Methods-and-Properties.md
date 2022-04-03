@@ -59,34 +59,35 @@ Flush() - Clears the graphics buffer.
     tr.Draw("And make it double!")
     tr.Save("3.png")
 
-Wait(milliseconds) - Waits the time specified in the previous render. If a time parameter was not previously set, then it is zero. Shows a blank screen for the specified number of milliseconds. 
+Wait(wait_time) - Waits the time specified in the previous render if called without any parameters. If a parameter is passed, then it will override the previously set time.
 
     tr := TextRender()
 
-    ; Waits until the time specified in the previous render has elapsed.
+    ; Waits 2 seconds as specified in the styles parameter.
     tr
-        .Render("Apple", "t: 1000 c:Random")
+        .Render("Apple", "t: 2000 c:Random")
         .Wait()
-        .Render("Banana", "t: 1000 c:Random")
+        .Render("Banana", "t: 2000 c:Random")
         .Wait()
-        .Render("Cherry", "t: 1000 c:Random")
+        .Render("Cherry", "t: 2000 c:Random")
         .Wait()
-        .Render("Dragonfruit", "t: 1000 c:Random")
+        .Render("Dragonfruit", "t: 2000 c:Random")
         .Wait()
 
-    ; In addition to waiting for the previous render,
-    ; show a blank screen for 1000 milliseconds.
+    ; Overrides the 2 second wait with a 1 second wait.
     tr
-        .Render("a", "t: 1000 c:Random")
+        .Render("a", "t: 2000 c:Random")
         .Wait(1000)
-        .Render("b", "t: 1000 c:Random")
+        .Render("b", "t: 2000 c:Random")
         .Wait(1000)
-        .Render("c", "t: 1000 c:Random")
+        .Render("c", "t: 2000 c:Random")
         .Wait(1000)
-        .Render("d", "t: 1000 c:Random")
+        .Render("d", "t: 2000 c:Random")
         .Wait()
 
     ExitApp
+
+Sleep(wait_time) - Sleeps for the specified wait time.
 
 Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
 
