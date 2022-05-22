@@ -3,6 +3,7 @@
 * You can call `tr := TextRender(text, backgroundstyles, textstyles)` by itself. Use this one-line format to save time and space!
 * You can use object notation `TextRender("Alert!", {time:3000, color:"Blue"})` instead of string notation `TextRender("Alert!", "time:3000 color:Blue")`. 
 * Object Notation extends to nested elements as well. 
+
     tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
         , {color: "#F9E27E"}
         , {   font: "Century Gothic"
