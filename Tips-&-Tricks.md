@@ -2,6 +2,18 @@
 
 * You can call `tr := TextRender(text, backgroundstyles, textstyles)` by itself. Use this one-line format to save time and space!
 * You can use object notation `TextRender("Alert!", {time:3000, color:"Blue"})` instead of string notation `TextRender("Alert!", "time:3000 color:Blue")`. 
+* Object Notation extends to nested elements as well. 
+    tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
+        , {color: "#F9E27E"}
+        , {   font: "Century Gothic"
+            , size: 60
+            , color: "#F88958"
+            , outline: [5, "Indigo"]
+            , dropShadow: {   horizontal: 5
+                            , vertical: 5
+                            , blur: 0
+                            , color: "#009DA7"}})
+
 * To draw multiple layers, call `tr.Draw(text)` multiple times, then call `tr.Render()` with blank parameters to render all those draws on screen.
 * If you need to display text on screen temporarily, take advantage of the time syntax: `TextRender("Au revoir", "time:3000")` — this will display "Au revoir" for 3 seconds! Note that this can be used without assigning the expression to a variable! 
 * If you are memory-conscious, be sure to call `FreeMemory()` immediately after to reduce memory usage by over 60%.
