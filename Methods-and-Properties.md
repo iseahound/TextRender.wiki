@@ -6,7 +6,7 @@
 
 None() - Removes all default mouse events.
 
-Default() - Removes all on default mouse events except left click to drag.
+Default() - Removes all default mouse events except holding the left mouse button to drag.
 
 Show() - Shows the window if hidden by Hide().
 
