@@ -14,6 +14,7 @@
                             , vertical: 5
                             , blur: 0
                             , color: "#009DA7"}})
+    ; what
 
 * To draw multiple layers, call `tr.Draw(text)` multiple times, then call `tr.Render()` with blank parameters to render all those draws on screen.
 * If you need to display text on screen temporarily, take advantage of the time syntax: `TextRender("Au revoir", "time:3000")` — this will display "Au revoir" for 3 seconds! Note that this can be used without assigning the expression to a variable! 
