@@ -109,7 +109,7 @@ CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
 
 CopyToBuffer() - Raw pointer to pixel values. On AutoHotkey v1 call GlobalFree to release. 
 
-Hash() - Generates a CRC32 hash of the graphics buffer. For faster speed, use ```.status``` to check for changes to the canvas.
+Hash() - Generates a CRC32 hash of the graphics buffer. For faster speed, use `.status` to check for changes to the canvas.
 
 DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. See Draw().
 
@@ -123,7 +123,7 @@ chars, words, lines - Gets the number of characters, words, or lines displayed o
 
 ## Events and Callbacks
 
-Use like ```OnEvent("LeftMouseDown", callbackfunction)```. Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
+Use like `OnEvent("LeftMouseDown", callbackfunction)`. Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
 
 * LeftMouseDown
 * LeftMouseUp
@@ -143,11 +143,11 @@ Special
 
 Default events can be retrieved via:
 
-* ```this.EventCopyText```
-* ```this.EventMoveWindow```
-* ```this.EventShowCoordinates```
+* `this.EventCopyText`
+* `this.EventMoveWindow`
+* `this.EventShowCoordinates`
 
-Example: ```this.OnEvent("LeftMouseDown", this.EventShowCoordinates)``` will overwrite the default event for left click with the default event for middle click. 
+Example: `this.OnEvent("LeftMouseDown", this.EventShowCoordinates)` will overwrite the default event for left click with the default event for middle click. 
 
 To delete the default events:
 
@@ -183,7 +183,7 @@ When using a method, omit "this" as a parameter.
 
 ## Coordinates
 
-x, y, w, h, x2, y2 as in ```obj.x```
+x, y, w, h, x2, y2 as in `obj.x`
 
 Rect() - Returns an [x,y,w,h] array containing the width and height of the canvas.
 
