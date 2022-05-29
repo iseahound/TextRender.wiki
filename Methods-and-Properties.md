@@ -191,6 +191,6 @@ When using a method, omit "this" as a parameter.
 
 x, y, w, h, x2, y2 as in `obj.x`
 
-Rect() - Returns an [x,y,w,h] array containing the width and height of the canvas.
+Rect() - Returns `[x,y,w,h]`.
 
-Bounds() - Returns an [x, y, x2, y2] array containing the x2 and y2 of the canvas.
+Bounds() - Returns `[x, y, x2, y2]`
