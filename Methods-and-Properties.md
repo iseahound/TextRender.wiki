@@ -13,7 +13,7 @@ Default Events
 Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties#events-and-callbacks)
 
 * None() - Remove all events.
-* Default() - Removes all default mouse events except holding the left mouse button to drag.
+* Default() - Left Click to drag. Right click to close.
 
 Show / Hide
 
@@ -154,9 +154,10 @@ Special
 
 Default events can be retrieved via:
 
-* `this.EventCopyText` - Copies text to the clipboard.
-* `this.EventMoveWindow` - Hold to drag.
-* `this.EventShowCoordinates` - Display current window coordinates.
+* `tr.EventCopyText` - Copies text to the clipboard.
+* `tr.EventDestroyWindow` - Alias of `DestroyWindow()`.
+* `tr.EventMoveWindow` - Hold to drag.
+* `tr.EventShowCoordinates` - Display current window coordinates.
 
 To set an event:
 
