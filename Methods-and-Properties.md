@@ -143,23 +143,25 @@ Use like `OnEvent("LeftMouseDown", callbackfunction)`. Event names are inspired 
 
 Special
 
-* CanvasChange - After Draw() or Clear() completes.
+* CanvasChange - Activates before and after Draw(), and after Clear().
 
 Default events can be retrieved via:
 
-* `this.EventCopyText`
-* `this.EventMoveWindow`
-* `this.EventShowCoordinates`
+* `this.EventCopyText` - Copies text to the clipboard.
+* `this.EventMoveWindow` - Hold to drag.
+* `this.EventShowCoordinates` - Display current window coordinates.
 
-Example: `this.OnEvent("LeftMouseDown", this.EventShowCoordinates)` will overwrite the default event for left click with the default event for middle click. 
+To set an event:
 
-To delete the default events:
+    #include TextRender.ahk
+    tr := TextRender("Left Click will show the window coordinates.")
+    tr.OnEvent("LeftMouseDown", tr.EventShowCoordinates)
+
+To delete a event:
 
     #include TextRender.ahk
     tr := TextRender("This text box cannot be dragged.")
-       .OnEvent("LeftMouseDown")
-       .OnEvent("MiddleMouseDown")
-       .OnEvent("RightMouseDown")
+    tr.OnEvent("LeftMouseDown") ; Leave the second parameter blank.
 
 To create a custom event using a function:
 
