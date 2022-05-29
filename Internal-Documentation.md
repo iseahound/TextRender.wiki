@@ -60,7 +60,7 @@ To determine if the bitmap has been changed, use `this.Hash()` which returns a C
 
 Finally `this.pending_flush` contains the publishing state of the window. After every render, if the canvas needs to be flushed and `this.pending_flush` is set to true. The next call to Draw() will clean the internal canvas by calling Flush().
 
-## Bitmap Structure
+## Bitmap Coordinates
 
 this.BitmapLeft
 
