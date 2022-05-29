@@ -4,9 +4,8 @@
     tr := TextRender("neeko").Default() ; Drag only.
     tr.ClickThrough() ; Passes mouse clicks to the underlying window.
 
-None() - Removes all default mouse events.
-
-Default() - Removes all default mouse events except holding the left mouse button to drag.
+* None() - Removes all default mouse events.
+* Default() - Removes all default mouse events except holding the left mouse button to drag.
 
 Show() - Shows the window if hidden by Hide().
 
