@@ -18,6 +18,8 @@ AlwaysOnTop() - Toggles the always on top attribute.
 
 ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
 
+NoActivate() - Toggle. Prevents the window from becoming the foreground window. 
+
 ## Drawing and Graphics
 
 Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
