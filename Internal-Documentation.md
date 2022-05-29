@@ -46,7 +46,7 @@ Window ⊆ Bitmap ⊆ Canvas
 
 If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. In the example above, the right side of the red rectangle will be discarded. Therefore, the pixels of the bitmap are a real subset of an infinite canvas. The window is the visible subset of the bitmap that has been edited. 
 
-Some people may ask why the pixel array is not equal to the window size. Why is the bitmap the size of the virtual screen? This is for performance reasons. Constantly resizing the pixel array saves memory but reduces speed. For memory conscious individuals, call `FreeMemory()` anytime. 
+Some people may ask why the pixel array is not equal to the window size. Why is the bitmap the size of the virtual screen? This is for performance reasons. Constantly resizing the pixel array saves memory but reduces speed. For memory conscious individuals, call `FreeMemory()` anytime to discard the pixel buffer. 
 
 ## State
 
