@@ -10,7 +10,7 @@ This page documents the internal structure.
 
 4. Since the graphics buffer does not exist, FreeMemory() returns and LoadMemory() creates the graphics buffer. 
 
-5. At anytime the user can call FreeMemory to destroy the graphics buffer and free up RAM. The very next call that requires a graphics buffer will simply recreate one. 
+5. At anytime the user can call FreeMemory() to destroy the graphics buffer and free up RAM. The very next call that requires a graphics buffer will simply recreate one. 
 
 ## Buffer
 
