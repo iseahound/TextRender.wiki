@@ -4,8 +4,16 @@
     tr := TextRender("neeko").Default() ; Drag only.
     tr.ClickThrough() ; Passes mouse clicks to the underlying window.
 
-* None() - Removes all default mouse events.
+Default Events
+
+* Left Click - Hold to drag.
+* Middle Click - Display current window coordinates.
+* Right Click - Copy data to clipboard.
+
+* None() - Remove all events.
 * Default() - Removes all default mouse events except holding the left mouse button to drag.
+
+See: [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties#events-and-callbacks)
 
 Show / Hide
 
