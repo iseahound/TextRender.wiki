@@ -42,9 +42,9 @@ Window = Visible = Can be seen with Window Spy = hwnd
 
 The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
 
-If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. Therefore, the pixels of the bitmap are a subset of the canvas. The window is a subset of the bitmap that has been edited. 
-
 Window ⊆ Bitmap ⊆ Canvas
+
+If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. Therefore, the pixels of the bitmap are a subset of the canvas. The window is a subset of the bitmap that has been edited. 
 
 To determine if the bitmap has been changed, use ```this.Hash()``` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the ```this.status``` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
 
