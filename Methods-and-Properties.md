@@ -13,13 +13,12 @@ Show / Hide
 * Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer. For rapid hiding of small windows, calling `UpdateLayeredWindow(0)` (Hide) and `UpdateLayeredWindow(255)` (Show) seems to be faster. This advantage diminishes as the window dimensions reach the full size of the screen.
 * ToggleVisible() - Toggles between Show() and Hide().
 
-AlwaysOnTop() - Toggles the always on top attribute.
+Window Styles
 
-ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
-
-NoActivate() - Toggle. Prevents the window from becoming the foreground window.
-
-To toggle all other window styles and extended window styles use ToggleStyle(long) and ToggleExStyle(long).
+* AlwaysOnTop() - Toggle. Keeps the window above other windows.
+* ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
+* NoActivate() - Toggle. Prevents the window from becoming the foreground window.
+* To toggle all other window styles and extended window styles use ToggleStyle(long) and ToggleExStyle(long).
 
 ## Drawing and Graphics
 
