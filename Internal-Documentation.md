@@ -32,7 +32,7 @@ this.gfx - A GDI+ graphics handle.
 
 ## Canvas vs. Bitmap vs. Window
 
-![image](https://user-images.githubusercontent.com/9779668/170852270-0549e4c1-2683-4fc5-9975-9996be6e76ae.png)
+![image](https://user-images.githubusercontent.com/9779668/170852283-1b929ef1-454f-47a1-9ca4-204a6ca40eb6.png)
 
 The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
 
