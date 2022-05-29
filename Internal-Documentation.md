@@ -32,7 +32,7 @@ this.gfx - A GDI+ graphics handle.
 
 ## Canvas vs. Bitmap vs. Window
 
-![image](https,//user-images.githubusercontent.com/9779668/170852283-1b929ef1-454f-47a1-9ca4-204a6ca40eb6.png)
+![image](https://user-images.githubusercontent.com/9779668/170852417-f1b18a09-da47-45b0-b76c-d52979bfeac9.png)
 
 Bitmap = Virtual Screen = Pixel Array = hdc = ptr
 
