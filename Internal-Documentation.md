@@ -12,7 +12,7 @@ This page documents the internal structure.
 
 5. At anytime the user can call FreeMemory() to destroy the graphics buffer and free up RAM. The very next call that requires a graphics buffer will simply recreate one. 
 
-## Buffer
+## Pixel Access
 
 this.ptr - A pointer to the bitmap pixels from CreateDIBSection.
 
