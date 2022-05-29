@@ -40,13 +40,13 @@ Canvas = Infinite = Graphics (GDI+ pointer)
 
 Window = Visible = Can be seen with Window Spy = hwnd
 
-The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
+The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The bitmap is also known as the **graphics buffer**, since it buffers the drawings to the screen. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
 
 Window ⊆ Bitmap ⊆ Canvas
 
 If a graphics element is rendered partially on screen, the part that lies within the bitmap is rendered by the graphics engine, and the part that lies outside the bitmap will be ignored. In the example above, the right side of the red rectangle will be discarded. Only the blue portion of the visible window is kept. Therefore, the pixels of the bitmap are a real subset of an infinite canvas. The window is the visible subset of the bitmap that has been edited. 
 
-Some people may ask why the pixel array is not equal to the window size. Why is the bitmap the size of the virtual screen? This is for performance reasons. Constantly resizing the pixel array saves memory but reduces speed. For memory conscious individuals, call `FreeMemory()` anytime to discard the pixel buffer. 
+Some people may ask why the graphics buffer is not equal to the window size. Why is the bitmap the size of the virtual screen? This is for performance reasons. Constantly resizing the pixel array saves memory but reduces speed. For memory conscious individuals, call `FreeMemory()` anytime to discard the graphics buffer. 
 
 ## State
 
