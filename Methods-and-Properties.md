@@ -18,7 +18,7 @@ AlwaysOnTop() - Toggles the always on top attribute.
 
 ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
 
-NoActivate() - Toggle. Prevents the window from becoming the foreground window. 
+NoActivate() - Toggle. Prevents the window from becoming the foreground window.
 
 To toggle all other window styles and extended window styles use ToggleStyle(long) and ToggleExStyle(long).
 
@@ -38,26 +38,26 @@ Draw(Text, BackgroundStyle, TextStyle) - Draws a separate layer in the graphics 
     tr.Draw("cute!", "x:400 y:400 c:Gold m:0", "x:552 s:72pt q:4")
     tr.Render() ; Updates the screen with the contents of the graphics buffer.
 
-Clear() - Removes all graphics from the screen and clears the graphics buffer. 
+Clear() - Removes all graphics from the screen and clears the graphics buffer.
 
     ; Clears the text from screen.
     tr := TextRender("hi!","m:0 c:Random", "s:15%")
     Sleep 2000
     tr.Clear()
 
-Flush() - Clears the graphics buffer. 
+Flush() - Clears the graphics buffer.
 
-    ; Sometimes it is not necessary to render text to screen, 
+    ; Sometimes it is not necessary to render text to screen,
     ; so the calls to Render() can be replaced by Flush().
     tr := TextRender()
 
     tr.Draw("Prepare for trouble!", "c:Random", "s:20%")
     tr.Save("1.png")
-    
+
     ; If you don't clear the graphics buffer...
     tr.Draw("And make it double!")
     tr.Save("2.png")
-    
+
     ; Clear the graphics buffer between calls to Draw().
     tr.Flush()
     tr.Draw("And make it double!")
@@ -107,11 +107,11 @@ Save() - Save to file. Returns the file path.
 
 Screenshot() - Takes a screenshot of the render. Useful when the background is transparent. Returns the file path.
 
-CopyToHBitmap() / RenderToHBitmap() - Returns a handle to a bitmap in 32-bit pre-multiplied alpha RGB.
+CopyToHBitmap() / RenderToHBitmap() - Returns a GDI hBitmap in 32-bit pre-multiplied alpha RGB.
 
 CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
 
-CopyToBuffer() - Raw pointer to pixel values. On AutoHotkey v1 call GlobalFree to release. 
+CopyToBuffer() - Raw pointer to pixel values. On AutoHotkey v1 call GlobalFree to release.
 
 Hash() - Generates a CRC32 hash of the graphics buffer. For faster speed, use `.status` to check for changes to the canvas.
 
@@ -119,11 +119,11 @@ DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Can be used to draw on a
 
 ## Object Properties
 
-status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() gives 2 unique CRC32 values, as it checks the graphics buffer, producing an identical value for both renders of `apple`. Consider using the status property as it is much faster than computing the CRC32 Hash().
-
 data - Gets the most recent text or image parameter.
 
 chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
+
+status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() gives 2 unique CRC32 values, as it checks the graphics buffer, producing an identical value for both renders of `apple`. Consider using the status property as it is much faster than computing the CRC32 Hash().
 
 ## Events and Callbacks
 
@@ -167,8 +167,8 @@ To create a custom event using a function:
 
     #include TextRender.ahk
     tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
-    tr.OnEvent("MiddleMouseDown", Func("fn")) ; On v2 omit Func()
-    
+    tr.OnEvent("MiddleMouseDown", Func("fn")) ; On AutoHotkey v2 omit Func()
+
     fn(this) { ; "this" must be the first parameter.
         WinGetPos x, y, w, h, % "ahk_id " this.hwnd
         TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
@@ -179,7 +179,7 @@ When using a method, omit "this" as a parameter.
     #include TextRender.ahk
     tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
     tr.OnEvent("MiddleMouseDown", cls.fn)
-    
+
     class cls {
         fn() { ; Do not include "this" as a parameter. It is implicit.
             WinGetPos x, y, w, h, % "ahk_id " this.hwnd
