@@ -46,17 +46,17 @@ Window ⊆ Bitmap ⊆ Canvas
 
 If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. Therefore, the pixels of the bitmap are a subset of the canvas. The window is a subset of the bitmap that has been edited. 
 
-To determine if the bitmap has been changed, use `this.Hash()` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the `this.status` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
-
-Finally `this.drawing` contains the publishing state of the window. After every render, if the canvas needs to be cleaned this.drawing is set to false. The next call to Draw() will clean the internal canvas. As such, even though the image on screen has not changed, calls which rely on the internal canvas such as Save() will have undesired behavior. 
-
 ## State
 
 this.Hash() - A 32-bit CRC32 hash of the bitmap pixels. Slow.
 
-this.status - A 32-bit integer generated after every change in the canvas state. As an alternative to checking this value, try `OnEvent("CanvasChange", callback)`.
+this.status - A 32-bit integer generated after every change in the canvas state. Avoid checking this value and use `OnEvent("CanvasChange", callback)` instead.
 
-this.drawing - True if Draw() or Clear() has been called at least once. False after a rendering action takes place. 
+this.pending_flush - True if Draw() has been called at least once. False after a rendering action takes place. 
+
+To determine if the bitmap has been changed, use `this.Hash()` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the `this.status` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
+
+Finally `this.pending_flush` contains the publishing state of the window. After every render, if the canvas needs to be flushed and `this.pending_flush` is set to true. The next call to Draw() will clean the internal canvas by calling Flush().
 
 ## Bitmap Structure
 
@@ -130,4 +130,4 @@ gdiplus - Number of gdiplus instances.
 
 pToken - GDI+ Token
 
-windows - An array of all instances’ window handles. 
+windows - Convert window handles to "this" objects. Gets a reference to the object from the window handle.
