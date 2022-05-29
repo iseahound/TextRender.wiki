@@ -30,7 +30,7 @@ this.obm - The mysterious stock bitmap.
 
 this.gfx - A GDI+ graphics handle.
 
-## Canvas vs. Bitmap vs. Window
+## Window ⊆ Bitmap ⊆ Canvas
 
 ![image](https://user-images.githubusercontent.com/9779668/170852491-c548e012-9c34-406a-8385-7aebe10f6409.png)
 
