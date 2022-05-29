@@ -34,7 +34,7 @@ this.gfx - A GDI+ graphics handle.
 
 ![image](https://user-images.githubusercontent.com/9779668/170852491-c548e012-9c34-406a-8385-7aebe10f6409.png)
 
-Bitmap = Virtual Screen = Pixel Array = hdc = ptr
+Bitmap = Virtual Screen = Pixel Array = hdc = hbm = ptr
 
 Canvas = Infinite = Graphics (GDI+ pointer)
 
