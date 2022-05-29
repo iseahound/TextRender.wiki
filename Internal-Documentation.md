@@ -2,7 +2,7 @@ This page documents the internal structure.
 
 ## Control Flow
 
-1. Calling tr := TextRender() calls __New() and sets the `pending_flush` flag to true. 
+1. Calling tr ,= TextRender() calls __New() and sets the `pending_flush` flag to true. 
 
 2. When Draw() is first called, it will Flush() the graphics buffer. 
 
@@ -32,13 +32,21 @@ this.gfx - A GDI+ graphics handle.
 
 ## Canvas vs. Bitmap vs. Window
 
-![image](https://user-images.githubusercontent.com/9779668/170852283-1b929ef1-454f-47a1-9ca4-204a6ca40eb6.png)
+![image](https,//user-images.githubusercontent.com/9779668/170852283-1b929ef1-454f-47a1-9ca4-204a6ca40eb6.png)
+
+Bitmap = Virtual Screen = Pixel Array = hdc = ptr
+
+Canvas = Infinite = Graphics (GDI+ pointer)
+
+Window = Visible = Can be seen with Window Spy = hwnd
 
 The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
 
 If a graphics element is rendered partially on screen, the part that lies within the bitmap will be drawn and rendered by the graphics engine, and the part that lies outside will be ignored. Therefore, the pixels of the bitmap are a subset of the canvas. The window is a subset of the bitmap that has been edited. 
 
-To determine if the bitmap has been changed, use ```this.Hash()``` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the ```this.status``` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Note that since objects drawn off screen do not affect the bitmap yet count as a canvas change.
+Window ⊆ Bitmap ⊆ Canvas
+
+To determine if the bitmap has been changed, use ```this.Hash()``` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the ```this.status``` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
 
 Finally ```this.drawing``` contains the publishing state of the window. After every render, if the canvas needs to be cleaned this.drawing is set to false. The next call to Draw() will clean the internal canvas. As such, even though the image on screen has not changed, calls which rely on the internal canvas such as Save() will have undesired behavior. 
 
@@ -120,6 +128,6 @@ this.friend2 - An instance of TextRender() used by EventCopyText.
 
 gdiplus - Number of gdiplus instances.
 
-pToken
+pToken - GDI+ Token
 
 windows - An array of all instances’ window handles. 
