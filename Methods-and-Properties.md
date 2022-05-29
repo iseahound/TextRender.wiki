@@ -20,7 +20,7 @@ ClickThrough() - Toggle. Makes the window click through when set, so the underly
 
 NoActivate() - Toggle. Prevents the window from becoming the foreground window. 
 
-To toggle all other window styles and extended window styles use ToggleStyle(long), ToggleExStyle(long), and ToggleWindowLong(index, long). 
+To toggle all other window styles and extended window styles use ToggleStyle(long) and ToggleExStyle(long).
 
 ## Drawing and Graphics
 
