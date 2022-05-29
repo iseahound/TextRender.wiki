@@ -20,6 +20,8 @@ ClickThrough() - Toggle. Makes the window click through when set, so the underly
 
 NoActivate() - Toggle. Prevents the window from becoming the foreground window. 
 
+To toggle all other window styles and extended window styles use ToggleStyle(long), ToggleExStyle(long), and ToggleWindowLong(index, long). 
+
 ## Drawing and Graphics
 
 Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
