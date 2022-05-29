@@ -2,7 +2,7 @@ This page documents the internal structure.
 
 ## Control Flow
 
-1. Calling tr ,= TextRender() calls __New() and sets the `pending_flush` flag to true. 
+1. Calling `tr := TextRender()` calls __New() and sets the `pending_flush` flag to true. 
 
 2. When Draw() is first called, it will Flush() the graphics buffer. 
 
@@ -10,7 +10,7 @@ This page documents the internal structure.
 
 4. Since the graphics buffer does not exist, FreeMemory() returns and LoadMemory() creates the graphics buffer. 
 
-5. At anytime the user can call FreeMemory() to destroy the graphics buffer and free up RAM. The very next call that requires a graphics buffer will simply recreate one. 
+5. The user can call FreeMemory() at any time to destroy the graphics buffer and free up RAM. The graphics buffer will be recreated automatically when needed. 
 
 ## Pixel Access
 
