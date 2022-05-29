@@ -2,7 +2,7 @@ This page documents the internal structure.
 
 ## Control Flow
 
-1. Calling tr := TextRender() calls __New() and sets the pending_flush flag to true. 
+1. Calling tr := TextRender() calls __New() and sets the `pending_flush` flag to true. 
 
 2. When Draw() is first called, it will Flush() the graphics buffer. 
 
