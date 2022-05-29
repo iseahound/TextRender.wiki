@@ -7,11 +7,11 @@
 * None() - Removes all default mouse events.
 * Default() - Removes all default mouse events except holding the left mouse button to drag.
 
-Show() - Shows the window if hidden by Hide().
+Show / Hide
 
-Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer. For rapid hiding of small windows, calling `UpdateLayeredWindow(0)` (Hide) and `UpdateLayeredWindow(255)` (Show) seems to be faster. This advantage diminishes as the window dimensions reach the full size of the screen.
-
-ToggleVisible() - Toggles between Show() and Hide().
+* Show() - Shows the window if hidden by Hide().
+* Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer. For rapid hiding of small windows, calling `UpdateLayeredWindow(0)` (Hide) and `UpdateLayeredWindow(255)` (Show) seems to be faster. This advantage diminishes as the window dimensions reach the full size of the screen.
+* ToggleVisible() - Toggles between Show() and Hide().
 
 AlwaysOnTop() - Toggles the always on top attribute.
 
