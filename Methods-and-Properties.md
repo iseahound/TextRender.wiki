@@ -189,8 +189,8 @@ When using a method, omit "this" as a parameter.
 
 ## Coordinates
 
-x, y, w, h, x2, y2 as in `obj.x`
+See: https://github.com/iseahound/TextRender/wiki/Internal-Documentation#bitmap-structure
 
-Rect() - Returns `[x,y,w,h]`.
+Rect() - Returns `[x, y, w, h]`.
 
-Bounds() - Returns `[x, y, x2, y2]`
+Bounds() - Returns `[x, y, x2, y2]`.
