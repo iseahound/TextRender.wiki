@@ -25,10 +25,10 @@ tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
                  , color: "#009DA7"}})
 ```
 
-* Methods can be chained, as in `tr.Draw("a", {x:"Left"}).Render("3")`
-* If you are memory-conscious, be sure to call `FreeMemory()` immediately after to reduce memory usage by over 60%.
-* Tired of objects being clipped by the edges of the screen? Try `RenderOnScreen()` instead. 
-* Place `SetBatchLines -1` at the top of your script for a 2x speedup. (AutoHotkey v1 only)
+* Methods can be chained, as in `tr.Draw("1").Draw("2").Render("3")` for short one liners. 
+* Reduce memory usage by over 60% with `FreeMemory()`. Best if called after Render().
+* Stop text from being cut off? Use `RenderOnScreen()` instead of Render(). 
+* 2x Speed Up: Place `SetBatchLines -1` at the top of your script. (AutoHotkey v1 only)
 
 ### Text Style
 
