@@ -56,9 +56,9 @@ this.status - A 32-bit integer generated after every change in the canvas state.
 
 this.pending_flush - True if Draw() has been called at least once. False after a rendering action takes place. 
 
-To determine if the bitmap has been changed, use `this.Hash()` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the `this.status` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
+To determine if the bitmap has been changed, use `Hash()` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the `status` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
 
-Finally `this.pending_flush` contains the publishing state of the window. After every render, if the canvas needs to be flushed and `this.pending_flush` is set to true. The next call to Draw() will clean the internal canvas by calling Flush().
+Finally `pending_flush` contains the publishing state of the window. After every render, if the canvas needs to be flushed and `pending_flush` is set to true. The next call to Draw() will clean the internal canvas by calling Flush().
 
 ## Bitmap Coordinates
 
