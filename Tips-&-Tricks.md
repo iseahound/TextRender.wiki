@@ -1,4 +1,4 @@
-### Best Helpful Tips
+### Top 7 Best Tips
 
 * Create temporary instances of TextRender by setting the time.
 ```
