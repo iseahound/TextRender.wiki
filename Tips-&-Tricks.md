@@ -25,14 +25,6 @@ tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
                  , color: "#009DA7"}})
 ```
 
-* To draw multiple layers, call `Draw()`.
-```
-tr := TextRender()
-tr.Draw("happy birthday!", "x:400px w:1000 c:Skyblue m:0", "s:72pt j:3")
-tr.Draw("cute!", "x:400 y:400 c:Gold m:0", "x:552 s:72pt  q:4")
-tr.Render()
-```
-
 * Methods can be chained, as in `tr.Draw("a", {x:"Left"}).Render("3")`
 * If you are memory-conscious, be sure to call `FreeMemory()` immediately after to reduce memory usage by over 60%.
 * Tired of objects being clipped by the edges of the screen? Try `RenderOnScreen()` instead. 
