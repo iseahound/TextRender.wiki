@@ -1,8 +1,8 @@
 ## Settings and Options
 
     #include TextRender.ahk
-    tr := TextRender("neeko").Default() ; Drag only.
-    tr.ClickThrough() ; Passes mouse clicks to the underlying window.
+    tr := TextRender("neeko").Default() ; Right click to close.
+    tr.NoActivate() ; Prevent window focus when clicked.
 
 Default Events
 
@@ -25,7 +25,7 @@ Window Styles
 
 * AlwaysOnTop() - Toggle. Keeps the window above other windows.
 * ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
-* NoActivate() - Toggle. Prevents the window from becoming the foreground window.
+* NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
 
 To toggle all other window styles and extended window styles use ToggleStyle(long) and ToggleExStyle(long).
 
