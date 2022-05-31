@@ -46,7 +46,9 @@ Window ⊆ Bitmap ⊆ Canvas
 
 If a graphics element is rendered partially on screen, the part that lies within the bitmap is rendered by the graphics engine, and the part that lies outside the bitmap will be ignored. In the example above, the right side of the red rectangle will be discarded. Only the blue portion of the visible window is kept. Therefore, the pixels of the bitmap are a real subset of an infinite canvas. The window is the visible subset of the bitmap that has been edited. 
 
-Some people may ask why the graphics buffer is not equal to the window size. Why is the bitmap the size of the virtual screen? This is for performance reasons. Constantly resizing the pixel array saves memory but reduces speed. For memory conscious individuals, call `FreeMemory()` anytime to discard the graphics buffer. 
+Why is the bitmap the size of the virtual screen? Shouldn't the graphics buffer be equal to the window size? Constantly resizing the pixel array is a CPU intensive operation that reduces speed. For fastest performance, the screen is double buffered, therefore the graphics buffer must be the same size as the screen!
+
+`FreeMemory()` can be called anytime to discard the graphics buffer. When Draw() or Render() is subsequently called, the graphics buffer will be reinitialized, and all past actions will be repainted from `this.layers`.
 
 ## State
 
