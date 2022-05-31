@@ -1,13 +1,16 @@
 ### Helpful Tips
 
 * You can call `tr := TextRender(text, backgroundstyles, textstyles)` by itself. Use this one-line format to save time and space!
+* Create temporary instances of TextRender by setting the time.
+```
+TextRender("hello world!", "time:3000 color:MintCream")
+```
 * Use object notation when working with variables.
 ```
 MyColor := "Blue"
 TextRender("Alert!", {time:3000, color: MyColor})
 ``` 
 * Object Notation extends to nested elements as well. 
-
 ```
 tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
    , {color: "#F9E27E"}
