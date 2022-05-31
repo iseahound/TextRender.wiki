@@ -57,7 +57,6 @@ Flush() - Clears the graphics buffer.
     ; Sometimes it is not necessary to render text to screen,
     ; so the calls to Render() can be replaced by Flush().
     tr := TextRender()
-
     tr.Draw("Prepare for trouble!", "c:Random", "s:20%")
     tr.Save("1.png")
 
@@ -74,27 +73,17 @@ Wait(wait_time) - Waits the time specified in the previous render if called with
 
     tr := TextRender()
 
-    ; Waits 2 seconds as specified in the styles parameter.
-    tr
-        .Render("Apple", "t: 2000 c:Random")
+    ; Waits 250 milliseconds as specified in the styles parameter.
+        .Render("Apple", "t: 250ms c: Random")
         .Wait()
-        .Render("Banana", "t: 2000 c:Random")
-        .Wait()
-        .Render("Cherry", "t: 2000 c:Random")
-        .Wait()
-        .Render("Dragonfruit", "t: 2000 c:Random")
+        .Render("Banana", "t: 250ms c: Random")
         .Wait()
 
-    ; Overrides the 2 second wait with a 1 second wait.
-    tr
-        .Render("a", "t: 2000 c:Random")
-        .Wait(1000)
-        .Render("b", "t: 2000 c:Random")
-        .Wait(1000)
-        .Render("c", "t: 2000 c:Random")
-        .Wait(1000)
-        .Render("d", "t: 2000 c:Random")
-        .Wait()
+    ; Overrides the 250 ms wait with a 3 second wait.
+        .Render("Cherry", "t: 250ms c: Random")
+        .Wait(3000)
+        .Render("Dragonfruit", "t: 250ms c: Random")
+        .Wait(3000)
 
     ExitApp
 
