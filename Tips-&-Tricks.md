@@ -1,7 +1,11 @@
 ### Helpful Tips
 
 * You can call `tr := TextRender(text, backgroundstyles, textstyles)` by itself. Use this one-line format to save time and space!
-* You can use object notation `TextRender("Alert!", {time:3000, color:"Blue"})` instead of string notation `TextRender("Alert!", "time:3000 color:Blue")`. 
+* Use object notation when working with variables.
+```
+MyColor := "Blue"
+TextRender("Alert!", {time:3000, color: MyColor})
+``` 
 * Object Notation extends to nested elements as well. 
 
 ```
@@ -18,6 +22,7 @@ tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
 ```
 
 * To draw multiple layers, call `tr.Draw(text)` multiple times, then call `tr.Render()` with blank parameters to render all those draws on screen.
+* Methods can be chained, as in `tr.Draw(text1).Draw(text2).Render()`
 * If you need to display text on screen temporarily, take advantage of the time syntax: `TextRender("Au revoir", "time:3000")` — this will display "Au revoir" for 3 seconds! Note that this can be used without assigning the expression to a variable! 
 * If you are memory-conscious, be sure to call `FreeMemory()` immediately after to reduce memory usage by over 60%.
 * Tired of objects being clipped by the edges of the screen? Try `RenderOnScreen()` instead. 
@@ -50,7 +55,3 @@ tr := TextRender("Und über uns ziehen lila Wolken in die Nacht"
 * To avoid rendering to the screen, use `Flush()` instead. This does the same thing as `Render()` without modifying the screen. 
 * You must clean up any pointers returned by `CopyToBitmap()` and `RenderToBitmap()` with `DllCall("gdiplus\GdipDisposeImage", "ptr", pBitmap)`. Likewise for `CopyToHBitmap()` and `RenderToHBitmap()`, `DllCall("DeleteObject", "ptr", hbm)` must be called. 
 * Use `tr.GUID` to check if the internal graphics has been changed and use `tr.Hash()` to check if two internal graphics states are identical. 
-
-### Advanced Tricks
-
-* Methods can be chained, as in `tr.Draw(text1).Draw(text2).Render()`
