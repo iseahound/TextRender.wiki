@@ -128,8 +128,8 @@ this.friend2 - An instance of TextRender() used by EventCopyText.
 
 ## TextRender class
 
-gdiplus - Number of gdiplus instances.
+TextRender.gdiplus - Number of gdiplus instances.
 
-pToken - GDI+ Token
+TextRender.pToken - GDI+ Token
 
-windows - Convert window handles to "this" objects. Gets a reference to the object from the window handle.
+TextRender.windows - Convert window handles to "this" objects. Gets a reference to the object from the window handle.
