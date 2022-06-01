@@ -188,7 +188,7 @@ When using a method, omit "this" as a parameter.
 
 * [Bitmap Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#bitmap-coordinates)
 * [Canvas Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates)
-* [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates)
+* [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#window-coordinates)
 
 Rect() - Returns canvas coordinates `[x, y, w, h]`.
 
