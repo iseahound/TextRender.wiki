@@ -24,22 +24,41 @@ Same steps as above, except download the v2 compatible version, and ensure you h
 
 # TextRender
 
-### TextRender(Text, BackgroundStyle, TextStyle)
+Create an instance of the TextRender class. 
 
-* Text - String
+    tr := TextRender()
+
+To render to the screen call Render()
+
+    tr := TextRender()
+    tr.Render("Hi! It's nice to meet you", "color: random")
+
+Use Draw() for multiple layers of text.
+
+    tr := TextRender()
+    tr.Draw("Hey, I just met you", "x: left c: random", "s: 10vmin")
+    tr.Render("And this is crazy", "x: right c: random", "s: 10vmin")
+
+1. The first parameter is a string of text.
+2. The second parameter can be a string or an object and is the [background style](https://github.com/iseahound/TextRender/wiki/Styles#background-style).
+3. The third parameter can be a string or an object and is the [text styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style).
+
+Now, to keep everything simple, these styles can be passed to the constructor
+
+    ; Immediately renders to the screen.
+    tr := TextRender("Hey, I just met you", "x: left c: random", "s: 10vmin")
+
+And if the `time` is in the styles, a temporary instance is created and automatically destroyed.
+
+    ; After 3 seconds, this will disappear.
+    TextRender("Hey, I just met you", "time: 3000 color: MintCream", "s: 10vmin")
+
+
+* Text - String.
 * BackgroundStyle - Object or String. See [Background Styles](https://github.com/iseahound/TextRender/wiki/Styles#background-style) for details.
 * TextStyle - Object or String. See [Text Styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style) for details.
 
-Returns an instance of the TextRender class. If any parameters are set, they will be rendered to the screen.
-
-    ; Create an instance of the TextRender class 
-    tr := TextRender()
-
-    ; Create an instance of the TextRender class and render to the screen.
-    tr := TextRender("hello world!", "color:Random")
-
-    ; Anonymous instance of TextRender. Requires the time. Useful for temporary instances.
-    TextRender("hello world!", "time:3000 color:MintCream")
+#### TextRender(Text, BackgroundStyle, TextStyle)
 
 #### TextRenderDesktop(Text, BackgroundStyle, TextStyle) - Draw in front of desktop icons.
 
