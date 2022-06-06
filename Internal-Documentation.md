@@ -25,7 +25,7 @@ To set the window title, window style, window extended style and window parent c
 
 As the `new` keyword only exists on AutoHotkey v1, the object must be manually instantiated on AutoHotkey v2. The following works in one line because `__New()` returns `this`.
 
-    tr := {base: TextRender.prototype}.__New(title, style, styleEx, parent)
+    tr := {base: TextRender.prototype}.__New(title, style, styleEx, parent) ; v2 only
 
 ## Pixel Access
 
