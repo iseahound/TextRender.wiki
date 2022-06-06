@@ -22,6 +22,7 @@ You should see 'hello world!' displayed in the center of your primary screen.
 
 Same steps as above, except download the v2 compatible version, and ensure you have the latest version of AutoHotkey v2.
 
+## Basic Functions
 
 ### TextRender(Text, BackgroundStyle, TextStyle)
 
