@@ -19,11 +19,11 @@ To set the window title, window style, window extended style and window parent c
     tr := new TextRender(title, style, styleEx, parent) ; v1 only
 
 * Default window title is the empty string.
-* Default window style is `0x80000000` which is `WS_POPUP`.
-* Default window extended style is `0x80088`, a combination of `WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, and `WS_EX_LAYERED`.
+* Default window style is 0x80000000 which is `WS_POPUP`.
+* Default window extended style is 0x80088, a combination of `WS_EX_TOPMOST`, `WS_EX_TOOLWINDOW`, and `WS_EX_LAYERED`.
 * Default window parent is `A_ScriptHwnd`.
 
-As the `new` keyword only exists on AutoHotkey v1, the object must be manually instantiated on AutoHotkey v2. The following works in one line because `__New()` returns `this`.
+As the `new` keyword only exists on AutoHotkey v1, the object must be manually instantiated on AutoHotkey v2. The following works in one line because __New() returns `this`.
 
     tr := {base: TextRender.prototype}.__New(title, style, styleEx, parent) ; v2 only
 
