@@ -48,7 +48,7 @@ Now, to keep everything simple, these styles can be passed to the constructor
     ; Immediately renders to the screen.
     tr := TextRender("Hey, I just met you", "x: left c: random", "s: 10vmin")
 
-And if the `time` is in the styles, a temporary instance is created and automatically destroyed.
+And if the `time` is in the styles, a **temporary instance** is created and automatically destroyed.
 
     ; After 3 seconds, this will disappear.
     TextRender("Hey, I just met you", "time: 3000 color: MintCream", "s: 10vmin")
