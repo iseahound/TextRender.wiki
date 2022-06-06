@@ -15,7 +15,7 @@ You should see 'hello world!' displayed in the center of your primary screen.
 
 ![image](https://user-images.githubusercontent.com/9779668/172084302-f485b48e-5472-464e-8bf4-5622bd9b5c0f.png)
 
-2. Click on one of the included examples.
+2. Extract and click on one of the included examples.
 3. Enjoy!
 
 ## AutoHotkey v2
