@@ -16,7 +16,7 @@ This page documents the internal structure.
 
 To set the window title, window style, window extended style and window parent call `new`.
 
-   tr := new TextRender(title, style, styleEx, parent)
+    tr := new TextRender(title, style, styleEx, parent)
 
 * Default window title is the empty string.
 * Default window style is `0x80000000` which is `WS_POPUP`.
