@@ -1,9 +1,27 @@
-## QuickStart
+## For AutoHotkey v1 users
 
-Rename TextRender (for v1).ahk to TextRender.ahk. In the same directory, create a new script copied from below.
+Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/main/TextRender%20(for%20v1).ahk) to TextRender.ahk. In the same directory, create a new script copied from below.
 
     #include TextRender.ahk
     tr := TextRender("hello world!", "color: Aquamarine")
+
+![2022-06-05 22꞉22꞉24](https://user-images.githubusercontent.com/9779668/172084098-48f160cd-5767-4200-ac86-85b1b1a79022.png)
+
+You should see 'hello world!' displayed in the center of your primary screen.
+
+## Alternate
+
+1. Download the latest release from [here](https://github.com/iseahound/TextRender/releases).
+
+![image](https://user-images.githubusercontent.com/9779668/172084302-f485b48e-5472-464e-8bf4-5622bd9b5c0f.png)
+
+2. Click on one of the included examples.
+3. Enjoy!
+
+## AutoHotkey v2
+
+Same steps as above, except download the v2 compatible version, and ensure you have the latest version of AutoHotkey v2.
+
 
 ### TextRender(Text, BackgroundStyle, TextStyle)
 
