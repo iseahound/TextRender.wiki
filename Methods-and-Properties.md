@@ -49,7 +49,7 @@ Clear() - Removes all graphics from the screen and clears the graphics buffer.
 
     ; Clears the text from screen.
     tr := TextRender("hi!","m:0 c:Random", "s:15%")
-    Sleep 2000
+    tr.Wait(2000)
     tr.Clear()
 
 Flush() - Clears the graphics buffer.
