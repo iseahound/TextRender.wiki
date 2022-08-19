@@ -12,6 +12,18 @@ This page documents the internal structure.
 
 5. The user can call FreeMemory() at any time to destroy the graphics buffer and free up RAM. The graphics buffer will be recreated automatically when needed. 
 
+## State
+
+this.Hash() - A 32-bit CRC32 hash of the bitmap pixels. Slow.
+
+this.status - A 32-bit integer generated after every change in the canvas state. Avoid checking this value and use `OnEvent("CanvasChange", callback)` instead.
+
+this.pending_flush - True if Draw() has been called at least once. False after a rendering action takes place. 
+
+To determine if the bitmap has been changed, use `Hash()` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the `status` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
+
+Finally `pending_flush` contains the publishing state of the window. After every render, if the canvas needs to be flushed and `pending_flush` is set to true. The next call to Draw() will clean the internal canvas by calling Flush().
+
 ## Window Styles
 
 To set the window title, window style, window extended style and window parent call `new`.
@@ -49,11 +61,11 @@ this.gfx - A GDI+ graphics handle.
 
 ![image](https://user-images.githubusercontent.com/9779668/170852491-c548e012-9c34-406a-8385-7aebe10f6409.png)
 
-Bitmap = Virtual Screen = Pixel Array = hdc = hbm = ptr
+Bitmap = Virtual Screen (Pixel Array, hdc, hbm, ptr)
 
-Canvas = Infinite = Graphics (GDI+ pointer)
+Canvas = Infinite Graphics (GDI+ pointer)
 
-Window = Visible = Can be seen with Window Spy = hwnd
+Window = Visible Area (Can be seen with Window Spy, hwnd)
 
 The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The bitmap is also known as the **graphics buffer**, since it buffers the drawings to the screen. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
 
@@ -65,19 +77,9 @@ Why is the bitmap the size of the virtual screen? Shouldn't the graphics buffer 
 
 `FreeMemory()` can be called anytime to discard the graphics buffer. When Draw() or Render() is subsequently called, the graphics buffer will be reinitialized, and all past actions will be repainted from `this.layers`.
 
-## State
-
-this.Hash() - A 32-bit CRC32 hash of the bitmap pixels. Slow.
-
-this.status - A 32-bit integer generated after every change in the canvas state. Avoid checking this value and use `OnEvent("CanvasChange", callback)` instead.
-
-this.pending_flush - True if Draw() has been called at least once. False after a rendering action takes place. 
-
-To determine if the bitmap has been changed, use `Hash()` which returns a CRC32 hash of the underlying pixels. As this is very slow, it is recommended to use the `status` property instead, which is a 32-bit random number that is generated after every edit of the canvas. Objects that are drawn off screen will change this.status despite making no visible changes. 
-
-Finally `pending_flush` contains the publishing state of the window. After every render, if the canvas needs to be flushed and `pending_flush` is set to true. The next call to Draw() will clean the internal canvas by calling Flush().
-
 ## Bitmap Coordinates
+
+The graphics buffer. Formerly called the internal canvas.
 
 this.BitmapLeft
 
@@ -95,6 +97,8 @@ Stride should be manually calculated as 4 color channels × this.BitmapWidth.
 
 ## Window Coordinates
 
+The visible window area.
+
 this.WindowLeft
 
 this.WindowTop
@@ -108,6 +112,8 @@ this.WindowWidth
 this.WindowHeight
 
 ## Canvas Coordinates
+
+Describes the drawn image, regardless if it is off screen and cannot be rendered.
 
 this.t - Time to show text on screen. If zero, then it will show indefinitely. 
 
@@ -145,8 +151,12 @@ this.friend2 - An instance of TextRender() used by EventCopyText.
 
 ## TextRender class
 
-TextRender.gdiplus - Number of gdiplus instances.
+TextRender.gdiplus() - Get the current number of gdiplus instances.
 
-TextRender.pToken - GDI+ Token
+TextRender.gdiplusStartup() - Increase the number of gdiplus instances by 1.
 
-TextRender.windows - Convert window handles to "this" objects. Gets a reference to the object from the window handle.
+TextRender.gdiplusShutdown() - Decrease the number of gdiplus instances by 1.
+
+## TextRender window private data
+
+Use GetWindowLongPtr at offset 0 to get a reference to the associated AutoHotkey object.
