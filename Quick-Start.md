@@ -1,4 +1,4 @@
-## For AutoHotkey v1 users
+## Method #1
 
 Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/main/TextRender%20(for%20v1).ahk) to TextRender.ahk. In the same directory, create a new script copied from below.
 
@@ -9,7 +9,7 @@ Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/ma
 
 You should see 'hello world!' displayed in the center of your primary screen.
 
-## Alternate
+## Method #2
 
 1. Download the latest release from [here](https://github.com/iseahound/TextRender/releases).
 
