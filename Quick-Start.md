@@ -1,4 +1,4 @@
-## Method #1
+## Method #1 - Latest Version
 
 Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/main/TextRender%20(for%20v1).ahk) to TextRender.ahk. In the same directory, create a new script copied from below.
 
@@ -9,9 +9,9 @@ Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/ma
 
 You should see 'hello world!' displayed in the center of your primary screen.
 
-## Method #2
+## Method #2 - Stable Release
 
-1. Download the latest release from [here](https://github.com/iseahound/TextRender/releases).
+1. Download the latest stable release from [here](https://github.com/iseahound/TextRender/releases).
 
 ![image](https://user-images.githubusercontent.com/9779668/172084302-f485b48e-5472-464e-8bf4-5622bd9b5c0f.png)
 
