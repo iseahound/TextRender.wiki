@@ -46,9 +46,9 @@ Use Draw() for multiple layers of text.
 2. The second parameter can be a string or an object and is the [background style](https://github.com/iseahound/TextRender/wiki/Styles#background-style).
 3. The third parameter can be a string or an object and is the [text styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style).
 
-Now, to keep everything simple, these styles can be passed to the constructor
+Now, to keep everything simple, these styles can be passed to the constructor.
 
-    ; Immediately renders to the screen.
+    ; Create instance + render to the screen
     tr := TextRender("But here's my number", "y: 83% c: random", "s: 10vmin")
 
 And if the `time` is in the styles, a **temporary instance** is created and automatically destroyed.
@@ -65,4 +65,4 @@ And if the `time` is in the styles, a **temporary instance** is created and auto
 
 #### TextRenderDesktop(Text, BackgroundStyle, TextStyle) - Draw in front of desktop icons.
 
-#### TextRenderWallpaper(Text, BackgroundStyle, TextStyle) - Draw behind desktop icons. Cannot be clicked. Windows 10 only. 
+#### TextRenderWallpaper(Text, BackgroundStyle, TextStyle) - Draw behind desktop icons. Cannot be clicked. Windows 10 and above. 
