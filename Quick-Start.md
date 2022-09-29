@@ -23,9 +23,9 @@ You should see 'hello world!' displayed in the center of your primary screen.
 Same steps as above, except download the v2 compatible version, and ensure you have the latest version of AutoHotkey v2.
 
 * Latest Version - https://github.com/iseahound/TextRender/blob/main/TextRender.ahk
-* Stable Release - https://github.com/iseahound/TextRender/releases
+* Stable Release - https://github.com/iseahound/TextRender/releases (Look for the v2 version)
 
-# TextRender
+# Simple Tutorial
 
 Create an instance of the TextRender class. 
 
