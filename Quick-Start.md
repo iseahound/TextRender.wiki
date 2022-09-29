@@ -25,7 +25,7 @@ Same steps as above, except download the v2 compatible version, and ensure you h
 * Latest Version - https://github.com/iseahound/TextRender/blob/main/TextRender.ahk
 * Stable Release - https://github.com/iseahound/TextRender/releases (Look for the v2 version)
 
-# Tutorial
+# TextRender Tutorial
 
 Create an instance of the TextRender class. 
 
