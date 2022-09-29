@@ -67,7 +67,7 @@ Canvas = Infinite Graphics (GDI+ pointer)
 
 Window = Visible Area (Can be seen with Window Spy, hwnd)
 
-The bitmap is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The bitmap is also known as the **graphics buffer**, since it buffers the drawings to the screen. The canvas is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The window is what the user can interact with on screen.
+The **bitmap** is exactly the size of the user's screen. It is fully backed by memory and corresponds to pixels. The bitmap is also known as the **graphics buffer**, since it buffers the drawings to the screen. The **canvas** is an infinite abstraction. It extends the bitmap and contains coordinates that lie outside of the bitmap. The **window** is what the user can interact with on screen.
 
 Window ⊆ Bitmap ⊆ Canvas
 
