@@ -159,4 +159,4 @@ TextRender.gdiplusShutdown() - Decrease the number of gdiplus instances by 1.
 
 ## TextRender window private data
 
-Use GetWindowLongPtr at offset 0 to get a reference to the associated AutoHotkey object.
+Call GetWindowLongPtr at offset 0 to get a pointer to the associated AutoHotkey object.
