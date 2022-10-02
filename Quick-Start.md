@@ -31,7 +31,7 @@ Same steps as above, except download the v2 compatible version, and ensure you h
 
 Create an instance of the TextRender class. 
 
-    tr := TextRender()
+    tr := TextRender() ; Do not use the new keyword.
 
 To render to the screen call Render()
 
