@@ -75,9 +75,9 @@ i, italic - Italicize text. Examples: `i:1`, `i:true`. Default value: None.
 
 u, underline - Underline text. Examples: `u:1`, `u:true`. Default value: None.
 
-j, justify - Justify text. One of the words `left`, `center`, or `right`. Can also be a value from `0`-`2`. Examples: `j:left`, `j:center`, or `j:right`. Default value: `j:center`
+j, justify - Justify text. One of the words `left`, `center`, or `right`. Can also be a value from `1`-`3`. Examples: `j:left`, `j:center`, or `j:right`. Default value: `j:center`
 
-v, vertical - Vertical alignment. Justifies text in the vertical direction. One of the words `top`, `center`, or `bottom`. Can also be a value from `0`-`2`. Examples: `v:top`, `v:center`, or `v:bottom`. Default value: `v:top`
+v, vertical - Vertical alignment. Justifies text in the vertical direction. One of the words `top`, `center`, or `bottom`. Can also be a value from `1`-`3`. Examples: `v:top`, `v:center`, or `v:bottom`. Default value: `v:top`
 
 n, noWrap - Disable text wrapping. Text wrapping is when a line that extends past the right boundary of a text field will be shown as the second line of the text. To only use the newline character to delimit lines use: `n:1`, `n:true`
 
