@@ -1,3 +1,21 @@
+## Syntax
+
+The following examples will use string notation such as:
+
+    TextRender("strings are better", "time: 3000") ; Descriptive
+    TextRender("strings are better", "t: 3000")    ; Short form
+    TextRender("strings are better", "t3000")      ; Not recommended
+
+but object notation does exist. 
+
+    TextRender("objects are better", {time: 3000}) ; Descriptive
+    TextRender("objects are better", {t: 3000})    ; Short form overrides any descriptive properties
+
+Feel free to pick whichever notation you prefer
+
+    TextRender("The choice is yours", "time: 3000, color: random, y: 83%")     ; String Notation
+    TextRender("The choice is yours", {time: 3000, color: "random", y: "83%"}) ; Object Notation
+
 ## Units
 
 px - pixel. Generally the default unit if omitted. 
