@@ -9,8 +9,6 @@ Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/ma
 
 ![2022-06-05 22꞉22꞉24](https://user-images.githubusercontent.com/9779668/172084098-48f160cd-5767-4200-ac86-85b1b1a79022.png)
 
-![2022-10-02 10꞉25꞉45](https://user-images.githubusercontent.com/9779668/193459256-26a329ac-3009-4cf6-8905-cc248cfe4976.png)
-
 You should see 'hello world!' displayed in the center of your primary screen.
 
 ## Method #2 - Stable Release
