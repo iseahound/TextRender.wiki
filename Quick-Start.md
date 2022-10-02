@@ -5,6 +5,8 @@ Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/ma
     #include TextRender.ahk
     tr := TextRender("hello world!", "color: Aquamarine")
 
+![image](https://user-images.githubusercontent.com/9779668/193459067-7a8ca2f0-ecb3-4e81-ad57-53b3a0fb0f14.png)
+
 ![2022-06-05 22꞉22꞉24](https://user-images.githubusercontent.com/9779668/172084098-48f160cd-5767-4200-ac86-85b1b1a79022.png)
 
 You should see 'hello world!' displayed in the center of your primary screen.
