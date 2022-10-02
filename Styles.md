@@ -16,6 +16,8 @@ Feel free to pick whichever notation you prefer
     TextRender("The choice is yours", "time: 3000, color: random, y: 12%")     ; String Notation
     TextRender("The choice is yours", {time: 3000, color: "random", y: "83%"}) ; Object Notation
 
+TextRender has been designed to be as compatible with CSS4 syntax as possible.
+
 ## Units
 
 px - pixel. Generally the default unit if omitted. 
