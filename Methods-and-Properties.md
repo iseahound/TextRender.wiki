@@ -192,15 +192,33 @@ fn(this) { ; "this" must be the first parameter.
 
 When using a method, omit "this" as a parameter.
 
-    #include TextRender.ahk
-    tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
-    tr.OnEvent("MiddleMouseDown", cls.fn)
+```
+#Requires AutoHotkey v1.1.33+
+#include TextRender.ahk
+tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
+tr.OnEvent("MiddleMouseDown", cls.fn)
 
-    class cls {
-        fn() { ; Do not include "this" as a parameter. It is implicit.
-            MsgBox % this.x ", " this.y ", " this.w ", " this.h
-        }
+class cls {
+    fn() { ; Do not include "this" as a parameter. It is implicit.
+        MsgBox % this.x ", " this.y ", " this.w ", " this.h
     }
+}
+```
+
+```
+#Requires AutoHotkey v2.0-a
+tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.OnEvent("LeftMouseDown", cls.fn)
+
+class cls {
+    static fn() { ; Do not include "this" as a parameter. It is implicit.
+        MsgBox   "x:`t" this.x
+            .  "`ny:`t" this.y
+            .  "`nw:`t" this.w
+            .  "`nh:`t" this.h
+    }
+}
+```
 
 ## Coordinates
 
