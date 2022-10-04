@@ -1,7 +1,7 @@
 All methods return `this` unless otherwise specified.
 
     tr := TextRender()
-    tr.Draw("hello").NoActivate().Hide().Show().OnEvent("LeftMouseDown", tr.EventCopyText).Render("world!", "y:66% c:random")
+    tr.Draw("hello").Hide().Show().OnEvent("LeftMouseDown", tr.EventCopyText).Render("world!", "y:66% c:random")
 
 ## Settings and Options
 
