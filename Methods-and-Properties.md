@@ -155,26 +155,40 @@ Default events can be retrieved via:
 
 To set an event:
 
-    #include TextRender.ahk
     tr := TextRender("Left Click will show the window coordinates.")
     tr.OnEvent("LeftMouseDown", tr.EventShowCoordinates)
 
-To delete a event:
+To delete an event:
 
-    #include TextRender.ahk
-    tr := TextRender("This text box cannot be dragged.")
+    tr := TextRender("This box cannot be dragged.")
     tr.OnEvent("LeftMouseDown") ; Leave the second parameter blank.
 
 To create a custom event using a function:
+```
+#Requires AutoHotkey v1.1.33+
+tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.OnEvent("LeftMouseDown", Func("fn"))
 
-    #include TextRender.ahk
-    tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
-    tr.OnEvent("MiddleMouseDown", Func("fn")) ; On AutoHotkey v2 omit Func()
+fn(this) { ; "this" must be the first parameter.
+    MsgBox % "x:`t" this.x
+        .  "`ny:`t" this.y
+        .  "`nw:`t" this.w
+        .  "`nh:`t" this.h
+}
+```
 
-    fn(this) { ; "this" must be the first parameter.
-        WinGetPos x, y, w, h, % "ahk_id " this.hwnd
-        TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
-    }
+```
+#Requires AutoHotkey v2.0-a
+tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.OnEvent("LeftMouseDown", fn)
+
+fn(this) { ; "this" must be the first parameter.
+    MsgBox   "x:`t" this.x
+        .  "`ny:`t" this.y
+        .  "`nw:`t" this.w
+        .  "`nh:`t" this.h
+}
+```
 
 When using a method, omit "this" as a parameter.
 
@@ -184,8 +198,7 @@ When using a method, omit "this" as a parameter.
 
     class cls {
         fn() { ; Do not include "this" as a parameter. It is implicit.
-            WinGetPos x, y, w, h, % "ahk_id " this.hwnd
-            TextRender(this.x ", " this.y ", " this.w ", " this.h, "t:3000 c:Pink y" y-200 " x" x)
+            MsgBox % this.x ", " this.y ", " this.w ", " this.h
         }
     }
 
