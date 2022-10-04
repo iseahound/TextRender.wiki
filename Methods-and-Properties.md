@@ -167,6 +167,7 @@ To create a custom event using a function:
 ```
 #Requires AutoHotkey v1.1.33+
 tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.None() ; IMPORTANT: Removes all default events. 
 tr.OnEvent("LeftMouseDown", Func("fn"))
 
 fn(this) { ; "this" must be the first parameter.
@@ -180,6 +181,7 @@ fn(this) { ; "this" must be the first parameter.
 ```
 #Requires AutoHotkey v2.0-a
 tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.None() ; IMPORTANT: Removes all default events. 
 tr.OnEvent("LeftMouseDown", fn)
 
 fn(this) { ; "this" must be the first parameter.
@@ -196,6 +198,7 @@ When using a method, omit "this" as a parameter.
 #Requires AutoHotkey v1.1.33+
 #include TextRender.ahk
 tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
+tr.None() ; IMPORTANT: Removes all default events. 
 tr.OnEvent("MiddleMouseDown", cls.fn)
 
 class cls {
@@ -208,6 +211,7 @@ class cls {
 ```
 #Requires AutoHotkey v2.0-a
 tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.None() ; IMPORTANT: Removes all default events. 
 tr.OnEvent("LeftMouseDown", cls.fn)
 
 class cls {
