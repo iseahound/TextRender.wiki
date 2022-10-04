@@ -1,3 +1,8 @@
+All methods return `this` unless otherwise specified.
+
+    tr := TextRender()
+    tr.Draw("hello!).NoActivate().Hide().Show().Render("world", "y:66%")
+
 ## Settings and Options
 
     #include TextRender.ahk
@@ -107,11 +112,11 @@ CopyToHBitmap() / RenderToHBitmap() - Returns a GDI hBitmap in 32-bit pre-multip
 
 CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
 
-CopyToBuffer() - Raw pointer to pixel values. On AutoHotkey v1 call GlobalFree to release.
+CopyToBuffer() - Returns a pointer to pixel values. On AutoHotkey v1 call GlobalFree to release. On v2, this is a Buffer object.
 
-Hash() - Generates a CRC32 hash of the graphics buffer. For faster speed, use `.status` to check for changes to the canvas.
+Hash() - Returns a CRC32 hash of the graphics buffer. For faster speed, use `.status` to check for changes to the canvas.
 
-DrawOnGraphics(g) / DrawOnBitmap(bm) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. See Draw().
+DrawOnGraphics(g) / DrawOnBitmap(pBitmap) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. Returns an object with [the following values](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates).
 
 ## Object Properties
 
