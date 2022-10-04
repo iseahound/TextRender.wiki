@@ -196,14 +196,16 @@ When creating a custom event using a method, omit "this" as the first parameter.
 
 ```
 #Requires AutoHotkey v1.1.33+
-#include TextRender.ahk
-tr := TextRender("hello world!", "w:500px h:500px c:Aquamarine")
+tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
 tr.None() ; IMPORTANT: Removes all default events. 
-tr.OnEvent("MiddleMouseDown", cls.fn)
+tr.OnEvent("LeftMouseDown", some_class.fn)
 
-class cls {
+class some_class {
     fn() { ; Do not include "this" as a parameter. It is implicit.
-        MsgBox % this.x ", " this.y ", " this.w ", " this.h
+        MsgBox % "x:`t" this.x
+            .  "`ny:`t" this.y
+            .  "`nw:`t" this.w
+            .  "`nh:`t" this.h
     }
 }
 ```
@@ -212,9 +214,9 @@ class cls {
 #Requires AutoHotkey v2.0-a
 tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
 tr.None() ; IMPORTANT: Removes all default events. 
-tr.OnEvent("LeftMouseDown", cls.fn)
+tr.OnEvent("LeftMouseDown", some_class.fn)
 
-class cls {
+class some_class {
     static fn() { ; Do not include "this" as a parameter. It is implicit.
         MsgBox   "x:`t" this.x
             .  "`ny:`t" this.y
