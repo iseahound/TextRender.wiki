@@ -1,7 +1,7 @@
 All methods return `this` unless otherwise specified.
 
     tr := TextRender()
-    tr.Draw("hello").Hide().Show().OnEvent("LeftMouseDown", tr.EventCopyText).Render("world!", "y:66% c:random")
+    tr.Draw("hello").Hide().Show().OnEvent("LeftMouseDown", tr.EventCopyData).Render("world!", "y:66% c:random")
 
 ## Settings and Options
 
@@ -148,7 +148,7 @@ Special
 
 Default events can be retrieved via:
 
-* `tr.EventCopyText` - Copies text to the clipboard.
+* `tr.EventCopyData` - Copies text to the clipboard.
 * `tr.EventDestroyWindow` - Alias of `DestroyWindow()`.
 * `tr.EventMoveWindow` - Hold to drag.
 * `tr.EventShowCoordinates` - Display current window coordinates.
