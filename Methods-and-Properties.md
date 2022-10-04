@@ -192,7 +192,7 @@ fn(this) { ; "this" must be the first parameter.
 }
 ```
 
-When using a method, omit "this" as a parameter.
+When creating a custom event using a method, omit "this" as the first parameter.
 
 ```
 #Requires AutoHotkey v1.1.33+
