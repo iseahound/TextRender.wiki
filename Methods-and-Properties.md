@@ -32,7 +32,7 @@ Window Styles
 * ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
 * NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
 
-To toggle all other window styles and extended window styles use ToggleStyle(long) and ToggleExStyle(long).
+To toggle all other window styles and extended window styles use `ToggleStyle(long)` and `ToggleExStyle(long)`.
 
 ## Drawing and Graphics
 
