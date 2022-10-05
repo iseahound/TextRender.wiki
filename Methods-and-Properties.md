@@ -31,6 +31,7 @@ Window Styles
 * AlwaysOnTop() - Toggle. Keeps the window above other windows.
 * ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
 * NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
+* TopMost() - Bring to the front of the z-order. Makes the window always on top.
 
 To toggle all other window styles and extended window styles use `ToggleStyle(long)` and `ToggleExStyle(long)`.
 
