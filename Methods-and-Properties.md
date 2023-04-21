@@ -31,7 +31,7 @@ Window Styles
 * AlwaysOnTop() - Toggle. Keeps the window above other windows.
 * ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
 * NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
-* TopMost() - Bring to the front of the z-order. Makes the window always on top.
+* TopMost() - Bring to the front of the z-order. Set to be AlwaysOnTop. Not every AlwaysOnTop window can be TopMost. There can only be one TopMost window.
 
 To toggle all other window styles and extended window styles use `ToggleStyle(long)` and `ToggleExStyle(long)`.
 
@@ -97,7 +97,7 @@ Sleep(sleep_time, wait_time) - Clears the canvas and sleeps for the specified am
 
 Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
 
-FreeMemory() - Deletes all memory allocated for the graphics buffer. This operation does not affect the current display on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. Subsequent calls to Draw() will recreate the graphics buffer, reallocating the required amount of memory.
+FreeMemory() - Deletes all memory allocated for the graphics buffer. This operation does not affect the current display on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. This operation is reversible, as subsequent calls to Draw() or Render() will reallocate memory for the graphics buffer and redraw all data that was deleted.
 
     ; Decreases memory usage. Useful if Render() is unlikely to be called again.
     tr := TextRender("Pangrams have subjects like “dewy fox quiz.”")
@@ -105,15 +105,15 @@ FreeMemory() - Deletes all memory allocated for the graphics buffer. This operat
 
 ## Save and Export
 
-Save() - Save to file. Returns the file path.
+Save(filepath?, quality?) - Save to file. Returns the file path.
 
-Screenshot() - Takes a screenshot of the render. Useful when the background is transparent. Returns the file path.
+Screenshot(filepath?, quality?) - Takes a screenshot of the render. Useful when the background is transparent. Returns the file path.
 
 CopyToHBitmap() / RenderToHBitmap() - Returns a GDI hBitmap in 32-bit pre-multiplied alpha RGB.
 
 CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
 
-CopyToBuffer() - Returns a pointer to pixel values. On AutoHotkey v1 call GlobalFree to release. On v2, this is a Buffer object.
+CopyToBuffer() - Returns a pointer to pixel values. You must call GlobalFree to release. Call GlobalSize to get the size.
 
 Hash() - Returns a CRC32 hash of the graphics buffer. For faster speed, use `.status` to check for changes to the canvas.
 
