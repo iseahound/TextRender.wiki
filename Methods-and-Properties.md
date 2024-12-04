@@ -37,7 +37,7 @@ To toggle all other window styles and extended window styles use `ToggleStyle(lo
 
 ## Drawing and Graphics
 
-Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Updates the screen with the contents of the graphics buffer.
+Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen. Combines Draw() and Render() into a single line.
 
     ; Create a TextRender instance and shows text on the screen.
     tr := TextRender()
