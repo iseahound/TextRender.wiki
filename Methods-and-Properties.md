@@ -2,6 +2,8 @@ All methods return `this` to allow infinite chaining.
 
     tr := TextRender().Draw("hello").OnEvent("LeftMouseDown", tr.EventCopyData).Render("world!", "y:66% c:random")
 
+#### See: [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties) for the full list of methods and properties.
+
 ## Settings and Options
 
     #include TextRender.ahk
@@ -50,7 +52,7 @@ Draw(Text, BackgroundStyle, TextStyle) - Draws a separate layer in the bitmap. C
     tr.Draw("cute!", "x:400 y:400 c:Gold m:0", "x:552 s:72pt q:4")
     tr.Render() ; Updates the screen with the contents of the bitmap.
 
-Clear() - Destroys the window, erases the bitmap, and forgets all saved instructions.
+Clear() - Destroys the window, erases the bitmap, and forgets all saved recipes.
 
     ; Clears the text from screen.
     tr := TextRender("hi!","m:0 c:Random", "s:15%")
