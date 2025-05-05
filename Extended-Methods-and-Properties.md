@@ -24,42 +24,53 @@ To show that each state is well-defined:
 * 🪟2 - [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#window-coordinates) are set.
 * 🪟3 - There may be active timers. `this.t0` is set.
 
-## Bitmap Methods
+## Recipe Methods
 
-? ← __Delete
+? ← x __Delete
 
 ❧ instance of object ☙
-→ 0 __New
-0 ← Free
+x → 0 __New
+0 ← x Forget
+
+❧  ☙
+x → 1 Remember
+
+## Bitmap Methods
+
+? ← x __Delete
+
+❧ instance of object ☙
+x → 0 __New
+0 ← x Free
 
 ❧ initialize memory buffer ☙
-→ 1 Allocate
-1 ← Erase
+x → 1 Allocate
+1 ← x Erase
 
 ❧ set bitmap coordinates ☙
-→ 2 Draw / Fill
-2 ← Draw / Recycle
+x → 2 Draw / Fill
+2 ← x Draw / Recycle
 
 ❧ mark as pending next frame ☙
-→ 3 Render / Resolve
-3 ← Render
+x → 3 Render / Resolve
+3 ← x Render
 
 ## Window Methods
 
-? ← __Delete
+? ← x __Delete
 
 ❧ instance of object ☙
-→ 0 __New
-0 ← Destroy
+x → 0 __New
+0 ← x Destroy
 
 ❧ window exists ☙
-→ 1 Create
-1 ← Invalidate / Hide
+x → 1 Create
+1 ← x Invalidate / Hide
 
 ❧ set window coordinates but window is invisible ☙
-→ 2 Validate / Show / UpdateLayered
-2 ← Stop           / UpdateLayered
+x → 2 Validate / Show / UpdateLayered
+2 ← x Stop           / UpdateLayered
 
 ❧ window is shown and visible ☙
-→ 3 Start          / Render
-3 ← Render
+x → 3 Start          / Render
+3 ← x Render
