@@ -42,8 +42,8 @@ To show that each state is well-defined:
 `0 ← 📜` Forget(n) - If `n` is omitted forgets all layers. Otherwise forget the last `n` layers.
 
     tr := TextRender()
-    .Remember("eggs", "y:10% color:Random")
-    .Remember("milk", "y:20% color:Random")
+    .Remember("eggs", "y:10% color:Bisque")
+    .Remember("milk", "y:20% color:HotPink")
     .Erase().Fill().UpdateLayered().Pause(2000)
     .Forget(1) ; Forget the milk!
     .Erase().Fill().UpdateLayered()
