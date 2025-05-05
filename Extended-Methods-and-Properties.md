@@ -50,6 +50,10 @@ To show that each state is well-defined:
 
 `📜 → 1` Remember(data, style1, style2) - Stores the data and styles. Also gets the default styles from the last time both styles were set.
 
+    tr := TextRender().DefaultEvent()
+    .Remember("brat", "w:100% h:100% color:#BADD1E", "s:8vmin j:center v:center f:(Arial Narrow)")
+    .Paint()
+
 ## Bitmap Methods
 
 `? ← 🎨` __Delete
