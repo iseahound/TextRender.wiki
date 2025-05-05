@@ -1,4 +1,4 @@
-## Method #1 - Get latest version from repository
+#### Method #1 - Get latest version from repository
 
 1. Download [TextRender.ahk](https://github.com/iseahound/TextRender/blob/main/TextRender.ahk). 
 2. In the same directory, create a new script copied from below.
@@ -12,7 +12,7 @@
 
 3. You should see 'hello world!' displayed in the center of your primary screen.
 
-## Method #2 - Stable Release
+#### Method #2 - Stable Release
 
 1. Download the latest stable release from [here](https://github.com/iseahound/TextRender/releases).
 
