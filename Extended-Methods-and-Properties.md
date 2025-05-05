@@ -62,6 +62,8 @@ x → 1 ← x - Both the upper bound and the lower bound map to 1. Therefore, fo
 
 `? ← 🪟`__Delete() 
 
+> The TextRender instance now exists
+
 `🪟 → 0` __New
 
 `0 ← 🪟` Destroy
