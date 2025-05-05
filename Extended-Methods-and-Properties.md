@@ -24,6 +24,20 @@ To show that each state is well-defined:
 * 🪟2 - [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#window-coordinates) are set.
 * 🪟3 - There may be active timers. `this.t0` is set.
 
+## Notation
+
+1 - Requires state 1
+
+1 → 2 Requires state 1 and outputs state 2
+
+x - Any state is accepted
+
+x → 2 - Only consider states up state 2. For example, given states (0, 1, 2, 3) only 0 → 2, 1 → 2, and 2 → 2 are considered. State 3 remains unchanged and can be thought of as 3 → 3.
+
+1 ← x - Consider states down to 1. For example, given states (0, 1, 2) the mappings would be 0 ← 0, 1 ← 1, 1 ← 2.
+
+x → 1 ← x - Both the upper bound and the lower bound map to 1. Therefore, for all values of x, return 1.
+
 ## Recipe Methods
 
 * ? ← x __Delete
