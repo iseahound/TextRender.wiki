@@ -24,4 +24,4 @@ To show that each state is well-defined:
 * 🪟2 - [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#window-coordinates) are set.
 * 🪟3 - There may be active timers. `this.t0` is set.
 
-## 
+## Methods
