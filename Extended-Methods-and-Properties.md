@@ -54,6 +54,7 @@ To show that each state is well-defined:
     tr := TextRender().DefaultEvent()
     .Remember("brat", "w:100vmin h:100vmin color:#BADD1E", "s:8vmin j:center v:center f:(Arial Narrow)")
     .Paint()
+    .Save("brat.png")
 
 ## Bitmap Methods
 
