@@ -60,7 +60,7 @@ x → 1 ← x - Both the upper bound and the lower bound map to 1. Therefore, fo
 
 ## Window Methods
 
-* ? ← x __Delete
+* __Delete() <? ← 🪟> 
 * ❧ instance of object ☙
 * x → 0 __New
 * 0 ← x Destroy
