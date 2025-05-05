@@ -16,14 +16,14 @@ Default Events
 
 Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties#events-and-callbacks)
 
-* None() - Remove all events.
-* Default() - Left Click to drag. Right click to close.
+* NoEvent() / NoEvents() - Remove all events.
+* DefaultEvent() / DefaultEvents() - Left Click to drag. Right click to close.
 
 Show / Hide
 
-* Show() - Shows the window if hidden by Hide().
-* Hide() - Hides the window from view. Unlike Clear(), this does not wipe the graphics buffer. For rapid hiding of small windows, calling `UpdateLayeredWindow(0)` (Hide) and `UpdateLayeredWindow(255)` (Show) seems to be faster. This advantage diminishes as the window dimensions reach the full size of the screen.
-* ToggleVisible() - Toggles between Show() and Hide().
+* Show() - Shows the window.
+* Hide() - Hides the window from view using transparency. Both `WinExist` and `WinGetTransparent` are unchanged.
+* ShowHide() - Toggles between Show() and Hide().
 
 Window Styles
 
@@ -32,7 +32,7 @@ Window Styles
 * NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
 * TopMost() - Bring to the front of the z-order. Set to be AlwaysOnTop. Not every AlwaysOnTop window can be TopMost. There can only be one TopMost window.
 
-To toggle all other window styles and extended window styles use `ToggleStyle(long)` and `ToggleExStyle(long)`.
+To toggle all other window styles and extended window styles use `ToggleStyle(long)` or `ToggleExStyle(long)`.
 
 ## Drawing and Graphics
 
@@ -42,89 +42,84 @@ Render(Text, BackgroundStyle, TextStyle) - Shows the completed render on screen.
     tr := TextRender()
     tr.Render("oof")
 
-Draw(Text, BackgroundStyle, TextStyle) - Draws a separate layer in the graphics buffer. Call Render() to display on screen.
+Draw(Text, BackgroundStyle, TextStyle) - Draws a separate layer in the bitmap. Call Render() to display on screen.
 
     ; Draw is useful for combining multiple layers of text.
     tr := TextRender()
     tr.Draw("happy birthday!", "x:400px w:1000 c:Skyblue m:0", "s:72pt j:3")
     tr.Draw("cute!", "x:400 y:400 c:Gold m:0", "x:552 s:72pt q:4")
-    tr.Render() ; Updates the screen with the contents of the graphics buffer.
+    tr.Render() ; Updates the screen with the contents of the bitmap.
 
-Clear() - Removes all graphics from the screen and clears the graphics buffer.
+Clear() - Destroys the window, erases the bitmap, and forgets all saved instructions.
 
     ; Clears the text from screen.
     tr := TextRender("hi!","m:0 c:Random", "s:15%")
     tr.Wait(2000)
     tr.Clear()
 
-Flush() - Clears the graphics buffer.
+Resolve() - Marks the bitmap for overwriting with the next call to Draw().
 
-    ; Sometimes it is not necessary to render text to screen,
-    ; so the calls to Render() can be replaced by Flush().
+    ; If the bitmap is not marked for deletion, any changes to the bitmap will carry over.
     tr := TextRender()
     tr.Draw("Prepare for trouble!", "c:Random", "s:20%")
     tr.Save("1.png")
 
-    ; If you don't clear the graphics buffer...
+    ; The bitmap is not cleared, so the previous image is drawn over...
     tr.Draw("And make it double!")
     tr.Save("2.png")
 
-    ; Clear the graphics buffer between calls to Draw().
-    tr.Flush()
+    ; Calling Resolve() will allow Draw() to Erase() the bitmap when needed.
+    tr.Resolve()
     tr.Draw("And make it double!")
     tr.Save("3.png")
 
-Wait(wait_time) - Waits the time specified in the previous render if called without any parameters. If a parameter is passed, then it will override the previously set time.
+Wait(t) - Waits out any remaining cooldown and optionally pauses for an additional `t` milliseconds.
 
     tr := TextRender()
 
-    ; Waits 250 milliseconds as specified in the styles parameter.
+        ; Waits 250 ms remaining cooldown
         .Render("Apple", "t: 250ms c: Random")
-        .Wait()
+        .Wait() 
         .Render("Banana", "t: 250ms c: Random")
         .Wait()
 
-    ; Overrides the 250 ms wait with a 3 second wait.
+        ; In addition to the 250 ms cooldown, wait 1 second more.
         .Render("Cherry", "t: 250ms c: Random")
-        .Wait(3000)
+        .Wait(1000)
         .Render("Dragonfruit", "t: 250ms c: Random")
-        .Wait(3000)
+        .Wait(1000)
 
-    ExitApp
+Remember(Text, BackgroundStyles, TextStyles) - Stores recipes.
 
-Sleep(sleep_time, wait_time) - Clears the canvas and sleeps for the specified amount of time. Because Sleep calls Wait() a wait_time can be passed as well.
+Forget(n?) - Forgets all recipes. If `n` is passed, the last `n` number of recipes is forgotten.
 
-Queue(Text, BackgroundStyles, TextStyles) - Queue multiple commands by including the time parameter in each one. (not yet implemented)
+Paint() - Renders all saved recipes to the window and forgets them.
 
-FreeMemory() - Deletes all memory allocated for the graphics buffer. This operation does not affect the current display on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. This operation is reversible, as subsequent calls to Draw() or Render() will reallocate memory for the graphics buffer and redraw all data that was deleted.
+    tr := TextRender()
+    tr.Remember("1", "x:left color:Random", "s:5vmin")
+    tr.Remember("2", "x:center color:Random", "s:5vmin")
+    tr.Remember("3", "x:right color:Random", "s:5vmin")
+    tr.Paint()
 
-    ; Decreases memory usage. Useful if Render() is unlikely to be called again.
+Free() - Deletes all memory allocated for the bitmap. This operation does not affect the current window on screen. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. This operation is completely reversible. Subsequent calls to Draw() or Render() will reallocate the bitmap. Call Redraw() to redraw the bitmap to the previous state before Free() awas called. 
+
+    ; Decreases memory usage.
     tr := TextRender("Pangrams have subjects like “dewy fox quiz.”")
-    tr.FreeMemory()
+    tr.Free()
 
-## Save and Export
+Save(filepath?, quality?) - Saves bitmap to file.
 
-Save(filepath?, quality?) - Save to file. Returns the file path.
+    tr := TextRender("colorful text", "c:Random", "s:10vmin f:(Comic Sans)").Save()
 
-Screenshot(filepath?, quality?) - Takes a screenshot of the render. Useful when the background is transparent. Returns the file path.
+Screenshot(filepath?, quality?) - Takes a screenshot of the window. Useful when the background is transparent.
 
-CopyToHBitmap() / RenderToHBitmap() - Returns a GDI hBitmap in 32-bit pre-multiplied alpha RGB.
+    tr := TextRender("strike a pose", "c:None", "f:(Century Gothic)").Screenshot()
 
-CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
-
-CopyToBuffer() - Returns a pointer to pixel values. You must call GlobalFree to release. Call GlobalSize to get the size.
-
-Hash() - Returns a CRC32 hash of the graphics buffer. For faster speed, use `.status` to check for changes to the canvas.
-
-DrawOnGraphics(g) / DrawOnBitmap(pBitmap) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. Returns an object with [the following values](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates).
-
-## Object Properties
+## Properties
 
 data - Gets the most recent text or image parameter.
 
 chars, words, lines - Gets the number of characters, words, or lines displayed on screen. Supports all languages.
-
-status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() gives 2 unique CRC32 values, producing an identical value for both renders of `apple`, and another for `banana`, as it hashes the graphics buffer. Consider using the status property as it is much faster than computing a CRC32 hash over all pixel values.
 
 ## Events and Callbacks
 
