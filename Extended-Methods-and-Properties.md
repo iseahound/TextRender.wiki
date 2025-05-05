@@ -6,7 +6,7 @@ There are 3 states: 📜 recipe, 🎨 bitmap, and 🪟 window.
 * 🎨 bitmap (0, 1, 2, 3) - Unallocated (0). Allocated but not drawn (1). Filled with drawings (2). Pending overwrite (3).
 * 🪟 window (0, 1, 2, 3) - No window (0). Created but invalid (1). Visibly rendered (2). Active timers are set (3).
 
-The combination of (📜 × 🎨 × 🪟) induces a (4 × 4 × 2) tensor or a cube with 32 states.
+The combination of (📜 × 🎨 × 🪟) induces a (4 × 4 × 2) tensor or a half-cube with 32 states.
 
 * Well-defined - There is no overlap between states. (weaker notion of consistency and independence?)
 * Compositionality - Applying methods in sequence will always result in a valid state.
