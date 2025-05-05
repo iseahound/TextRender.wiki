@@ -35,9 +35,9 @@ To show that each state is well-defined:
 
 ## Recipe Methods
 
-`? ← 📜` __Delete() - Unassign with `tr := ""`
+`? ← 📜` __Delete()
 
-`📜 → 0` __New() - Called with `TextRender()`
+`📜 → 0` __New()
 
 `0 ← 📜` Forget(n) - If `n` is omitted forgets all layers. Otherwise forget the last `n` layers.
 
@@ -51,7 +51,7 @@ To show that each state is well-defined:
 `📜 → 1` Remember(data, style1, style2) - Stores the data and styles. Also gets the default styles from the last time both styles were set.
 
     tr := TextRender().DefaultEvent()
-    .Remember("brat", "w:100% h:100% color:#BADD1E", "s:8vmin j:center v:center f:(Arial Narrow)")
+    .Remember("brat", "w:100vmin h:100vmin color:#BADD1E", "s:8vmin j:center v:center f:(Arial Narrow)")
     .Paint()
 
 ## Bitmap Methods
