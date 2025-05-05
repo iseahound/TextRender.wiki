@@ -28,6 +28,7 @@ To show that each state is well-defined:
 
 `1` Requires state 1.\
 `1 → 2` Requires state 1 and outputs state 2.\
+`1 → 2|3` Requires state 1 and outputs state 2 or 3.\
 `x` Any state is accepted.\
 `x → 2` Consider states up state 2. Given states (0, 1, 2, 3) map 0 → 2, 1 → 2, and 2 → 2. State 3 remains unchanged as 3 → 3.\
 `1 ← x` Consider states down to 1. For example, given states (0, 1, 2) the mappings would be 0 ← 0, 1 ← 1, 1 ← 2.\
@@ -35,9 +36,9 @@ To show that each state is well-defined:
 
 ## Recipe Methods
 
-`? ← 📜` __Delete()
+`? ← 📜` __Delete
 
-`📜 → 0` __New()
+`📜 → 0` __New
 
 `0 ← 📜` Forget(n) - If `n` is omitted forgets all layers. Otherwise forget the last `n` layers.
 
@@ -58,54 +59,34 @@ To show that each state is well-defined:
 
 `? ← 🎨` __Delete
 
-> The TextRender instance now exists
-
 `🎨 → 0` __New
 
-`0 ← 🎨` Free
+`0 ← 🎨` Free() - Deallocates the bitmap memory saving RAM. The window remains unaffected.
 
-❧ initialize memory buffer ☙
+`🎨 → 1` Allocate(left?, top?, width?, height?) - Allocates bitmap memory for the bitmap using pre-multiplied ARGB. Starts off full of zeros.
 
-`🎨 → 1` Allocate
+`1 ← 🎨` Erase() - Selectively erases previous drawings by blitting a small rectangle of the bitmap with zeros.
 
-`1 ← 🎨` Erase
+`🎨 → 2 if 📜1 else 🎨 → 1` Fill() - Reads any pending recipes and fills the bitmap with drawings.
 
-❧ set bitmap coordinates ☙
+`2 ← 🎨` Recycle() - Prevents overwriting of the bitmap when Draw() is called.
 
-`🎨 → 2` Draw / Fill
-
-`2 ← 🎨` Draw / Recycle
-
-❧ mark as pending next frame ☙
-
-`🎨 → 3` Render / Resolve
-
-`3 ← 🎨` Render
+`🎨 → 3 if 📜1 else 🎨 → 1` Resolve() - Marks the bitmap as pending overwrite at the next call to Draw().
 
 ## Window Methods
 
-`? ← 🪟`__Delete() 
-
-> The TextRender instance now exists
+`? ← 🪟`__Delete
 
 `🪟 → 0` __New
 
-`0 ← 🪟` Destroy
+`0 ← 🪟` Destroy()
 
-> window exists
+`🪟 → 1` Create(title?, style?, styleEx?, parent?)
 
-`🪟 → 1` Create
+`1 ← 🪟` Invalidate()
 
-`1 ← 🪟` Invalidate / Hide
+`🪟 → 2` Validate()
 
-❧ set window coordinates but window is invisible ☙
+`2 ← 🪟` Stop()
 
-`🪟 → 2` Validate / Show / UpdateLayered
-
-`2 ← 🪟` Stop           / UpdateLayered
-
-❧ window is shown and visible ☙
-
-`🪟 → 3` Start          / Render
-
-`3 ← 🪟` Render
+`🪟 → 3` Start()
