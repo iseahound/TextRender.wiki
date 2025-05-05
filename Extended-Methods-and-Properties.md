@@ -64,7 +64,7 @@ x → 1 ← x - Both the upper bound and the lower bound map to 1. Therefore, fo
 
 `🪟 → 0` __New
 
-0 ← 🪟` Destroy
+`0 ← 🪟` Destroy
 
 * ❧ window exists ☙
 * `🪟 → 1` Create
