@@ -60,16 +60,18 @@ x → 1 ← x - Both the upper bound and the lower bound map to 1. Therefore, fo
 
 ## Window Methods
 
-* __Delete() <? ← 🪟> 
-* ❧ instance of object ☙
-* x → 0 __New
-* 0 ← x Destroy
+`? ← 🪟`__Delete() 
+
+`🪟 → 0` __New
+
+0 ← 🪟` Destroy
+
 * ❧ window exists ☙
-* x → 1 Create
-* 1 ← x Invalidate / Hide
+* `🪟 → 1` Create
+* `1 ← 🪟` Invalidate / Hide
 * ❧ set window coordinates but window is invisible ☙
-* x → 2 Validate / Show / UpdateLayered
-* 2 ← x Stop           / UpdateLayered
+* 🪟 → 2 Validate / Show / UpdateLayered
+* 2 ← 🪟 Stop           / UpdateLayered
 * ❧ window is shown and visible ☙
-* x → 3 Start          / Render
-* 3 ← x Render
+* 🪟 → 3 Start          / Render
+* 3 ← 🪟 Render
