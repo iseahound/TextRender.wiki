@@ -1,6 +1,6 @@
-## Method #1 - Latest Version
+## Method #1 - Get latest version from repository
 
-1. Rename [TextRender (for v1).ahk](https://github.com/iseahound/TextRender/blob/main/TextRender%20(for%20v1).ahk) to TextRender.ahk. 
+1. Download [TextRender.ahk](https://github.com/iseahound/TextRender/blob/main/TextRender.ahk). 
 2. In the same directory, create a new script copied from below.
 
 ![folder](https://user-images.githubusercontent.com/9779668/193459067-7a8ca2f0-ecb3-4e81-ad57-53b3a0fb0f14.png)
@@ -16,49 +16,42 @@
 
 1. Download the latest stable release from [here](https://github.com/iseahound/TextRender/releases).
 
-![image](https://user-images.githubusercontent.com/9779668/172084302-f485b48e-5472-464e-8bf4-5622bd9b5c0f.png)
-
-2. Extract and click on one of the included examples.
-3. Enjoy!
-
-## For AutoHotkey v2 users
-
-Same steps as above, except download the v2 compatible version, and ensure you have the latest version of AutoHotkey v2.
-
-* Latest Version - https://github.com/iseahound/TextRender/blob/main/TextRender.ahk
-* Stable Release - https://github.com/iseahound/TextRender/releases (Look for the v2 version)
-
 # TextRender Tutorial
 
-Create an instance of the TextRender class. 
+Create an instance of the TextRender class.
 
-    tr := TextRender() ; Do not use the new keyword.
+    tr := TextRender()
 
-To render to the screen call Render()
+Use Render() to draw on screen.
 
     tr := TextRender()
     tr.Render("Hi! It's nice to meet you", "color: random")
 
-Use Draw() for multiple layers of text.
+For multiple layers of text use successive calls of Draw() followed by Render().
 
     tr := TextRender()
-    tr.Draw("Hey, I just met you", "x: left c: random", "s: 10vmin")
-    tr.Render("And this is crazy", "x: right c: random", "s: 10vmin")
+    tr.Draw("Hey, I just met you", "x: top c: random", "s: 10vmin")
+    tr.Draw("And this is crazy", "x: bottom c: random", "s: 10vmin")
+    tr.Render()
 
-1. The first parameter is a string of text.
-2. The second parameter can be a string or an object and is the [background style](https://github.com/iseahound/TextRender/wiki/Styles#background-style).
-3. The third parameter can be a string or an object and is the [text styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style).
+The first parameter of Draw/Render is a string.
+The second parameter can be a string or an object and is the [background style](https://github.com/iseahound/TextRender/wiki/Styles#background-style).
+The third parameter can be a string or an object and is the [text styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style).
 
-Now, to keep everything simple, these styles can be passed to the constructor.
+To keep everything simple pass everything to the constructor for a simple one-liner.
 
-    ; Create instance + render to the screen
     tr := TextRender("But here's my number", "y: 83% c: random", "s: 10vmin")
 
-And if the `time` is in the styles, a **temporary instance** is created and automatically destroyed.
+A **temporary instance** is created when the time is in the styles parameter and is not assigned to a variable.
 
     ; After 3 seconds, this will disappear.
     TextRender("So call me, maybe", "time: 3000 color: MintCream", "s: 10vmin")
 
+If a variable is assigned, the window will still be destroyed after 3 seconds, but the object can be reused.
+
+    tr := TextRender("It's hard to look right at you, baby", "time: 3000 color: MintCream", "s: 10vmin")
+    Sleep 5000 ; after 3 seconds this it should be gone
+    tr.Render("But here's my number, so call me maybe") ; Reuse object!
 
 * Text - String.
 * BackgroundStyle - Object or String. See [Background Styles](https://github.com/iseahound/TextRender/wiki/Styles#background-style) for details.
