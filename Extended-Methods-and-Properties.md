@@ -35,17 +35,17 @@ To show that each state is well-defined:
 
 ## Recipe Methods
 
-`? ← 🎨` __Delete
+`? ← 📜` __Delete
 
 > The TextRender instance now exists
 
-`🎨 → 0` __New
+`📜 → 0` __New
 
-`0 ← 🎨` Forget
+`0 ← 📜` Forget
 
 ❧  ☙
 
-`🎨 → 1` Remember
+`📜 → 1` Remember
 
 ## Bitmap Methods
 
