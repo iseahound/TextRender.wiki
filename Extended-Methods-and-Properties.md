@@ -41,6 +41,13 @@ To show that each state is well-defined:
 
 `0 ← 📜` Forget(n) - If `n` is omitted forgets all layers. Otherwise forget the last `n` layers.
 
+    tr := TextRender()
+    .Remember("eggs", "y:10% color:Random")
+    .Remember("milk", "y:20% color:Random")
+    .Erase().Fill().UpdateLayered().Pause(2000)
+    .Forget(1) ; Forget the milk!
+    .Erase().Fill().UpdateLayered()
+
 `📜 → 1` Remember(data, style1, style2) - Stores the data and styles. Also gets the default styles from the last time both styles were set.
 
 ## Bitmap Methods
