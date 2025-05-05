@@ -13,17 +13,15 @@ The combination of (📜 × 🎨 × 🪟) induces a (4 × 4 × 2) tensor or a cu
 * Formal Verification - Each composite method is built upon simpler methods. The output state is then proved from the combination of simple methods.
 
 To show that each state is well-defined:
-📜0 - `this.layers` is empty.
-📜1 - `this.layers` is not empty.
-
-🎨0 - The bitmap memory is not yet allocated.
-🎨1 - [Bitmap Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#bitmap-coordinates) are set.
-🎨2 - [Canvas Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates) are set.
-🎨3 - The bitmap is marked for overwriting.
-
-🪟0 - `tr.hwnd` is 0.
-🪟1 - Use `WinExist(tr)` to check if the window is created.
-🪟2 - [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#window-coordinates) are set.
-🪟3 - There may be active timers. `this.t0` is set.
+* 📜0 - `this.layers` is empty.
+* 📜1 - `this.layers` is not empty.
+* 🎨0 - The bitmap memory is not yet allocated.
+* 🎨1 - [Bitmap Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#bitmap-coordinates) are set.
+* 🎨2 - [Canvas Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates) are set.
+* 🎨3 - The bitmap is marked for overwriting.
+* 🪟0 - `tr.hwnd` is 0.
+* 🪟1 - Use `WinExist(tr)` to check if the window is created.
+* 🪟2 - [Window Coordinates](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#window-coordinates) are set.
+* 🪟3 - There may be active timers. `this.t0` is set.
 
 ## 
