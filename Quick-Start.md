@@ -1,6 +1,6 @@
 #### Method #1 - Get latest version from repository
 
-1. Download [TextRender.ahk](https://github.com/iseahound/TextRender/blob/main/TextRender.ahk). 
+1. Download [TextRender.ahk](https://github.com/iseahound/TextRender/blob/main/TextRender.ahk).
 2. In the same directory, create a new script copied from below.
 
 ![folder](https://user-images.githubusercontent.com/9779668/193459067-7a8ca2f0-ecb3-4e81-ad57-53b3a0fb0f14.png)
@@ -53,12 +53,12 @@ If a variable is assigned, the window will still be destroyed after 3 seconds, b
     Sleep 5000 ; after 3 seconds this it should be gone
     tr.Render("But here's my number, so call me maybe") ; Reuse object!
 
-* Text - String.
-* BackgroundStyle - Object or String. See [Background Styles](https://github.com/iseahound/TextRender/wiki/Styles#background-style) for details.
-* TextStyle - Object or String. See [Text Styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style) for details.
-
 #### TextRender(Text, BackgroundStyle, TextStyle)
 
 #### TextRenderDesktop(Text, BackgroundStyle, TextStyle) - Draw in front of desktop icons.
 
-#### TextRenderWallpaper(Text, BackgroundStyle, TextStyle) - Draw behind desktop icons. Cannot be clicked. Windows 10 and above. 
+#### TextRenderWallpaper(Text, BackgroundStyle, TextStyle) - Draw behind desktop icons. Cannot be clicked. Windows 10 and above.
+
+* Text - String.
+* BackgroundStyle - Object or String. See [Background Styles](https://github.com/iseahound/TextRender/wiki/Styles#background-style) for details.
+* TextStyle - Object or String. See [Text Styles](https://github.com/iseahound/TextRender/wiki/Styles#text-style) for details.
