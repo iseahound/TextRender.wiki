@@ -1,6 +1,6 @@
 All methods return `this` to allow infinite chaining.
 
-    tr := TextRender().Draw("hello").Hide().Show().OnEvent("LeftMouseDown", tr.EventCopyData).Render("world!", "y:66% c:random")
+    tr := TextRender().Draw("hello").OnEvent("LeftMouseDown", tr.EventCopyData).Render("world!", "y:66% c:random")
 
 ## Settings and Options
 
