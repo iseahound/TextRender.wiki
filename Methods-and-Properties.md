@@ -1,8 +1,8 @@
+##### See: [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties) for the full list of methods and properties.
+
 All methods return `this` to allow infinite chaining.
 
     tr := TextRender().Draw("hello").OnEvent("LeftMouseDown", tr.EventCopyData).Render("world!", "y:66% c:random")
-
-##### See: [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties) for the full list of methods and properties.
 
 ## Settings and Options
 
