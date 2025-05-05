@@ -26,12 +26,12 @@ To show that each state is well-defined:
 
 ## Notation
 
-`1` - Requires state 1.\
+`1` Requires state 1.\
 `1 → 2` Requires state 1 and outputs state 2.\
-`x` - Any state is accepted.\
-`x → 2` - Consider states up state 2. Given states (0, 1, 2, 3) map 0 → 2, 1 → 2, and 2 → 2. State 3 remains unchanged as 3 → 3.\
-`1 ← x` - Consider states down to 1. For example, given states (0, 1, 2) the mappings would be 0 ← 0, 1 ← 1, 1 ← 2.\
-`x → 1 ← x` - Both the upper bound and the lower bound map to 1. Therefore, for all values of x, return 1.
+`x` Any state is accepted.\
+`x → 2` Consider states up state 2. Given states (0, 1, 2, 3) map 0 → 2, 1 → 2, and 2 → 2. State 3 remains unchanged as 3 → 3.\
+`1 ← x` Consider states down to 1. For example, given states (0, 1, 2) the mappings would be 0 ← 0, 1 ← 1, 1 ← 2.\
+`x → 1 ← x` Both the upper bound and the lower bound map to 1. Therefore, for all values of x, return 1.
 
 ## Recipe Methods
 
