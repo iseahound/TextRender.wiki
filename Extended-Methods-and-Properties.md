@@ -63,7 +63,7 @@ To show that each state is well-defined:
 
 `0 ← 🎨` Free() - Deallocates the bitmap memory saving RAM. The window remains unaffected.
 
-`🎨 → 1` Allocate(left?, top?, width?, height?) - Allocates bitmap memory for the bitmap using pre-multiplied ARGB. Starts off full of zeros.
+`🎨 → 1` Allocate(left?, top?, width?, height?) - Allocates bitmap memory for the bitmap in pre-multiplied ARGB.
 
 `1 ← 🎨` Erase() - Selectively erases previous drawings by blitting a small rectangle of the bitmap with zeros.
 
