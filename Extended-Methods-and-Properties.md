@@ -26,51 +26,41 @@ To show that each state is well-defined:
 
 ## Recipe Methods
 
-? ← x __Delete
-
-❧ instance of object ☙
-x → 0 __New
-0 ← x Forget
-
-❧  ☙
-x → 1 Remember
+* ? ← x __Delete
+* ❧ instance of object ☙
+* x → 0 __New
+* 0 ← x Forget
+* ❧  ☙
+* x → 1 Remember
 
 ## Bitmap Methods
 
-? ← x __Delete
-
-❧ instance of object ☙
-x → 0 __New
-0 ← x Free
-
-❧ initialize memory buffer ☙
-x → 1 Allocate
-1 ← x Erase
-
-❧ set bitmap coordinates ☙
-x → 2 Draw / Fill
-2 ← x Draw / Recycle
-
-❧ mark as pending next frame ☙
-x → 3 Render / Resolve
-3 ← x Render
+* ? ← x __Delete
+* ❧ instance of object ☙
+* x → 0 __New
+* 0 ← x Free
+* ❧ initialize memory buffer ☙
+* x → 1 Allocate
+* 1 ← x Erase
+* ❧ set bitmap coordinates ☙
+* x → 2 Draw / Fill
+* 2 ← x Draw / Recycle
+* ❧ mark as pending next frame ☙
+* x → 3 Render / Resolve
+* 3 ← x Render
 
 ## Window Methods
 
-? ← x __Delete
-
-❧ instance of object ☙
-x → 0 __New
-0 ← x Destroy
-
-❧ window exists ☙
-x → 1 Create
-1 ← x Invalidate / Hide
-
-❧ set window coordinates but window is invisible ☙
-x → 2 Validate / Show / UpdateLayered
-2 ← x Stop           / UpdateLayered
-
-❧ window is shown and visible ☙
-x → 3 Start          / Render
-3 ← x Render
+* ? ← x __Delete
+* ❧ instance of object ☙
+* x → 0 __New
+* 0 ← x Destroy
+* ❧ window exists ☙
+* x → 1 Create
+* 1 ← x Invalidate / Hide
+* ❧ set window coordinates but window is invisible ☙
+* x → 2 Validate / Show / UpdateLayered
+* 2 ← x Stop           / UpdateLayered
+* ❧ window is shown and visible ☙
+* x → 3 Start          / Render
+* 3 ← x Render
