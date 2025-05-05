@@ -1,1 +1,1 @@
-hi
+##### This page provides an in-depth view of all methods and properties. For a general overview go to [Methods and Properties](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties) instead.
