@@ -35,28 +35,45 @@ To show that each state is well-defined:
 
 ## Recipe Methods
 
-* ? ← x __Delete
-* ❧ instance of object ☙
-* x → 0 __New
-* 0 ← x Forget
-* ❧  ☙
-* x → 1 Remember
+`? ← 🎨` __Delete
+
+> The TextRender instance now exists
+
+`🎨 → 0` __New
+
+`0 ← 🎨` Forget
+
+❧  ☙
+
+`🎨 → 1` Remember
 
 ## Bitmap Methods
 
-* ? ← x __Delete
-* ❧ instance of object ☙
-* x → 0 __New
-* 0 ← x Free
-* ❧ initialize memory buffer ☙
-* x → 1 Allocate
-* 1 ← x Erase
-* ❧ set bitmap coordinates ☙
-* x → 2 Draw / Fill
-* 2 ← x Draw / Recycle
-* ❧ mark as pending next frame ☙
-* x → 3 Render / Resolve
-* 3 ← x Render
+`? ← 🎨` __Delete
+
+> The TextRender instance now exists
+
+`🎨 → 0` __New
+
+`0 ← 🎨` Free
+
+❧ initialize memory buffer ☙
+
+`🎨 → 1` Allocate
+
+`1 ← 🎨` Erase
+
+❧ set bitmap coordinates ☙
+
+`🎨 → 2` Draw / Fill
+
+`2 ← 🎨` Draw / Recycle
+
+❧ mark as pending next frame ☙
+
+`🎨 → 3` Render / Resolve
+
+`3 ← 🎨` Render
 
 ## Window Methods
 
@@ -68,12 +85,20 @@ To show that each state is well-defined:
 
 `0 ← 🪟` Destroy
 
-* ❧ window exists ☙
-* `🪟 → 1` Create
-* `1 ← 🪟` Invalidate / Hide
-* ❧ set window coordinates but window is invisible ☙
-* 🪟 → 2 Validate / Show / UpdateLayered
-* 2 ← 🪟 Stop           / UpdateLayered
-* ❧ window is shown and visible ☙
-* 🪟 → 3 Start          / Render
-* 3 ← 🪟 Render
+> window exists
+
+`🪟 → 1` Create
+
+`1 ← 🪟` Invalidate / Hide
+
+❧ set window coordinates but window is invisible ☙
+
+`🪟 → 2` Validate / Show / UpdateLayered
+
+`2 ← 🪟` Stop           / UpdateLayered
+
+❧ window is shown and visible ☙
+
+`🪟 → 3` Start          / Render
+
+`3 ← 🪟` Render
