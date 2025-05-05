@@ -35,17 +35,17 @@ To show that each state is well-defined:
 
 ## Recipe Methods
 
-`? ← 📜` __Delete
+`? ← 📜` __Delete() - Unassign with `tr := ""`
 
 > The TextRender instance now exists
 
-`📜 → 0` __New
+`📜 → 0` __New() - Called with `TextRender()`
 
-`0 ← 📜` Forget
+`0 ← 📜` Forget(n) - If `n` is omitted forgets all layers. Otherwise forget the last `n` layers.
 
 ❧  ☙
 
-`📜 → 1` Remember
+`📜 → 1` Remember(data, style1, style2) - Stores the data and styles. Also gets the default styles from the last time both styles were set.
 
 ## Bitmap Methods
 
