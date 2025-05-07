@@ -226,3 +226,17 @@ class some_class {
 Rect() - Returns canvas coordinates `[x, y, w, h]`.
 
 Bounds() - Returns canvas coordinates `[x, y, x2, y2]`.
+
+## Export
+
+CopyToHBitmap() / RenderToHBitmap() - Returns a GDI hBitmap in 32-bit pre-multiplied alpha RGB.
+
+CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
+
+CopyToBuffer() - Returns a pointer to pixel values. You must call GlobalFree to release. Call GlobalSize to get the size.
+
+Hash() - Returns a CRC32 hash of the bitmap. For faster speed, use `.status` to check for changes to the canvas.
+
+DrawOnGraphics(g) / DrawOnBitmap(pBitmap) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. Returns an object with [the following values](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates).
+
+status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() gives 2 unique CRC32 values, producing an identical value for both renders of `apple`, and another for `banana`, as it hashes the bitmap. Consider using the status property as it is much faster than computing a CRC32 hash over all pixel values.
