@@ -75,7 +75,7 @@ Resolve() - Marks the bitmap for overwriting with the next call to Draw().
     tr.Draw("And make it double!")
     tr.Save("3.png")
 
-Wait(t) - Waits out any remaining cooldown and optionally pauses for an additional `t` milliseconds.
+Wait(t?) - Waits out any remaining cooldown and optionally suspends for an additional `t` milliseconds.
 
     tr := TextRender()
 
