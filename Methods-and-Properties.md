@@ -163,9 +163,9 @@ To delete an event:
 In TextRender v2, events now have a shorthand:
 
     tr := TextRender("Click me to copy to clipboard")
-    .OnLeftClickDown((this) => this.EventCopyData())
+    .LeftMouseDown((this) => this.EventCopyData())
 
-> To avoid circular references, use `OnLeftClickDown((this) => this.EventCopyData())` or `OnLeftClickDown(TextRender.prototype.EventCopyData)`
+> To avoid circular references, use `LeftMouseDown((this) => this.EventCopyData())` or `LeftMouseDown(TextRender.prototype.EventCopyData)`
 
 To create a custom event using a function:
 ```
