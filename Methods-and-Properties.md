@@ -160,6 +160,13 @@ To delete an event:
     tr := TextRender("This box cannot be dragged.")
     tr.OnEvent("LeftMouseDown") ; Leave the second parameter blank.
 
+In TextRender v2, events now have a shorthand:
+
+    tr := TextRender("Click me to copy to clipboard")
+    .OnLeftClickDown((this) => this.EventCopyData())
+
+> To avoid circular references, use `OnLeftClickDown((this) => this.EventCopyData())` or `OnLeftClickDown(TextRender.prototype.EventCopyData)`
+
 To create a custom event using a function:
 ```
 #Requires AutoHotkey v1.1.33+
