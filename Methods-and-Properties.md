@@ -24,7 +24,7 @@ Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Metho
 Show / Hide
 
 * Show() - Shows the window.
-* Hide() - Hides the window from view using transparency. Both `WinExist` and `WinGetTransparent` are unchanged.
+* Hide() - Hides the window. Neither `WinExist` nor `WinGetTransparent` will detect the "hidden" state.
 * ShowHide() - Toggles between Show() and Hide().
 
 Window Styles
