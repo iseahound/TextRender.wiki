@@ -27,7 +27,7 @@ Show / Hide
 * Hide() - Hides the window. Neither `WinExist` nor `WinGetTransparent` will detect the "hidden" state.
 * ShowHide() - Toggles between Show() and Hide().
 
-> Detection of the hidden state is done by checking `if tr.windowstate <= 1`. 🪟0 means window is destroyed. 🪟1 means the window is created but hidden. 🪟2 means the window is visible. 🪟3 means the window is being animated. See [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties). 
+Detection of the hidden state is done by checking `if tr.windowstate <= 1`. 🪟0 means window is destroyed. 🪟1 means the window is created but hidden. 🪟2 means the window is visible. 🪟3 means the window is being animated. See [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties). 
 
 Window Styles
 
