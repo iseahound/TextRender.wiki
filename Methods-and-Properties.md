@@ -160,9 +160,10 @@ To set an event:
     tr := TextRender("Left Click will show the window coordinates.")
     tr.OnLeftMouseDown((this) => this.EventShowCoordinates)
 
-> ❌ `tr.OnLeftMouseDown(tr.EventShowCoordinates)` contains a circular reference.
-> 
-> ✅ Use a function expression `tr.OnLeftMouseDown((self) => self.EventShowCoordinates())` or the global prototype `tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)`
+```
+tr.OnLeftMouseDown(tr.EventShowCoordinates)                    ; ❌ Do not use. ⚠️ Contains a circular reference!
+tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)  ; ✅ Alternative use of the class prototype 
+```
 
 To delete an event:
 
