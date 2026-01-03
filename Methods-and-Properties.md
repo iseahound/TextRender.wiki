@@ -31,7 +31,7 @@ Window Styles
 
 Show / Hide
 
-* Show() - Shows the window.
+* Show() - Shows the window by rendering it with an opacity of 255.
 * Hide() - Hides the window by rendering it with an opacity of 0.
 * ShowHide() - Toggles between Show() and Hide().
 
