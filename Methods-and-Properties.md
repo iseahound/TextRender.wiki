@@ -130,7 +130,7 @@ chars, words, lines - Gets the number of characters, words, or lines displayed o
 
 ## Events and Callbacks
 
-Use like `OnEvent("LeftMouseDown", callbackfunction)`. Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
+Use like `OnEvent("LeftMouseDown", callback)` or `OnLeftMouseDown(callback)` Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
 
 * LeftMouseDown
 * LeftMouseUp
@@ -158,19 +158,14 @@ Default events can be retrieved via:
 To set an event:
 
     tr := TextRender("Left Click will show the window coordinates.")
-    tr.OnEvent("LeftMouseDown", tr.EventShowCoordinates)
+    tr.OnLeftMouseDown((this) => this.EventShowCoordinates)
+
+> Note: ❌ `tr.OnLeftMouseDown(tr.EventShowCoordinates)` contains a circular reference. ✅ `LeftMouseDown((this) => this.EventCopyData())` or `LeftMouseDown(TextRender.prototype.EventCopyData)`
 
 To delete an event:
 
     tr := TextRender("This box cannot be dragged.")
-    tr.OnEvent("LeftMouseDown") ; Leave the second parameter blank.
-
-In TextRender v2, events now have a shorthand:
-
-    tr := TextRender("Click me to copy to clipboard")
-    .LeftMouseDown((this) => this.EventCopyData())
-
-> To avoid circular references, use `LeftMouseDown((this) => this.EventCopyData())` or `LeftMouseDown(TextRender.prototype.EventCopyData)`
+    tr.OnLeftMouseDown() ; Leave the parameter blank.
 
 To create a custom event using a function:
 ```
