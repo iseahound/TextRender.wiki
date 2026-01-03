@@ -282,8 +282,6 @@ CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
 
 CopyToBuffer() - Returns a pointer to pixel values. You must call GlobalFree to release. Call GlobalSize to get the size.
 
-Hash() - Returns a CRC32 hash of the bitmap. For faster speed, use `.status` to check for changes to the canvas.
+Hash() - Returns a CRC32 hash of the bitmap. Can be used to check whether the bitmaps are identical. Use`.OnErase(callback)` and `.OnDraw(callback)` to intercept the clearing of the canvas and drawing onto the canvas for faster speed.
 
 DrawOnGraphics(g) / DrawOnBitmap(pBitmap) / DrawOnHDC(hdc) - Can be used to draw on another graphics surface. Returns an object with [the following values](https://github.com/iseahound/TextRender/wiki/Internal-Documentation#canvas-coordinates).
-
-status - This is a 32-bit signed integer that changes whenever the internal canvas is changed. If you need to perform an action each time the canvas changes, use `OnEvent("CanvasChange", callback)`. For example, if the text `apple` is rendered to screen, `banana` is rendered, then `apple` again, this would produce 3 different status values. To check if the pixels are the same, use Hash(). Using Hash() gives 2 unique CRC32 values, producing an identical value for both renders of `apple`, and another for `banana`, as it hashes the bitmap. Consider using the status property as it is much faster than computing a CRC32 hash over all pixel values.
