@@ -209,6 +209,7 @@ class some_class {
             .  "`nh:`t" this.h
     }
 }
+Esc:: ExitApp
 ```
 
 ```
@@ -224,6 +225,7 @@ class some_class {
             .  "`nh:`t" this.h
     }
 }
+Esc:: ExitApp
 ```
 
 ## Coordinates
