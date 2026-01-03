@@ -108,7 +108,7 @@ Paint() - Renders all saved recipes to the window and forgets them.
     tr.Remember("3", "x:right color:Random", "s:5vmin")
     tr.Paint()
 
-Free() - Deletes all memory allocated for the bitmap. This operation does not affect the current window on screen or any saved recipes. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. This operation is completely reversible because all draw and render recipes have been saved. Subsequent calls to Draw() or Render() will reallocate the bitmap and redraw from any saved recipes. Manually call Redraw() to return to the previous state before Free() was called.
+Free() - Deletes all memory allocated for the bitmap. This operation does not affect the current window on screen or any saved recipes. Reduces memory usage by ~60%. For performance reasons, this is not done at the end of every operation. This operation is completely reversible. Subsequent calls to Draw() or Render() will reallocate the bitmap and redraw from any saved recipes. Manually call Redraw() to return to the previous state before Free() was called.
 
     ; Decreases memory usage.
     tr := TextRender("Pangrams have subjects like “dewy fox quiz.”")
