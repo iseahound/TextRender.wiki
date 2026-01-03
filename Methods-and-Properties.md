@@ -132,21 +132,17 @@ chars, words, lines - Gets the number of characters, words, or lines displayed o
 
 Use like `OnEvent("LeftMouseDown", callback)` or `OnLeftMouseDown(callback)` Event names are inspired by [Rainmeter](https://docs.rainmeter.net/manual/mouse-actions/).
 
-* LeftMouseDown
-* LeftMouseUp
-* LeftMouseDoubleClick
-* RightMouseDown
-* RightMouseUp
-* RightMouseDoubleClick
-* MiddleMouseDown
-* MiddleMouseUp
-* MiddleMouseDoubleClick
-* ~~MouseOver~~
-* ~~MouseLeave~~
-
-Special
-
-* CanvasChange - Activates before and after Draw(), and after Clear().
+* OnLeftMouseDown
+* OnLeftMouseUp
+* OnLeftMouseDoubleClick
+* OnRightMouseDown
+* OnRightMouseUp
+* OnRightMouseDoubleClick
+* OnMiddleMouseDown
+* OnMiddleMouseUp
+* OnMiddleMouseDoubleClick
+* ~~OnMouseOver~~ (not implemented)
+* ~~OnMouseLeave~~ (not implemented)
 
 Built-in event hooks
 
