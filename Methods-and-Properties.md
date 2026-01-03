@@ -24,8 +24,12 @@ Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Metho
 Show / Hide
 
 * Show() - Shows the window.
-* Hide() - Hides the window. Neither `WinExist` nor `WinGetTransparent` will detect the "hidden" state.
+* Hide() - Hides the window by rendering it with an opacity of 0.
 * ShowHide() - Toggles between Show() and Hide().
+
+> Note 1: `WinExist(tr)` will always return true even when the window is hidden.
+
+> Note 2: `WinGetTransparent(tr)` will always return `255` because it is fully visible. It has been **rendered** with an opacity of 0.
 
 Detection of the hidden state is done by checking `if tr.windowstate <= 1`. 🪟0 means window is destroyed. 🪟1 means the window is created but hidden. 🪟2 means the window is visible. 🪟3 means the window is being animated. See [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties). 
 
