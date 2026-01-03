@@ -172,25 +172,26 @@ To delete an event:
 To create a custom event using a function:
 ```
 #Requires AutoHotkey v1.1.33+
-tr := TextRender("Click me", "w:500px h:500px m:0 c:random", "v:center")
-tr.None() ; IMPORTANT: Removes all default events. 
-tr.OnEvent("LeftMouseDown", Func("fn"))
+tr := TextRender("Click to change color", "w:500px h:500px m:0 c:random", "v:center")
+tr.OnLeftMouseDown(Func("fn")) ; Overrides the default click to drag event.
 
-fn(this) { ; "this" must be the first parameter.
-    this.render("Click me", "w:500px h:500px m:0 c:random", "v:center")
+fn(self) { ; Optional Parameter: Self refers to the TextRender instance that is calling this function
+    self.render("Keep clicking!", "w:500px h:500px m:0 c:random", "v:center")
 }
+Esc:: ExitApp
 ```
 
 ```
 #Requires AutoHotkey v2.0-a
-tr := TextRender("Click me", "w:500px h:500px m:0 c:random", "v:center")
-tr.None() ; IMPORTANT: Removes all default events. 
-tr.OnEvent("LeftMouseDown", fn)
+tr := TextRender("Click to change color", "w:500px h:500px m:0 c:random", "v:center")
+tr.OnLeftMouseDown(fn) ; Overrides the default click to drag event.
 
-fn(this) { ; "this" must be the first parameter.
-   this.render("Click me", "w:500px h:500px m:0 c:random", "v:center")
+fn(self) { ; Optional Parameter: Self refers to the TextRender instance that is calling this function
+    self.render("Keep clicking!", "w:500px h:500px m:0 c:random", "v:center")
 }
+Esc:: ExitApp
 ```
+
 
 When creating a custom event using a method, omit "this" as the first parameter.
 
