@@ -162,7 +162,7 @@ To set an event:
 
 > ❌ `tr.OnLeftMouseDown(tr.EventShowCoordinates)` contains a circular reference.
 > 
-> ✅ Use a function `tr.OnLeftMouseDown((self) => self.EventShowCoordinates())` or `tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)`
+> ✅ Use a function expression `tr.OnLeftMouseDown((self) => self.EventShowCoordinates())` or the global prototype `tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)`
 
 To delete an event:
 
