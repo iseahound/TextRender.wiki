@@ -146,7 +146,7 @@ Use like `OnEvent("LeftMouseDown", callback)` or `OnLeftMouseDown(callback)` Eve
 
 Built-in event hooks
 
-* OnDelete - Called when the object is garbage collected
+* OnDelete - Called when the object is garbage collected (when `__Delete` is called)
 * OnRemember
 * OnForget
 * OnDestroy - Called when `TimeOut()` and `Destroy()` is called
