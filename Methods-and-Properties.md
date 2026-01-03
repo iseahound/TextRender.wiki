@@ -144,7 +144,7 @@ Use like `OnEvent("LeftMouseDown", callback)` or `OnLeftMouseDown(callback)` Eve
 * ~~OnMouseOver~~ (not implemented)
 * ~~OnMouseLeave~~ (not implemented)
 
-Built-in event hooks
+Built-in event hooks (yes, every method has an event hook, even the useless ones)
 
 * OnDelete - Called when the object is garbage collected (when `__Delete` is called)
 * OnRemember
