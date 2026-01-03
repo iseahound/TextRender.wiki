@@ -148,6 +148,45 @@ Special
 
 * CanvasChange - Activates before and after Draw(), and after Clear().
 
+Built-in event hooks
+
+* OnDelete - Called when the object is garbage collected
+* OnRemember
+* OnForget
+* OnDestroy - Called when `TimeOut()` and `Destroy()` is called
+* OnCreate - Called when the window is created or recreated after being destroyed
+* OnInvalidate
+* OnValidate
+* OnStop
+* OnStart
+* OnResume
+* OnUpdateLayered
+* OnHide
+* OnShow
+* OnScreenshot
+* OnFree
+* OnAllocate
+* OnErase
+* OnFill
+* OnRecycle
+* OnResolve
+* OnSave
+* OnClear
+* OnTimeout - Called when `time` is set in the styles causing the window to expire
+* OnFlush
+* OnPaint
+* OnDraw
+* OnRender - Called whenever the `.Render()` method is called
+* OnReallocate
+* OnRedraw
+* OnRerender - Called when the screen size, resolution, dpi, or orientation changes
+* OnWait
+* OnCooldown
+* OnSuspend
+* OnAnimate - Called whenever an animation happens, including `FadeIn` and `FadeOut`
+* OnFadeIn
+* OnFadeOut
+
 Default events can be retrieved via:
 
 * `tr.EventCopyData` - Copies text to the clipboard.
