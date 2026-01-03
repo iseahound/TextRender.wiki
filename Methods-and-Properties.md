@@ -160,7 +160,9 @@ To set an event:
     tr := TextRender("Left Click will show the window coordinates.")
     tr.OnLeftMouseDown((this) => this.EventShowCoordinates)
 
-> Note: ❌ `tr.OnLeftMouseDown(tr.EventShowCoordinates)` contains a circular reference. ✅ `LeftMouseDown((this) => this.EventCopyData())` or `LeftMouseDown(TextRender.prototype.EventCopyData)`
+> ❌ `tr.OnLeftMouseDown(tr.EventShowCoordinates)` contains a circular reference.
+> 
+> ✅ `tr.OnLeftMouseDown((this) => this.EventShowCoordinates())` or `tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)`
 
 To delete an event:
 
