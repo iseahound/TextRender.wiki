@@ -176,8 +176,8 @@ To create a custom event using a function:
 tr := TextRender("Click to change color", "w:500px h:500px m:0 c:random", "v:center")
 tr.OnLeftMouseDown(Func("fn")) ; Overrides the default click to drag event.
 
-fn(self) { ; Optional Parameter: Self refers to the TextRender instance that is calling this function
-    self.render("Keep clicking!", "w:500px h:500px m:0 c:random", "v:center")
+fn(this) { ; Optional Parameter: this refers to the TextRender instance that is calling this function
+    this.render("Keep clicking!", "w:500px h:500px m:0 c:random", "v:center")
 }
 Esc:: ExitApp
 ```
@@ -187,8 +187,8 @@ Esc:: ExitApp
 tr := TextRender("Click to change color", "w:500px h:500px m:0 c:random", "v:center")
 tr.OnLeftMouseDown(fn) ; Overrides the default click to drag event.
 
-fn(self) { ; Optional Parameter: Self refers to the TextRender instance that is calling this function
-    self.render("Keep clicking!", "w:500px h:500px m:0 c:random", "v:center")
+fn(this) { ; Optional Parameter: this refers to the TextRender instance that is calling this function
+    this.render("Keep clicking!", "w:500px h:500px m:0 c:random", "v:center")
 }
 Esc:: ExitApp
 ```
@@ -198,9 +198,8 @@ When creating a custom event using a method, omit "this" as the first parameter.
 
 ```
 #Requires AutoHotkey v1.1.33+
-tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
-tr.None() ; IMPORTANT: Removes all default events. 
-tr.OnEvent("LeftMouseDown", some_class.fn)
+tr := TextRender("Click me?", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.OnLeftMouseDown(some_class.fn)
 
 class some_class {
     fn() { ; Do not include "this" as a parameter. It is implicit.
@@ -214,12 +213,11 @@ class some_class {
 
 ```
 #Requires AutoHotkey v2.0-a
-tr := TextRender("Click me", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
-tr.None() ; IMPORTANT: Removes all default events. 
-tr.OnEvent("LeftMouseDown", some_class.fn)
+tr := TextRender("Click me?", "x:200 y:200 w:500px h:500px m:0 c:random", "v:center")
+tr.OnLeftMouseDown(some_class.prototype.fn)
 
 class some_class {
-    static fn() { ; Do not include "this" as a parameter. It is implicit.
+    fn() { ; Do not include "this" as a parameter. It is implicit.
         MsgBox   "x:`t" this.x
             .  "`ny:`t" this.y
             .  "`nw:`t" this.w
