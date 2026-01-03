@@ -21,6 +21,14 @@ Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Metho
 * NoEvent() / NoEvents() - Remove all events.
 * DefaultEvent() / DefaultEvents() - Left Click to drag. Right click to close.
 
+Window Styles
+
+* AlwaysOnTop() - Toggle. Keeps the window above other windows.
+* ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
+* NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
+* TopMost() - Bring to the front of the z-order. Set to be AlwaysOnTop. Not every AlwaysOnTop window can be TopMost. There can only be one TopMost window.
+* ToggleStyle(long) and ToggleExStyle(long) are used to toggle [window styles](https://learn.microsoft.com/en-us/windows/win32/winmsg/window-styles) and [extended window styles](https://learn.microsoft.com/en-us/windows/win32/winmsg/extended-window-styles)
+
 Show / Hide
 
 * Show() - Shows the window.
@@ -32,15 +40,6 @@ Show / Hide
 > Note 2: `WinGetTransparent(tr)` will always return `""` meaning "Off" because it is fully visible. It has been **rendered** with an opacity of 0, which is different from setting the window transparency.
 
 > Note 3: To check whether a TextRender instance is hidden use `tr.windowstate <= 1`. A windowstate of 🪟0 and 🪟1 mean the window is hidden. Windowstates 🪟2 and 🪟3 mean the window is visible. See [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties) for more information, but to keep it short, the difference between 🪟0 and 🪟1 is that 🪟0 is a destroyed window and the difference between 🪟 2 and 🪟 3 is that 🪟3 is an animated window. 
-
-Window Styles
-
-* AlwaysOnTop() - Toggle. Keeps the window above other windows.
-* ClickThrough() - Toggle. Makes the window click through when set, so the underlying window receives mouse events.
-* NoActivate() - Toggle. Prevents the window from becoming the foreground window. Stops the Windows Taskbar from overlaying a fullscreen application.
-* TopMost() - Bring to the front of the z-order. Set to be AlwaysOnTop. Not every AlwaysOnTop window can be TopMost. There can only be one TopMost window.
-
-To toggle all other window styles and extended window styles use `ToggleStyle(long)` or `ToggleExStyle(long)`.
 
 ## Drawing and Graphics
 
