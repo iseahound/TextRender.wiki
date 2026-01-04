@@ -79,7 +79,7 @@ Why is the bitmap the size of the virtual screen? Shouldn't the graphics buffer 
 
 ## Bitmap Coordinates
 
-The graphics buffer. Formerly called the internal canvas.
+The back buffer or backing memory. Previous names in the documentation were graphics buffer and internal canvas.
 
 this.BitmapLeft
 
@@ -93,7 +93,7 @@ this.BitmapWidth
 
 this.BitmapHeight
 
-Stride should be manually calculated as 4 color channels × this.BitmapWidth.
+Stride should be manually calculated as 4 (# of color channels) × this.BitmapWidth.
 
 ## Window Coordinates
 
