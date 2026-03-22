@@ -83,7 +83,7 @@ h, height - The height of the text field. See above. (% of background height)
 
 m, margin - The margin extends outwards from the text field. See above. (% of background width) 2vw, 2%
 
-f, font - Set font. f:(avant garde itc)
+f, font - Set font. f:(avant garde itc) Filepaths are accepted. f(..\my font file.ttf)
 
 s, size - Set font size. (% of A_ScreenHeight) 12pt
 
