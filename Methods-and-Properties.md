@@ -10,7 +10,7 @@ All methods return `this` to allow infinite chaining.
     tr := TextRender("neeko").DefaultEvents() ; Left Click to drag. Right click to close.
     tr.NoActivate()                           ; Prevents window focus when clicked.
 
-Default Events
+Debug Events
 
 * Left Click - Hold to drag.
 * Middle Click - Display current window coordinates.
