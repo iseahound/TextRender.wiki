@@ -7,19 +7,19 @@ All methods return `this` to allow infinite chaining.
 ## Settings and Options
 
     #include TextRender.ahk
-    tr := TextRender("neeko").DefaultEvents() ; Left Click to drag. Right click to close.
+    tr := TextRender("neeko").DefaultEvents() ; Left Click to drag. Right Click to close.
     tr.NoActivate()                           ; Prevents window focus when clicked.
 
 Debug Events
 
-* Left Click - Hold to drag.
-* Middle Click - Display current window coordinates.
-* Right Click - Copy data to clipboard.
+* `Left Click` - Hold to drag.
+* `Middle Click` - Display current window coordinates.
+* `Right Click` - Copy data to clipboard.
 
 Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties#events-and-callbacks)
 
 * NoEvent() / NoEvents() - Remove all events.
-* DefaultEvent() / DefaultEvents() - Left Click to drag. Right click to close.
+* DefaultEvent() / DefaultEvents() - `Left Click` to drag. `Right Click` to close.
 
 Window Styles
 
