@@ -18,7 +18,7 @@ Debug Events
 
 Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties#events-and-callbacks)
 
-* NoEvent() / NoEvents() - Remove all events.
+* NoEvent() / NoEvents() - Removes all mouse events.
 * DefaultEvent() / DefaultEvents() - `Left Click` to drag. `Right Click` to close.
 
 Window Styles
