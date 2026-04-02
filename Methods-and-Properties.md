@@ -7,8 +7,8 @@ All methods return `this` to allow infinite chaining.
 ## Settings and Options
 
     #include TextRender.ahk
-    tr := TextRender("neeko").Default() ; Right click to close.
-    tr.NoActivate() ; Prevent window focus when clicked.
+    tr := TextRender("neeko").DefaultEvents() ; Right click to close.
+    tr.NoActivate()                           ; Prevent window focus when clicked.
 
 Default Events
 
