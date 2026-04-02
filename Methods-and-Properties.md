@@ -122,6 +122,19 @@ Screenshot(filepath?, quality?) - Takes a screenshot of the window. Useful when 
 
     tr := TextRender("strike a pose", "c:None", "f:(Century Gothic)").Screenshot()
 
+## Animations
+
+    tr := TextRender()                 ; (Optional) Save styles here
+    tr.Draw("spooky", "c:random t:1s") ; Can't use Render(text, styles)
+    tr.FadeIn(3000)                    ; Fades in over 3 seconds
+    tr.Wait()                          ; Waits 1 second (see above!)
+    tr.FadeOut(250)                    ; Fades out in 250 milliseconds
+
+The following functions can be used as an alternative to Render()
+
+* FadeIn(t)
+* FadeOut(t)
+
 ## Properties
 
 data - Gets the most recent text or image parameter.
