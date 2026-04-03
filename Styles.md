@@ -67,6 +67,8 @@ m, margin - The margin extends outwards from the background box. Each margin edg
 * `m:(25px 50px 75px 100px)` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
 * `m:(top:25px right:50px bottom:75px left:100px)` - Top margin is 25px. Right margin is 50px. Bottom margin is 75px. Left margin is 100px.
 
+s, screen - The monitor number to be rendered to. You can check monitors by right clicking the desktop and going into Personalize. Also accepts the following values: `s:cursor` to auto select the screen that the cursor is in, `s:window` to auto select the current active window's screen, as well as an `hMonitor` value, which can be returned by various window APIs for advanced users. The default monitor is the main monitor.
+
 ## Text Style
 
 t, time - See above. A time value defined here will have lower precedence than above. 
