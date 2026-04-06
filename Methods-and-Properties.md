@@ -201,7 +201,8 @@ Default events can be retrieved via:
 * `tr.EventCopyData` - Copies text to the clipboard.
 * `tr.EventDestroyWindow` - Alias of `DestroyWindow()`.
 * `tr.EventMoveWindow` - Hold to drag.
-* `tr.EventMoveWindowStorePosition` - Hold to drag, but the new position is remembered on next render.
+* `tr.EventMoveWindowStorePosition` - Hold to drag and the new position is remembered for next render.
+* `tr.EventMoveWindowStorePositionAndRender` - Hold to drag and render areas that were clipped off-screen.
 * `tr.EventShowCoordinates` - Display current window coordinates.
 
 To set an event:
