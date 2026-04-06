@@ -207,7 +207,7 @@ Default events can be retrieved via:
 
 Set an event:
 
-    tr := TextRender("Left Click will show the window coordinates.")
+    tr := TextRender("Left Click will show the window coordinates")
     tr.OnLeftMouseDown((this) => this.EventShowCoordinates)        ; ✅ Recommended way to set an event
 
 ```
@@ -217,7 +217,7 @@ tr.OnLeftMouseDown(tr.EventShowCoordinates)                    ; ❌ Do not use.
 
 Delete an event:
 
-    tr := TextRender("This box cannot be dragged.")
+    tr := TextRender("This box cannot be dragged")
     tr.OnLeftMouseDown() ; Leave the parameter blank.
 
 Delete all events:
