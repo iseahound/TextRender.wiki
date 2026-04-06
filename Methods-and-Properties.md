@@ -2,11 +2,11 @@
 
 All methods return **this** to allow infinite chaining.
 
+    #include TextRender.ahk
     tr := TextRender().Draw("hello").OnEvent("LeftMouseDown", tr.EventCopyData).Render("world!", "y:66% c:random")
 
 ## Settings and Options
 
-    #include TextRender.ahk
     tr := TextRender("neeko").DefaultEvents() ; Left Click to drag. Right Click to close.
     tr.NoActivate()                           ; Prevents window focus when clicked.
 
