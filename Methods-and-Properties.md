@@ -199,25 +199,38 @@ Built-in event hooks (yes, every method has an event hook, even the useless ones
 Default events can be retrieved via:
 
 * `(this) => this.EventCopyData` - Copies text to the clipboard.
-* `(this) => this.EventDestroyWindow` - Alias of `DestroyWindow()`.
+* `(this) => this.EventDestroyWindow` - Alias of `Destroy()`.
 * `(this) => this.EventMoveWindow` - Hold to drag.
 * `(this) => this.EventMoveWindowStorePosition` - Hold to drag and the new position is remembered for next render.
 * `(this) => this.EventMoveWindowStorePositionAndRender` - Hold to drag and render areas that were clipped off-screen.
 * `(this) => this.EventShowCoordinates` - Display current window coordinates.
 
-To set an event:
+Set an event:
 
     tr := TextRender("Left Click will show the window coordinates.")
     tr.OnLeftMouseDown((this) => this.EventShowCoordinates)        ; ✅ Recommended way to set an event
-    tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)  ; ✅ Alternative use of the class prototype
-    tr.OnLeftMouseDown(tr.EventShowCoordinates)                    ; ❌ Do not use. ⚠️ Contains a circular reference!
 
-To delete an event:
+```
+tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)  ; ✅ Alternative use of the class prototype
+tr.OnLeftMouseDown(tr.EventShowCoordinates)                    ; ❌ Do not use. ⚠️ Contains a circular reference!
+```
+
+Delete an event:
 
     tr := TextRender("This box cannot be dragged.")
     tr.OnLeftMouseDown() ; Leave the parameter blank.
 
-To create a custom event using a function:
+Delete all events:
+
+    tr.NoEvent()
+    tr.NoEvents()
+
+Custom event using a built-in function:
+
+    tr := TextRender("If you click me I will vanish really really slowly...")
+    tr.OnLeftMouseDown((this) => this.FadeOut(8000))  ; Fade out over 8 seconds
+
+Custom event using a function:
 ```
 #Requires AutoHotkey v1.1.33+
 tr := TextRender("Click to change color", "w:500px h:500px m:0 c:random", "v:center")
