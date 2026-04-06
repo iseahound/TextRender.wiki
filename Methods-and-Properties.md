@@ -198,22 +198,19 @@ Built-in event hooks (yes, every method has an event hook, even the useless ones
 
 Default events can be retrieved via:
 
-* `tr.EventCopyData` - Copies text to the clipboard.
-* `tr.EventDestroyWindow` - Alias of `DestroyWindow()`.
-* `tr.EventMoveWindow` - Hold to drag.
-* `tr.EventMoveWindowStorePosition` - Hold to drag and the new position is remembered for next render.
-* `tr.EventMoveWindowStorePositionAndRender` - Hold to drag and render areas that were clipped off-screen.
-* `tr.EventShowCoordinates` - Display current window coordinates.
+* `(this) => this.EventCopyData` - Copies text to the clipboard.
+* `(this) => this.EventDestroyWindow` - Alias of `DestroyWindow()`.
+* `(this) => this.EventMoveWindow` - Hold to drag.
+* `(this) => this.EventMoveWindowStorePosition` - Hold to drag and the new position is remembered for next render.
+* `(this) => this.EventMoveWindowStorePositionAndRender` - Hold to drag and render areas that were clipped off-screen.
+* `(this) => this.EventShowCoordinates` - Display current window coordinates.
 
 To set an event:
 
     tr := TextRender("Left Click will show the window coordinates.")
-    tr.OnLeftMouseDown((this) => this.EventShowCoordinates)
-
-```
-tr.OnLeftMouseDown(tr.EventShowCoordinates)                    ; ❌ Do not use. ⚠️ Contains a circular reference!
-tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)  ; ✅ Alternative use of the class prototype 
-```
+    tr.OnLeftMouseDown((this) => this.EventShowCoordinates)        ; ✅ Recommended way to set an event
+    tr.OnLeftMouseDown(TextRender.prototype.EventShowCoordinates)  ; ✅ Alternative use of the class prototype
+    tr.OnLeftMouseDown(tr.EventShowCoordinates)                    ; ❌ Do not use. ⚠️ Contains a circular reference!
 
 To delete an event:
 
