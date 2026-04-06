@@ -297,9 +297,9 @@ Bounds() - Returns canvas coordinates `[x, y, x2, y2]`.
 
 ## Export
 
-CopyToHBitmap() / RenderToHBitmap() - Returns a GDI hBitmap in 32-bit pre-multiplied alpha RGB.
+CopyToHBitmap() / RenderToHBitmap() - Returns a handle to a GDI hBitmap in 32-bit pre-multiplied alpha RGB.
 
-CopyToBitmap() / RenderToBitmap() - Returns a GDI+ bitmap in 32-bit ARGB.
+CopyToBitmap() / RenderToBitmap() - Returns a pointer to a GDI+ bitmap in 32-bit ARGB.
 
 CopyToBuffer() - Returns a pointer to pixel values. You must call GlobalFree to release. Call GlobalSize to get the size.
 
