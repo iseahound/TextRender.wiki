@@ -1,4 +1,4 @@
-##### See: [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties) for the full list of methods and properties.
+##### See: [Extended Methods and Properties](https://github.com/iseahound/TextRender/wiki/Extended-Methods-and-Properties) for a complete list of methods and properties.
 
 All methods return **this** to allow infinite chaining.
 
@@ -7,7 +7,7 @@ All methods return **this** to allow infinite chaining.
 
 ## Settings and Options
 
-    tr := TextRender("neeko").DefaultEvents() ; Left Click to drag. Right Click to close.
+    tr := TextRender("neeko").DefaultEvents() ; Overrides middle click to show coordinates and sets right click to destroy
     tr.NoActivate()                           ; Prevents window focus when clicked.
 
 Debug Events
