@@ -7,9 +7,6 @@ All methods return **this** to allow infinite chaining.
 
 ## Settings and Options
 
-    tr := TextRender("neeko").DefaultEvents() ; Overrides middle click to show coordinates and sets right click to destroy
-    tr.NoActivate()                           ; Prevents window focus when clicked.
-
 Debug Events
 
 * `Left Click` - Hold to drag.
@@ -19,7 +16,7 @@ Debug Events
 Change [Events and Callbacks](https://github.com/iseahound/TextRender/wiki/Methods-and-Properties#events-and-callbacks)
 
 * NoEvent() / NoEvents() - Removes all mouse events.
-* DefaultEvent() / DefaultEvents() - `Left Click` to drag. `Right Click` to close.
+* DefaultEvent() / DefaultEvents() - `Left Click` to drag. `Right Click` to close. `Middle Click` is disabled.
 
 Window Styles
 
