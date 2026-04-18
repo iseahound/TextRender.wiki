@@ -151,6 +151,16 @@ Use like `OnEvent("LeftMouseDown", callback)` or `OnLeftMouseDown(callback)` Eve
 * OnMiddleMouseDown
 * OnMiddleMouseUp
 * OnMiddleMouseDoubleClick
+* OnX1MouseDown
+* OnX1MouseUp
+* OnX1MouseDoubleClick
+* OnX2MouseDown
+* OnX2MouseUp
+* OnX2MouseDoubleClick
+* OnMouseScrollUp
+* OnMouseScrollDown
+* OnMouseScrollLeft
+* OnMouseScrollRight
 * ~~OnMouseOver~~ (not implemented)
 * ~~OnMouseLeave~~ (not implemented)
 
